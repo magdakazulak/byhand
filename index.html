@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Everything runs on this page. This policy stops it from contacting any server. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>JustMyType – turn handwriting into a font</title>
+<title>Inkset – turn handwriting into a font</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230071e3'/%3E%3Cpath d='M20 5c-6 3-10 11-11 21 3-1 5-3 7-6l3-1-1-2 3-2-1-2 2-3c1-2 0-4-2-5z' fill='%23ffffff'/%3E%3C/svg%3E">
 <script>
 /* set the theme before the page paints, so it never flashes the wrong colours */
@@ -210,7 +210,7 @@ dialog p{margin:0 0 18px;color:var(--muted);font-size:13px}
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <span class="mark">JustMyType</span>
+  <span class="mark">Inkset</span>
   <div class="top-end">
     <span id="saveState" role="status">Checking browser storage…</span>
     <button type="button" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
@@ -871,7 +871,7 @@ const FontGen = (() => {
     return { bytes: o.b, box: [xMin, yMin, xMax, yMax], pts, cnt: g.contours.length };
   }
   function nameTable(family, ps, version, uniq) {
-    const copyright = "Generated with JustMyType from the author's own handwriting.";
+    const copyright = "Generated with Inkset from the author's own handwriting.";
     const recs = [[0, copyright], [1, family], [2, "Regular"], [3, uniq], [4, family], [5, version], [6, ps]];
     const ascii = (s) => s.normalize("NFD").replace(/[^\x20-\x7e]/g, "").trim() || "Handwriting";
     const entries = [], store = new Out();
@@ -967,7 +967,7 @@ const FontGen = (() => {
     os2.u32(1 | (hasR(0x100, 0x17f) ? 2 : 0)).u32(0).i16(XH).i16(CAP).u16(0).u16(32).u16(1);
     const post = new Out();
     post.u32(0x00030000).u32(0).i16(-100).i16(50).u32(0).u32(0).u32(0).u32(0).u32(0);
-    const ps = psName(family), uniq = `JustMyType:${ps}:${stamp || Date.now()}`;
+    const ps = psName(family), uniq = `Inkset:${ps}:${stamp || Date.now()}`;
     const tables = { "OS/2": os2.b, cmap: cmapTable(cmapEntries), glyf: glyf.b, head: head.b, hhea: hhea.b, hmtx: hmtxO.b, loca: loca.b, maxp: maxp.b, name: nameTable(family, ps, "Version 1.000", uniq), post: post.b };
     const tags = Object.keys(tables).sort();
     const n = tags.length, log = Math.floor(Math.log2(n)), range = (1 << log) * 16;

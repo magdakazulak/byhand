@@ -27,6 +27,11 @@ create table if not exists public.fonts (
 create index if not exists photos_user_created on public.photos (user_id, created_at desc);
 create index if not exists fonts_user_created  on public.fonts  (user_id, created_at desc);
 
+-- Signed-in users may use the tables (the policies below still limit them to their own rows).
+-- Newer Supabase projects don't grant this automatically. Signed-out visitors get nothing.
+grant select, insert, delete on public.photos to authenticated;
+grant select, insert, delete on public.fonts  to authenticated;
+
 alter table public.photos enable row level security;
 alter table public.fonts  enable row level security;
 

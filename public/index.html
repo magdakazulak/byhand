@@ -202,6 +202,7 @@ details.install ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:
 details.install b{color:var(--ink);font-weight:600}
 footer{margin-top:16px;padding:18px 0 40px;font-size:12px;color:var(--muted);display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
 footer .btn.link{font-size:12px}
+#reset{margin-left:auto}
 /* alert */
 dialog{border:0;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);color:var(--ink);width:min(340px,calc(100vw - 32px));box-shadow:var(--shadow);padding:22px 20px 16px;text-align:center}
 dialog::backdrop{background:rgba(0,0,0,.5)}
@@ -231,7 +232,7 @@ dialog p{margin:0 0 18px;color:var(--muted);font-size:13px}
 <header class="top"><div class="top-in">
   <span class="mark">Inkset</span>
   <div class="top-end">
-    <span id="saveState" role="status">Checking browser storage…</span>
+    <span id="saveState" role="status"></span>
     <button class="btn" id="signInBtn" type="button">Sign in</button>
     <button class="btn" id="libraryBtn" type="button" hidden>My library</button>
     <button class="btn link" id="signOutBtn" type="button" hidden>Sign out</button>
@@ -384,7 +385,7 @@ dialog p{margin:0 0 18px;color:var(--muted);font-size:13px}
     </section>
   </main>
   <footer>
-    <span id="footStore">Your work is kept in this browser only.</span>
+    <span id="footStore"></span>
     <button class="btn link" id="reset" type="button" hidden>Start over</button>
   </footer>
 </div>
@@ -1537,7 +1538,8 @@ const Inkset = (() => {
     });
     return dbp;
   }
-  function setSaveState(text, bad) { const el = $("saveState"); el.textContent = text; el.classList.toggle("bad", !!bad); }
+  // Only problems are shown: when saving works there is nothing to say.
+  function setSaveState(text, bad) { const el = $("saveState"); el.textContent = bad ? text : ""; el.classList.toggle("bad", !!bad); }
   async function dbGet() {
     const db = await openDB();
     return new Promise((res, rej) => { const q = db.transaction(STORE).objectStore(STORE).get(KEY); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); });
@@ -2245,9 +2247,6 @@ const Cloud = (() => {
     $("signInBtn").hidden = !!user;
     $("libraryBtn").hidden = $("signOutBtn").hidden = !user;
     $("signOutBtn").title = user ? `Signed in as ${user.email}` : "";
-    $("footStore").textContent = user
-      ? `Signed in as ${user.email}. Your work is kept in this browser; anything you save also goes to your account.`
-      : "Your work is kept in this browser only.";
     if (!user) closeLibrary();
   }
 

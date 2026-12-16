@@ -280,6 +280,10 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 /* notebook look: serif words, quiet header, the sample link in the margin voice */
 .btn{font-family:var(--serif);font-weight:400;font-size:var(--step-0)}
 .btn.primary{font-weight:400}
+/* the serif sits low in its box: one pixel less below makes the padding look even */
+.btn:not(.link){padding-bottom:calc(var(--s-2) - 1px)}
+.btn.big:not(.link){padding-bottom:calc(var(--s-3) - 1px)}
+.dialog-actions .btn{padding-bottom:calc(var(--s-2) - 1px)}
 #sample{font:italic 400 var(--step-0)/1.4 var(--serif);color:var(--note)}
 #sample:hover{color:var(--accent)}
 .studio-foot .foot-in{font-family:var(--serif);font-size:var(--step-0)}

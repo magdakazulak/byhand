@@ -77,3 +77,8 @@ a.btn{color:var(--ink);text-decoration:none}
   .wrap,.top-in{padding-left:var(--s-5);padding-right:var(--s-5)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+
+/* keyboard users can jump past the header */
+.skip{position:fixed;left:var(--s-4);top:var(--s-3);z-index:1000;padding:var(--s-2) var(--s-4);border-radius:var(--r-ctl,8px);background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;transform:translateY(-200%);transition:transform .15s}
+.skip:focus{transform:none}
+main:focus{outline:none}

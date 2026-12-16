@@ -19,7 +19,7 @@
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
 </script>
-<link rel="stylesheet" href="/css/base.css?v=6">
+<link rel="stylesheet" href="/css/base.css?v=7">
 <style>
 /* real handwriting, turned into fonts with byhand itself: mine and my three kids' */
 @font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=5) format("woff2");font-display:block}
@@ -36,6 +36,8 @@
 .how > p{margin:var(--s-4) 0 var(--s-7);font-size:var(--step-0)}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
 .how-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);padding:var(--s-6) var(--s-6) var(--s-7);border-radius:10px;background:var(--sheet)}
+.how-icon{display:block;line-height:0;margin-bottom:var(--s-6);color:var(--accent)}
+.how-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .how-card .n{color:var(--accent);font-size:var(--step--1);font-weight:500;letter-spacing:.02em;line-height:1.5}
 .how-card h3{margin-top:-4px;font-family:var(--serif);font-size:var(--step-3);font-weight:400;line-height:1.2;letter-spacing:-.02em}
 .how-card p{margin:0;max-width:32ch;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
@@ -86,6 +88,7 @@ html.motion .reveal.in{opacity:1;transform:none}
 .paper p span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
 .ba-arrow{display:grid;place-items:center;color:var(--accent)}
 .ba-arrow svg{width:34px;height:34px}
+.doc:has(textarea:focus-visible){outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
 .doc{position:relative;border-radius:12px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
 .doc-bar{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-size:var(--step--2);color:var(--muted)}
 .doc-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
@@ -161,7 +164,7 @@ html.motion .reveal.in{opacity:1;transform:none}
 .story-body{font-size:var(--step-0);line-height:1.5;max-width:32em}
 .story-body p{margin:0 0 var(--s-4);text-wrap:pretty}
 .sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-6)!important}
-.sign .hand{margin-left:clamp(var(--s-7),38%,14rem);transform:rotate(-3deg);font-size:var(--step-4);line-height:1;color:var(--accent)}
+.sign .hand{margin-left:clamp(var(--s-7),38%,14rem);transform:rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-4);line-height:1;color:var(--accent)}
 .sign small{font-size:var(--step--1);color:var(--muted)}
 /* handwriting writes itself on, left to right, once its block comes into view (only with motion allowed) */
 .write{display:inline-block}
@@ -193,7 +196,8 @@ body{background:var(--band)}
 .note{position:absolute;top:0;left:4%;width:74%;padding:var(--s-5) var(--s-5) var(--s-6);background:#fffef8;background-image:linear-gradient(rgba(70,110,190,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,190,.16) 1px,transparent 1px);background-size:22px 22px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 46px rgba(30,39,71,.16);transform:rotate(-3deg);color:#25366f}
 .note::after{content:"";position:absolute;top:-13px;left:38%;width:90px;height:26px;transform:rotate(-4deg);background:rgba(232,222,192,.75)}
 .note-name{display:block;font:500 var(--step--2) var(--font);color:#8a8fa3;letter-spacing:.02em;margin-bottom:var(--s-2)}
-.kid{margin:0;font-size:var(--step-5);line-height:1.2}
+.note{display:flex;flex-direction:column;box-sizing:border-box;min-height:173px}
+.kid{margin:0;flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.25em;text-align:center;font-size:var(--step-5);line-height:1.2}
 .kid .w{font-weight:inherit;white-space:nowrap}
 .kid span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1))}
 .typed-card{position:absolute;right:0;bottom:6px;width:72%;background:var(--sheet);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
@@ -228,7 +232,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   .cta{margin-top:var(--s-5)}
   .btn.cta-btn{width:100%}
   .hero-art{min-height:330px}
-  .note{width:86%;left:0;padding:var(--s-5) var(--s-4) var(--s-5)}
+  .note{width:86%;left:0;padding:var(--s-5) var(--s-4) var(--s-5);min-height:149px}
   .kid{font-size:var(--step-4)}
   .typed-card{width:80%}
   .typed-card p{font-size:var(--step-2);padding:var(--s-4) var(--s-4) var(--s-4)}
@@ -258,7 +262,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 .foot-mark i{font-style:normal;color:var(--accent)}
 .foot-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-5);flex-wrap:wrap;padding:var(--s-4) 0 var(--s-5);border-top:1px solid var(--line);font-size:var(--step--1);color:var(--muted)}
 .foot-bottom small{font-size:var(--step--1)}
-.foot-up{color:var(--ink);text-decoration:none}
+.foot-up{display:inline-flex;align-items:center;min-height:24px;color:var(--ink);text-decoration:none}
 @media (max-width:900px){
   .foot-top{grid-template-columns:minmax(0,1fr)}
   .site-foot .foot-in{padding:var(--s-8) var(--s-6) 0}
@@ -273,6 +277,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="top-in">
   <a class="mark" href="#top" aria-label="byhand, back to the top">byhand<i aria-hidden="true">.</i></a>
   <div class="top-end">
@@ -304,7 +309,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   apply(root.dataset.theme || "dark");
 })();
 </script>
-<div class="wrap">
+<main class="wrap" id="main" tabindex="-1">
   <!-- 1. hero -->
   <section id="hero">
     <div class="hero-text">
@@ -313,7 +318,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
       <div class="cta reveal" style="--d:.24s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
     </div>
     <figure class="hero-art reveal" style="--d:.2s" role="img" aria-label="A note handwritten by a child, and the same handwriting being typed as a font">
-      <div class="note"><span class="note-name">Lucy, age 7</span><p class="kid hand" id="kidNote" style="font-family:'H Lucy',cursive">I&nbsp;love you Mum! Love, Lucy</p></div>
+      <div class="note"><span class="note-name">Lucy, age 7</span><p class="kid hand" id="kidNote" style="font-family:'H Lucy',cursive">I&nbsp;love you Mum!</p></div>
       <div class="typed-card"><div class="doc-bar"><i></i><i></i><i></i><span>Font: Lucy's hand</span></div><p class="hand" id="typeOut" style="font-family:'H Lucy',cursive"></p></div>
       <svg class="annot-arrow" viewBox="0 0 74 58" aria-hidden="true"><path d="M6 4c4 22 22 40 58 46"/><path d="M53 41l12 9-13 5"/></svg>
       <span class="annot hand write" style="font-family:'H Magda',cursive">Lucy's letters, now a&nbsp;font</span>
@@ -382,16 +387,19 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
     <p class="reveal" style="--d:.08s">All you need is&nbsp;a&nbsp;pen, a&nbsp;piece of&nbsp;paper and a&nbsp;few minutes.</p>
     <ol class="how-grid">
       <li class="how-card lift reveal">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/></svg></span>
         <span class="n">Step 1</span>
         <h3>Write it&nbsp;down</h3>
         <p>Write the alphabet by&nbsp;hand, on&nbsp;a&nbsp;blank sheet or&nbsp;on&nbsp;our printable template.</p>
       </li>
       <li class="how-card lift reveal" style="--d:.12s">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
         <span class="n">Step 2</span>
         <h3>Upload a&nbsp;photo</h3>
         <p>Take a&nbsp;clear photo or&nbsp;a&nbsp;scan of&nbsp;the page and add it&nbsp;in&nbsp;the studio.</p>
       </li>
       <li class="how-card lift reveal" style="--d:.24s">
+        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>
         <span class="n">Step 3</span>
         <h3>Check &amp;&nbsp;download</h3>
         <p>Check the letters we&nbsp;found, give your font a&nbsp;name and download it, ready to&nbsp;use, share and keep.</p>
@@ -438,7 +446,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
       </details>
       <details>
         <summary>What do&nbsp;I&nbsp;get at&nbsp;the end?</summary>
-        <div class="a"><p>A <b>.ttf font file</b> that you install like any other font on&nbsp;Mac, Windows or&nbsp;Linux. Then it&nbsp;shows up&nbsp;in&nbsp;the font list of&nbsp;your apps: Word, Pages, Keynote and many more.</p></div>
+        <div class="a"><p>A <b>.ttf font file</b> that you install like any other font on&nbsp;Mac or&nbsp;Windows. Then it&nbsp;shows up&nbsp;in&nbsp;the font list of&nbsp;your apps: Word, Pages, Keynote and many more.</p></div>
       </details>
       <details>
         <summary>Can I&nbsp;fix a&nbsp;letter that came out wrong?</summary>
@@ -462,7 +470,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   </section>
   </div>
 
-</div>
+</main>
 
 <footer class="site-foot">
   <div class="foot-in">
@@ -552,7 +560,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   // skip: characters missing from that hand (Adam crossed out his Q), left out of the alphabet on paper
   const SAMPLES = [
     { tab: "Lucy, age 7", font: "Lucy", size: 34, paper: 28, name: "Lucy",
-      text: "I love you Mum!\nLove, Lucy" },
+      text: "Can we have pancakes\non Saturday? Please!" },
     { tab: "Chris, age 9", font: "Chris", size: 36, paper: 30, name: "Chris",
       text: "Dear Grandma, thank you for the football. See you on Sunday!" },
     { tab: "Adam, age 11", font: "Adam", size: 34, paper: 28, name: "Adam", skip: "Qq",

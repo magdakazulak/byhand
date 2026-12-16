@@ -18,7 +18,7 @@
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
 </script>
-<link rel="stylesheet" href="/css/base.css?v=6">
+<link rel="stylesheet" href="/css/base.css?v=7">
 <style>
 /* account and library */
 #library{padding-top:var(--s-7)}
@@ -61,7 +61,7 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 #drop.compact .tips,#drop.compact .lead-copy{display:none}
 .drop-main{padding:var(--s-7) var(--s-7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:var(--s-3)}
 #drop.compact .drop-main{padding:0;flex-direction:row;flex-wrap:wrap}
-.drop-main h3{font-family:var(--serif);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em}
+.drop-main h2{font-family:var(--serif);font-size:var(--step-3);font-weight:400;letter-spacing:-.02em}
 .drop-main p{margin:0 0 var(--s-2);color:var(--muted);max-width:36ch}
 .tips{padding:var(--s-6) var(--s-6);border-left:1px solid var(--line);font-size:var(--step--1)}
 .tips h3{font-size:var(--step-0);margin-bottom:var(--s-3)}
@@ -99,7 +99,10 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .viewer rect.needs{stroke:var(--box-warn);stroke-width:2}
 .viewer rect.off{stroke:#6e6e73;stroke-dasharray:3 3}
 .viewer rect.sel{stroke:var(--box-sel);stroke-width:3.5;fill:color-mix(in srgb,var(--box-sel) 18%,transparent)}
-.viewer rect.handle{fill:#fff;stroke:var(--box-sel);stroke-width:2;touch-action:none}
+.viewer rect.handle{fill:#fff;stroke:var(--box-sel);stroke-width:2;pointer-events:none}
+.viewer rect.handle-hit{fill:transparent;stroke:none;touch-action:none;outline:none}
+.viewer g:has(.handle-hit:focus-visible) rect.handle{fill:var(--box-sel)}
+.viewer g:has(.handle-hit:focus-visible) rect.handle-hit{stroke:var(--box-sel);stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:3 2}
 .viewer rect.h-l,.viewer rect.h-r{cursor:ew-resize}.viewer rect.h-t,.viewer rect.h-b{cursor:ns-resize}
 .viewer rect.h-tl,.viewer rect.h-br{cursor:nwse-resize}.viewer rect.h-tr,.viewer rect.h-bl{cursor:nesw-resize}
 .viewer.resizing{touch-action:none}
@@ -123,7 +126,7 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .order-note .btn.link{font-size:var(--step--1);margin-left:var(--s-1)}
 .typed{margin-left:auto}
 .typed[open]{flex-basis:100%;margin-left:0;padding:var(--s-4);border-radius:var(--r-card);background:var(--sheet)}
-.typed summary{cursor:pointer;list-style:none;font-weight:500;font-size:var(--step--1);color:var(--accent)}
+.typed summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:24px;font-weight:500;font-size:var(--step--1);color:var(--accent)}
 .typed summary::-webkit-details-marker{display:none}
 .typed summary:hover{text-decoration:underline}
 .typed[open] summary{margin-bottom:var(--s-2)}
@@ -163,7 +166,7 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .cut-row{display:flex;gap:var(--s-2);align-items:center;font-size:var(--step--1);flex-wrap:wrap}
 .cut-row input{flex:1;min-width:80px}
 /* sliders */
-input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:none;cursor:pointer;margin:0;--p:50%}
+input[type=range]{-webkit-appearance:none;appearance:none;height:24px;background:none;cursor:pointer;margin:0;--p:50%}
 input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(to right,var(--accent) var(--p),rgba(120,120,128,.45) var(--p))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(120,120,128,.45)}
@@ -235,7 +238,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 @media (max-width:600px){
   .step-head h2{font-size:var(--step-4)}
   .drop-main{padding:var(--s-5) var(--s-4)}
-  .drop-main h3{font-size:var(--step-2)}
+  .drop-main h2{font-size:var(--step-2)}
 }
 /* the studio: one step at a time, with the way to the finished font always in view */
 .stepper{position:sticky;top:64px;z-index:3;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
@@ -290,6 +293,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="top-in">
   <a class="mark" href="/" aria-label="byhand, home page">byhand<i aria-hidden="true">.</i></a>
   <div class="top-end">
@@ -350,7 +354,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
     <p class="lib-empty" id="libPhotosEmpty" hidden>No&nbsp;saved photos yet. Add a&nbsp;photo below and choose <i>Save to&nbsp;account</i>.</p>
   </section>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section class="step" id="s1" aria-labelledby="h1">
       <div class="studio-head">
         <h1 id="h1">Add your handwriting</h1>
@@ -358,7 +362,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
       </div>
       <div id="drop" style="margin-top:var(--s-5)">
         <div class="drop-main">
-          <h3 class="lead-copy"><span class="on-pointer">Drop a&nbsp;photo here</span><span class="on-touch">Add a&nbsp;photo of&nbsp;your handwriting</span></h3>
+          <h2 class="lead-copy"><span class="on-pointer">Drop a&nbsp;photo here</span><span class="on-touch">Add a&nbsp;photo of&nbsp;your handwriting</span></h2>
           <p class="lead-copy on-pointer">or&nbsp;paste one from the clipboard</p>
           <button class="btn primary big" id="pick" type="button">Choose a&nbsp;photo</button>
           <input id="file" type="file" accept="image/*" multiple hidden>
@@ -420,7 +424,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
             <div id="insView"><canvas id="insCanvas"></canvas><div id="insCut" hidden></div></div>
             <div class="ins-body">
               <div class="guess" id="insGuess"></div>
-              <p class="ins-hint">To fix its box, drag the white handles on&nbsp;the photo. Marks you take in, like the dot of&nbsp;“!”, are joined to&nbsp;it.</p>
+              <p class="ins-hint">To fix its box, drag or&nbsp;click the white handles on&nbsp;the photo. Marks you take in, like the dot of&nbsp;“!”, are joined to&nbsp;it.</p>
               <div class="ins-links">
                 <button class="btn link quiet" id="insUse" type="button">Use this one in&nbsp;the font</button>
                 <button class="btn link quiet" id="insSplitToggle" type="button" title="If two letters were read as one">Cut in&nbsp;two…</button>
@@ -473,7 +477,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
         <ul>
           <li><b>Mac:</b> double-click the downloaded .ttf, then click <i>Install</i> in&nbsp;Font Book.</li>
           <li><b>Windows:</b> right-click the .ttf and choose <i>Install</i>.</li>
-          <li><b>Linux:</b> copy it&nbsp;to <code>~/.local/share/fonts</code>.</li>
           <li>Restart any app that was already open and pick your font from its list. If&nbsp;you reinstall a&nbsp;new version, remove the old one first, or&nbsp;use a&nbsp;new font name.</li>
         </ul>
       </details>
@@ -1936,6 +1939,7 @@ const Inkset = (() => {
     $("typedText").value = state.typed[p.id] || "";
     renderBoxes();
   }
+  const EDGE_NAMES = { l: "Left edge", r: "Right edge", t: "Top edge", b: "Bottom edge", tl: "Top left corner", tr: "Top right corner", bl: "Bottom left corner", br: "Bottom right corner" };
   function renderBoxes() {
     const svg = $("boxes"), ns = "http://www.w3.org/2000/svg";
     const sel = itemById(state.selected), k = (activePhoto() ? activePhoto().w : 1) / Math.max(1, svg.clientWidth || 1), hs = 9 * k;
@@ -1944,10 +1948,16 @@ const Inkset = (() => {
     const handles = sel && sel.photoId === state.activePhoto ? [
       ...(corners ? [["tl", sel.x, sel.y], ["tr", sel.x + sel.w, sel.y], ["bl", sel.x, sel.y + sel.h], ["br", sel.x + sel.w, sel.y + sel.h]] : []),
       ["l", sel.x, sel.y + sel.h / 2], ["r", sel.x + sel.w, sel.y + sel.h / 2], ["t", sel.x + sel.w / 2, sel.y], ["b", sel.x + sel.w / 2, sel.y + sel.h]].map(([e, x, y]) => {
-      const h = document.createElementNS(ns, "rect");
+      // a small white square to see, inside a 28px area to hit, which also takes keyboard focus
+      const g = document.createElementNS(ns, "g"), hit = document.createElementNS(ns, "rect"), h = document.createElementNS(ns, "rect"), ht = 28 * k;
       h.setAttribute("x", x - hs / 2); h.setAttribute("y", y - hs / 2); h.setAttribute("width", hs); h.setAttribute("height", hs);
-      h.setAttribute("class", `handle h-${e}`); h.dataset.edge = e;
-      return h;
+      h.setAttribute("class", `handle h-${e}`);
+      hit.setAttribute("x", x - ht / 2); hit.setAttribute("y", y - ht / 2); hit.setAttribute("width", ht); hit.setAttribute("height", ht);
+      hit.setAttribute("class", "handle-hit"); hit.dataset.edge = e;
+      hit.setAttribute("tabindex", "0"); hit.setAttribute("role", "button");
+      hit.setAttribute("aria-label", `${EDGE_NAMES[e]} of the box. Click or press Enter to take in more; arrow keys move it.`);
+      g.append(h, hit);
+      return g;
     }) : [];
     svg.replaceChildren(...currentItems().map((it) => {
       const r = document.createElementNS(ns, "rect");
@@ -2058,17 +2068,42 @@ const Inkset = (() => {
   }
   function bindBoxEditing() {
     const svg = $("boxes");
-    let drag = null;
+    let drag = null, keyTimer = 0;
     const toPhoto = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+    const refocus = (edge) => { const h = svg.querySelector(`.handle-hit[data-edge="${edge}"]`); if (h) h.focus({ preventScroll: true }); };
+    // move the sides named in `edge` by dx, dy (photo pixels), within the photo
+    function moveEdge(it, edge, dx, dy) {
+      const p = activePhoto(), min = 4;
+      let x0 = it.x, y0 = it.y, x1 = it.x + it.w, y1 = it.y + it.h;
+      if (edge.includes("l")) x0 = Math.max(0, Math.min(x0 + dx, x1 - min));
+      if (edge.includes("r")) x1 = Math.min(p.w, Math.max(x1 + dx, x0 + min));
+      if (edge.includes("t")) y0 = Math.max(0, Math.min(y0 + dy, y1 - min));
+      if (edge.includes("b")) y1 = Math.min(p.h, Math.max(y1 + dy, y0 + min));
+      Object.assign(it, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+      return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
+    // re-cut once the person pauses, so several clicks or key presses add up before the box shrinks to the ink
+    function settle(it, r, edge) {
+      clearTimeout(keyTimer);
+      keyTimer = setTimeout(async () => { await recutItem(it, r); refocus(edge); }, 650);
+    }
+    // one click on a handle, or Enter: push that side out by about half the letter
+    function grow(it, edge) {
+      const step = Math.max(6, Math.round(Math.max(it.w, it.h) * .5));
+      const r = moveEdge(it, edge, edge.includes("l") ? -step : edge.includes("r") ? step : 0, edge.includes("t") ? -step : edge.includes("b") ? step : 0);
+      renderBoxes(); refocus(edge); settle(it, r, edge);
+    }
     svg.addEventListener("pointerdown", (e) => {
       const edge = e.target.dataset && e.target.dataset.edge, it = itemById(state.selected);
       if (!edge || !it || busy) return;
       e.preventDefault(); svg.setPointerCapture(e.pointerId);
-      drag = { edge, it, r: { x: it.x, y: it.y, w: it.w, h: it.h }, x0: it.x, y0: it.y, x1: it.x + it.w, y1: it.y + it.h };
+      drag = { edge, it, sx: e.clientX, sy: e.clientY, moved: false, r: { x: it.x, y: it.y, w: it.w, h: it.h }, x0: it.x, y0: it.y, x1: it.x + it.w, y1: it.y + it.h };
       $("viewer").classList.add("resizing");
     });
     svg.addEventListener("pointermove", (e) => {
       if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 3) return;
+      drag.moved = true;
       const q = toPhoto(e), p = activePhoto(), d = drag, min = 4;
       if (d.edge.includes("l")) d.x0 = Math.max(0, Math.min(q.x, d.x1 - min));
       if (d.edge.includes("r")) d.x1 = Math.min(p.w, Math.max(q.x, d.x0 + min));
@@ -2081,9 +2116,21 @@ const Inkset = (() => {
     const end = async () => {
       if (!drag) return;
       const d = drag; drag = null; $("viewer").classList.remove("resizing");
+      if (!d.moved) { grow(d.it, d.edge); return; }
       await recutItem(d.it, d.r);
     };
     svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+    svg.addEventListener("keydown", (e) => {
+      const edge = e.target.dataset && e.target.dataset.edge, it = itemById(state.selected);
+      if (!edge || !it || busy) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); grow(it, edge); return; }
+      const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!dir) return;
+      e.preventDefault();
+      const step = Math.max(2, Math.round(Math.max(it.w, it.h) * (e.shiftKey ? .25 : .06)));
+      const r = moveEdge(it, edge, /[lr]/.test(edge) ? dir[0] * step : 0, /[tb]/.test(edge) ? dir[1] * step : 0);
+      renderBoxes(); refocus(edge); settle(it, r, edge);
+    });
   }
   function tileStatus(it, chosen) {
     if (it.excluded) return "off";

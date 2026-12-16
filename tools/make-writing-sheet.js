@@ -10,6 +10,7 @@ const { chromium } = require("playwright");
   for (const lang of ["en", "pl"]) {
     const out = path.join(__dirname, "..", "public", `writing-sheet-${lang}.pdf`);
     await page.goto(src + "?lang=" + lang);
+    await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: out, format: "A4", printBackground: true, preferCSSPageSize: true });
     console.log("Wrote " + out);
   }

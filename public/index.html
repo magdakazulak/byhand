@@ -23,7 +23,7 @@
 <style>
 /* real handwriting, turned into fonts with byhand itself: mine and my three kids' */
 @font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=5) format("woff2");font-display:block}
-@font-face{font-family:"H Lucy";src:url(/fonts/hand-lucy.woff2?v=4) format("woff2");font-display:block}
+@font-face{font-family:"H Lucy";src:url(/fonts/hand-lucy.woff2?v=6) format("woff2");font-display:block}
 @font-face{font-family:"H Chris";src:url(/fonts/hand-chris.woff2?v=4) format("woff2");font-display:block}
 @font-face{font-family:"H Adam";src:url(/fonts/hand-adam.woff2?v=6) format("woff2");font-display:block}
 /* handwriting fonts for the word that changes on hover (downloaded only when first used) */
@@ -170,6 +170,8 @@ html.motion .reveal.in{opacity:1;transform:none}
 .write{display:inline-block}
 html.motion .write{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.3s cubic-bezier(.55,.1,.3,1) .45s}
 html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
+/* the signatures on the story cards are written slower, like a real hand */
+html.motion #made .write{transition-duration:2.6s;transition-timing-function:cubic-bezier(.45,.05,.35,1)}
 @media (max-width:900px){
   .story{grid-template-columns:minmax(0,1fr);margin:var(--s-9) 0;padding:var(--s-8) 0 var(--s-7)}
   .story h2{max-width:none;font-size:var(--step-5)}
@@ -313,7 +315,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 1. hero -->
   <section id="hero">
     <div class="hero-text">
-      <h1 class="reveal">A&nbsp;little piece of <span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span> in&nbsp;every&nbsp;letter.</h1>
+      <h1 class="reveal">A&nbsp;little piece of <span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span> in&nbsp;every&nbsp;letter</h1>
       <p class="lead reveal" style="--d:.12s">Handwriting changes, and some of&nbsp;it you only get once. Keep the curves and quirks of&nbsp;a&nbsp;hand you never want to&nbsp;forget.</p>
       <div class="cta reveal" style="--d:.24s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
     </div>
@@ -328,7 +330,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 2. see it come to life: the result first -->
   <section class="sec" id="live" aria-labelledby="liveH">
     <div class="sec-head">
-      <h2 id="liveH" class="reveal">Write it&nbsp;once. Type it&nbsp;forever.</h2>
+      <h2 id="liveH" class="reveal">Write it&nbsp;once, type it&nbsp;forever</h2>
       <p class="reveal" style="--d:.08s">On&nbsp;the left, letters written on&nbsp;paper. On&nbsp;the right, the font made from them. Pick a&nbsp;sample, then type anything.</p>
     </div>
     <div class="ba-tabs reveal" role="tablist" aria-label="Handwriting samples"></div>
@@ -351,7 +353,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 3. made for you -->
   <section class="sec" id="made" aria-labelledby="madeH">
     <div class="sec-head">
-      <h2 id="madeH" class="reveal">Every handwriting has a&nbsp;story.</h2>
+      <h2 id="madeH" class="reveal">Every handwriting has a&nbsp;story</h2>
     </div>
     <div class="made-grid">
       <article class="made-card lift reveal">
@@ -373,7 +375,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 
   <!-- the maker's story -->
   <section class="story" id="story" aria-labelledby="storyH">
-    <h2 id="storyH" class="reveal">We&nbsp;all have handwriting worth keeping.</h2>
+    <h2 id="storyH" class="reveal">We&nbsp;all have handwriting worth keeping</h2>
     <div class="story-body reveal" style="--d:.12s">
       <p>I've always been fascinated by&nbsp;letters: how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and personalities. When my&nbsp;children started learning to&nbsp;write, I&nbsp;loved watching the way their handwriting evolved, with all its little quirks and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was both simple and completely free. So&nbsp;I&nbsp;built one myself.</p>
       <p>That's how byhand. began. What started as&nbsp;a&nbsp;personal project became something I&nbsp;wanted to&nbsp;share, because we&nbsp;all have handwriting worth keeping. Our own, or&nbsp;that of&nbsp;someone we&nbsp;love.</p>
@@ -461,7 +463,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 6. start creating: the one place to act, besides the hero -->
   <section class="start reveal" id="start" aria-labelledby="startH">
     <span class="scribble hand write" aria-hidden="true" style="font-family:'H Magda',cursive">byhand</span>
-    <h2 id="startH">Keep it&nbsp;before it&nbsp;fades.</h2>
+    <h2 id="startH">Keep it&nbsp;before it&nbsp;fades</h2>
     <p class="sub">Ten minutes with a&nbsp;pen is&nbsp;enough.</p>
     <div class="start-acts">
       <a class="btn big" href="/create">Start creating your font</a>

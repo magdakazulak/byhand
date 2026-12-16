@@ -76,11 +76,11 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .notice{margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:14px;background:var(--warn-bg);color:var(--warn);font-size:var(--step--1)}
 .notice.quiet{background:var(--sheet);color:var(--ink)}
 /* step 2 */
-.review{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-5);align-items:start}
-.viewer-col{position:sticky;top:64px;display:grid;gap:var(--s-3)}
+.review{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s-7);align-items:start}
+.viewer-col{position:sticky;top:141px;display:grid;gap:var(--s-4)}
 .photo-tabs,.filters{display:inline-flex;gap:2px;flex-wrap:wrap;padding:2px;border-radius:9px;background:var(--fill);width:fit-content;max-width:100%}
 .photo-tabs:empty{display:none}
-.filters{margin-bottom:var(--s-3)}
+
 .photo-tabs button,.filters button{font-size:var(--step--1);font-weight:500;min-height:28px;padding:3px var(--s-3);border-radius:7px;border:0;background:none;cursor:pointer;transition:background .15s}
 .photo-tabs button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--seg-on);box-shadow:var(--seg-shadow)}
 .viewer{position:relative;background:var(--sheet);border-radius:var(--r-card);overflow:hidden;line-height:0;max-height:68vh;overflow-y:auto}
@@ -91,12 +91,33 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .viewer rect.needs{stroke:var(--box-warn);stroke-width:2}
 .viewer rect.off{stroke:#6e6e73;stroke-dasharray:3 3}
 .viewer rect.sel{stroke:var(--box-sel);stroke-width:3.5;fill:color-mix(in srgb,var(--box-sel) 18%,transparent)}
-.photo-tools{display:flex;gap:var(--s-2);align-items:center;flex-wrap:wrap;font-size:var(--step--1)}
-.photo-tools label{display:flex;gap:var(--s-2);align-items:center;color:var(--muted)}
-.photo-tools input[type=range]{width:96px}
-.photo-tools .btn{min-height:30px;padding:3px var(--s-3);font-size:var(--step--1)}
-.typed{background:var(--sheet);border-radius:var(--r-card);padding:var(--s-4) var(--s-4);margin-bottom:var(--s-4)}
-.typed summary{cursor:pointer;font-weight:500;font-size:var(--step--1);color:var(--accent)}
+.viewer rect.handle{fill:#fff;stroke:var(--box-sel);stroke-width:2;touch-action:none}
+.viewer rect.h-l,.viewer rect.h-r{cursor:ew-resize}.viewer rect.h-t,.viewer rect.h-b{cursor:ns-resize}
+.viewer rect.h-tl,.viewer rect.h-br{cursor:nwse-resize}.viewer rect.h-tr,.viewer rect.h-bl{cursor:nesw-resize}
+.viewer.resizing{touch-action:none}
+/* under the photo: tools first (rotate, ink), then the quieter photo actions */
+.photo-tools{display:flex;gap:var(--s-3) var(--s-5);align-items:center;flex-wrap:wrap;margin-top:var(--s-1)}
+.tool-group{display:inline-flex;gap:2px;padding:2px;border-radius:9px;background:var(--fill)}
+.icon-btn{display:grid;place-items:center;width:40px;height:32px;padding:0;border:0;border-radius:7px;background:none;color:var(--ink);cursor:pointer;transition:background .15s}
+.icon-btn:hover:not(:disabled){background:var(--seg-on);box-shadow:var(--seg-shadow)}
+.icon-btn:disabled{opacity:.4;cursor:default}
+.icon-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ink{display:flex;gap:var(--s-2);align-items:center;font-size:var(--step--1);color:var(--muted)}
+.ink b{margin-right:var(--s-1);font-weight:500;color:var(--ink)}
+.ink input[type=range]{width:112px}
+.photo-links{display:flex;gap:var(--s-5);flex-wrap:wrap;padding-top:var(--s-3);border-top:1px solid var(--line);font-size:var(--step--1)}
+.photo-links .btn.link{font-size:var(--step--1)}
+.btn.link.quiet{color:var(--muted)}
+.btn.link.quiet:hover:not(:disabled){color:var(--accent)}
+.tile-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4);min-height:32px;margin-bottom:var(--s-3)}
+.tile-bar .filters{margin:0}
+.order-note{font-size:var(--step--1);color:var(--muted)}
+.order-note .btn.link{font-size:var(--step--1);margin-left:var(--s-1)}
+.typed{margin-left:auto}
+.typed[open]{flex-basis:100%;margin-left:0;padding:var(--s-4);border-radius:var(--r-card);background:var(--sheet)}
+.typed summary{cursor:pointer;list-style:none;font-weight:500;font-size:var(--step--1);color:var(--accent)}
+.typed summary::-webkit-details-marker{display:none}
+.typed summary:hover{text-decoration:underline}
 .typed[open] summary{margin-bottom:var(--s-2)}
 .typed small{display:block;color:var(--muted);font-size:var(--step--1);margin:2px 0 var(--s-3)}
 .typed-row{display:flex;gap:var(--s-2);align-items:center}
@@ -115,11 +136,18 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 .flag:empty{display:none}
 .flag{position:absolute;top:5px;right:6px;font-size:var(--step--2);font-weight:500;line-height:1;color:var(--muted);pointer-events:none}
 .tile.needs .flag{color:var(--warn);font-weight:600}
-#inspector{background:var(--sheet-2);border-radius:var(--r-card);padding:var(--s-4);margin-bottom:var(--s-4);display:grid;grid-template-columns:116px minmax(0,1fr);gap:var(--s-4)}
+/* editing a letter: opens inside the grid, right under the row of the clicked letter, pointing at it */
+#inspector{grid-column:1/-1;position:relative;background:var(--sheet-2);border-radius:var(--r-card);padding:var(--s-5) var(--s-5) var(--s-5);margin:var(--s-2) 0 var(--s-3);display:grid;grid-template-columns:116px minmax(0,1fr);gap:var(--s-4);box-shadow:0 0 0 2px var(--sel);animation:insIn .18s ease-out}
+#inspector::before{content:"";position:absolute;top:-9px;left:calc(var(--caret,50%) - 8px);width:16px;height:16px;background:var(--sheet-2);transform:rotate(45deg);box-shadow:-2px -2px 0 0 var(--sel);border-radius:2px 0 0 0}
+@keyframes insIn{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){#inspector{animation:none}}
+.ins-close{position:absolute;top:var(--s-2);right:var(--s-2);width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.ins-close:hover{background:var(--fill);color:var(--ink)}
 #insView{position:relative;background:var(--well);border-radius:12px;height:116px;padding:var(--s-2)}
 #insView canvas{width:100%;height:100%;object-fit:contain}
 #insCut{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--accent)}
-.ins-body{display:grid;gap:var(--s-3);min-width:0;align-content:center}
+.ins-body{display:grid;gap:var(--s-3);min-width:0;align-content:center;padding-right:var(--s-6)}
+.ins-hint{margin:0;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
 .guess{display:flex;gap:var(--s-1);flex-wrap:wrap;align-items:center;font-size:var(--step--1);color:var(--muted)}
 .guess button{min-width:32px;height:30px;border:0;border-radius:8px;background:var(--fill);cursor:pointer;font-weight:600;color:var(--ink)}
 .guess button[aria-pressed=true]{background:var(--accent-fill);color:var(--accent-ink)}
@@ -351,25 +379,34 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
           <div class="photo-tabs" id="photoTabs"></div>
           <div class="viewer" id="viewer"><div class="viewer-in"><img id="photoImg" alt="Your uploaded photo with a box around each detected character"><svg id="boxes" preserveAspectRatio="none"></svg></div></div>
           <div class="photo-tools">
-            <button class="btn" id="rotL" type="button" title="Rotate the photo a quarter turn left and scan it again">Rotate left</button>
-            <button class="btn" id="rotR" type="button" title="Rotate the photo a quarter turn right and scan it again">Rotate right</button>
-            <label for="sens">Faint ink <input id="sens" type="range" min="0" max="1" step=".05" value=".5"> Strong</label>
-            <button class="btn" id="rescan" type="button">Scan again</button>
-            <button class="btn" id="removePhoto" type="button">Remove photo</button>
-            <button class="btn" id="savePhoto" type="button">Save to&nbsp;account</button>
+            <div class="tool-group" role="group" aria-label="Rotate the photo">
+              <button class="icon-btn" id="rotL" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+              <button class="icon-btn" id="rotR" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+            </div>
+            <label class="ink" for="sens" title="Left: also picks up pale pen or pencil. Right: only dark strokes, ignores smudges. Scans again when you let go."><b>Ink</b> catch faint <input id="sens" type="range" min="0" max="1" step=".05" value=".5"> only dark</label>
+          </div>
+          <div class="photo-links">
+            <button class="btn link" id="savePhoto" type="button">Save to&nbsp;account</button>
+            <button class="btn link quiet" id="removePhoto" type="button">Remove photo</button>
           </div>
         </div>
         <div>
-          <div id="orderNote" class="notice quiet" hidden style="margin:0 0 var(--s-4)"></div>
+          <div class="tile-bar">
+          <div class="filters" id="filters" role="group" aria-label="Filter characters"></div>
+          <span id="orderNote" class="order-note" hidden></span>
           <details class="typed">
-            <summary>Type what you wrote instead</summary>
+            <summary>Type what you wrote</summary>
             <small>In&nbsp;reading order. The surest way to&nbsp;label a&nbsp;whole page, and the way to&nbsp;add characters like ą, é or&nbsp;ß.</small>
             <div class="typed-row"><textarea id="typedText" aria-label="The characters on this photo, in reading order" rows="1" spellcheck="false" placeholder="ABCDEFG…"></textarea><button class="btn" id="typedApply" type="button">Apply</button></div>
           </details>
+          </div>
+          <span id="tilesHome" hidden></span>
           <div id="inspector" hidden>
+            <button class="ins-close" id="insClose" type="button" aria-label="Close" title="Close">×</button>
             <div id="insView"><canvas id="insCanvas"></canvas><div id="insCut" hidden></div></div>
             <div class="ins-body">
               <div class="guess" id="insGuess"></div>
+              <p class="ins-hint">Part of it missing, like the dot of&nbsp;“!”? Drag the white handles of&nbsp;its box on&nbsp;the photo to&nbsp;take in&nbsp;more.</p>
               <div class="ins-actions">
                 <button class="btn" id="insUse" type="button">Use this version in&nbsp;the font</button>
                 <button class="btn" id="insExclude" type="button">Leave out</button>
@@ -379,7 +416,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
               <div class="cut-row" id="cutRow" hidden><label for="cutAt">Cut at</label><input id="cutAt" type="range" min="5" max="95" value="50"><button class="btn primary" id="cutApply" type="button">Cut</button></div>
             </div>
           </div>
-          <div class="filters" id="filters" role="group" aria-label="Filter characters"></div>
           <div id="tiles"></div>
           <p id="tilesEmpty" style="color:var(--muted)" hidden>Nothing here.</p>
         </div>
@@ -1261,7 +1297,10 @@ const Vision = (() => {
         const ov = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) + 1, nw = Math.min(wOf(a), wOf(b));
         if (ov < nw * .55) continue;
         const gap = b.y0 - a.y1, yo = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0) + 1;
-        if (gap > medH * .55 || yo > Math.min(hOf(a), hOf(b)) * .2) continue;
+        // a dot under or over a thin upright stroke may sit further away (an exclamation mark written loosely)
+        const dot = (c) => Math.max(wOf(c), hOf(c)) < medH * .45, stem = (c) => wOf(c) < hOf(c) * .6 && hOf(c) >= medH * .35;
+        const dotGap = (dot(b) && stem(a)) ? hOf(a) * 1.1 : (dot(a) && stem(b)) ? hOf(b) * .9 : 0;
+        if (gap > Math.max(medH * .55, dotGap) || yo > Math.min(hOf(a), hOf(b)) * .2) continue;
         const small = Math.min(hOf(a), hOf(b)) < medH * .45;
         const stackedPair = hOf(a) + hOf(b) + gap < medH * 1.75;
         if (!small && !stackedPair) continue;
@@ -1518,7 +1557,18 @@ const Vision = (() => {
     const hs = list.map(hOf).sort((a, b) => a - b), p90 = hs[Math.floor(hs.length * .9)] || 1;
     const medH = Math.max(6, median(hs.filter((h) => h >= p90 * .3)));
     const margin = 2;
+    // dots that belong to a thin upright stroke (the dot of ! or ?, of i or j): never dropped as specks
+    const thin = list.filter((s) => hOf(s) >= medH * .35 && wOf(s) < hOf(s) * .6);
+    const isDotOf = (c, s) => {
+      const cx = (c.x0 + c.x1) / 2, reach = Math.max(wOf(s), medH * .25);
+      if (cx < s.x0 - reach || cx > s.x1 + reach) return false;
+      const below = c.y0 - s.y1, above = s.y0 - c.y1;
+      return (below >= -1 && below <= hOf(s) * 1.1) || (above >= -1 && above <= hOf(s) * .9);
+    };
+    const dotLike = (c) => Math.max(wOf(c), hOf(c)) < medH * .45 && c.area >= 3;
+    const keepDot = new Set(list.filter((c) => dotLike(c) && thin.some((s) => s !== c && isDotOf(c, s))));
     list = list.filter((c) => {
+      if (keepDot.has(c)) return !(c.x0 < margin || c.y0 < margin || c.x1 >= W - margin || c.y1 >= H - margin);
       const w = wOf(c), h = hOf(c);
       if (w > W * .55 || h > H * .55) return false; // page edge or table
       if (c.x0 < margin || c.y0 < margin || c.x1 >= W - margin || c.y1 >= H - margin) return false; // cut off by the photo
@@ -1571,7 +1621,27 @@ const Vision = (() => {
     }
     return best;
   }
-  return { analyze, estimateSkew, align, classify, sliceAt, resolveLabels, rankList, median, markGuess };
+  // Cut whatever ink lies inside a box the person drew on the photo (straightened image coordinates).
+  function cropRegion(img, r, sensitivity) {
+    const m = 16, X0 = Math.max(0, Math.floor(r.x) - m), Y0 = Math.max(0, Math.floor(r.y) - m);
+    const X1 = Math.min(img.width, Math.ceil(r.x + r.w) + m), Y1 = Math.min(img.height, Math.ceil(r.y + r.h) + m);
+    const W = X1 - X0, H = Y1 - Y0, sub = new Uint8ClampedArray(W * H * 4);
+    for (let y = 0; y < H; y++) sub.set(img.data.subarray(((Y0 + y) * img.width + X0) * 4, ((Y0 + y) * img.width + X1) * 4), y * W * 4);
+    const ink = inkMap(sub, W, H), sens = sensitivity === undefined ? .5 : sensitivity;
+    const T = Math.max(.06, otsu(ink, .05) * (.65 + sens * .7)), lo = T * .6;
+    const bx0 = Math.max(0, Math.round(r.x) - X0), by0 = Math.max(0, Math.round(r.y) - Y0), bx1 = Math.min(W - 1, Math.round(r.x + r.w) - X0), by1 = Math.min(H - 1, Math.round(r.y + r.h) - Y0);
+    const mk = new Uint8Array(W * H);
+    for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) if (ink[y * W + x] >= lo) mk[y * W + x] = 1;
+    const { lab, comps } = components(mk, W, H), keep = new Set();
+    const strong = new Set(); for (let i = 0; i < lab.length; i++) if (lab[i] && ink[i] >= T) strong.add(lab[i]);
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (const c of comps) if (strong.has(c.labels[0]) && c.area >= 3) { keep.add(c.labels[0]); x0 = Math.min(x0, c.x0); y0 = Math.min(y0, c.y0); x1 = Math.max(x1, c.x1); y1 = Math.max(y1, c.y1); }
+    if (x1 < 0) return null;
+    const it = cropInk({ labels: [...keep], x0, y0, x1, y1 }, lab, ink, W, H, T);
+    it.x += X0; it.y += Y0;
+    return it;
+  }
+  return { analyze, estimateSkew, align, classify, sliceAt, resolveLabels, rankList, median, markGuess, cropRegion };
 })();
 
 /* ---- Application: state, storage, screens ---- */
@@ -1654,7 +1724,7 @@ const Inkset = (() => {
   }
   function setBusy(v) {
     busy = v;
-    for (const id of ["pick", "addMore", "sample", "rotL", "rotR", "rescan", "removePhoto", "savePhoto", "typedApply"]) $(id).disabled = v;
+    for (const id of ["pick", "addMore", "sample", "rotL", "rotR", "sens", "removePhoto", "savePhoto", "typedApply"]) $(id).disabled = v;
   }
   const inkColor = () => getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
   function hexRGB(c) { const m = /^#(..)(..)(..)$/.exec(c); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [30, 40, 70]; }
@@ -1842,6 +1912,17 @@ const Inkset = (() => {
   }
   function renderBoxes() {
     const svg = $("boxes"), ns = "http://www.w3.org/2000/svg";
+    const sel = itemById(state.selected), k = (activePhoto() ? activePhoto().w : 1) / Math.max(1, svg.clientWidth || 1), hs = 9 * k;
+    // corner handles only when the box is big enough for them not to cover the side handles (a thin "!" or "l")
+    const corners = sel && sel.w >= hs * 3 && sel.h >= hs * 3;
+    const handles = sel && sel.photoId === state.activePhoto ? [
+      ...(corners ? [["tl", sel.x, sel.y], ["tr", sel.x + sel.w, sel.y], ["bl", sel.x, sel.y + sel.h], ["br", sel.x + sel.w, sel.y + sel.h]] : []),
+      ["l", sel.x, sel.y + sel.h / 2], ["r", sel.x + sel.w, sel.y + sel.h / 2], ["t", sel.x + sel.w / 2, sel.y], ["b", sel.x + sel.w / 2, sel.y + sel.h]].map(([e, x, y]) => {
+      const h = document.createElementNS(ns, "rect");
+      h.setAttribute("x", x - hs / 2); h.setAttribute("y", y - hs / 2); h.setAttribute("width", hs); h.setAttribute("height", hs);
+      h.setAttribute("class", `handle h-${e}`); h.dataset.edge = e;
+      return h;
+    }) : [];
     svg.replaceChildren(...currentItems().map((it) => {
       const r = document.createElementNS(ns, "rect");
       for (const [k, v] of [["x", it.x], ["y", it.y], ["width", it.w], ["height", it.h]]) r.setAttribute(k, v);
@@ -1849,7 +1930,65 @@ const Inkset = (() => {
       r.dataset.id = it.id;
       const t = document.createElementNS(ns, "title"); t.textContent = it.label || "unlabelled"; r.append(t);
       return r;
-    }));
+    }), ...handles);
+  }
+  /* resizing the selected box on the photo, then cutting the letter again from the new box */
+  const pixCache = new Map();
+  async function photoPixels(p) {
+    if (pixCache.has(p.url)) return pixCache.get(p.url);
+    const bmp = await createImageBitmap(p.blob), cv = document.createElement("canvas"); cv.width = p.w; cv.height = p.h;
+    const c = cv.getContext("2d", { willReadFrequently: true }); c.drawImage(bmp, 0, 0, p.w, p.h); if (bmp.close) bmp.close();
+    const img = c.getImageData(0, 0, p.w, p.h); pixCache.clear(); pixCache.set(p.url, img);
+    return img;
+  }
+  async function recutItem(it, r) {
+    const p = state.photos.find((x) => x.id === it.photoId);
+    if (!p) return;
+    // boxes that now lie mostly inside this one (a dot found on its own, half a letter) become part of it
+    const share = (o) => { const w = Math.min(o.x + o.w, r.x + r.w) - Math.max(o.x, r.x), h = Math.min(o.y + o.h, r.y + r.h) - Math.max(o.y, r.y); return w > 0 && h > 0 ? w * h / Math.max(1, o.w * o.h) : 0; };
+    const joined = state.items.filter((o) => o !== it && o.photoId === it.photoId && share(o) >= .5);
+    const u = { x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h };
+    for (const o of joined) { u.x0 = Math.min(u.x0, o.x); u.y0 = Math.min(u.y0, o.y); u.x1 = Math.max(u.x1, o.x + o.w); u.y1 = Math.max(u.y1, o.y + o.h); }
+    const fresh = Vision.cropRegion(await photoPixels(p), { x: u.x0, y: u.y0, w: u.x1 - u.x0, h: u.y1 - u.y0 }, p.sensitivity);
+    if (!fresh) { toast("No ink in that box. Make it a little bigger."); renderBoxes(); return; }
+    Object.assign(it, { x: fresh.x, y: fresh.y, w: fresh.w, h: fresh.h, aw: fresh.aw, ah: fresh.ah, alpha: fresh.alpha });
+    Vision.classify(net, it);
+    const ranked = Vision.rankList(it.probs);
+    it.guesses = ranked.map((x) => x.ch);
+    // a new box means a new reading, unless the person typed the label themselves
+    if (it.basis !== "manual" && it.basis !== "typed") { it.label = ranked[0].ch; it.conf = ranked[0].p; it.basis = "auto"; }
+    if (joined.length) state.items = state.items.filter((o) => !joined.includes(o));
+    renderTiles(); refreshAfterEdit();
+    if (joined.length) toast(joined.length === 1 ? "Joined with the mark inside the box." : `Joined with ${joined.length} marks inside the box.`);
+  }
+  function bindBoxEditing() {
+    const svg = $("boxes");
+    let drag = null;
+    const toPhoto = (e) => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); };
+    svg.addEventListener("pointerdown", (e) => {
+      const edge = e.target.dataset && e.target.dataset.edge, it = itemById(state.selected);
+      if (!edge || !it || busy) return;
+      e.preventDefault(); svg.setPointerCapture(e.pointerId);
+      drag = { edge, it, r: { x: it.x, y: it.y, w: it.w, h: it.h }, x0: it.x, y0: it.y, x1: it.x + it.w, y1: it.y + it.h };
+      $("viewer").classList.add("resizing");
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const q = toPhoto(e), p = activePhoto(), d = drag, min = 4;
+      if (d.edge.includes("l")) d.x0 = Math.max(0, Math.min(q.x, d.x1 - min));
+      if (d.edge.includes("r")) d.x1 = Math.min(p.w, Math.max(q.x, d.x0 + min));
+      if (d.edge.includes("t")) d.y0 = Math.max(0, Math.min(q.y, d.y1 - min));
+      if (d.edge.includes("b")) d.y1 = Math.min(p.h, Math.max(q.y, d.y0 + min));
+      d.r = { x: d.x0, y: d.y0, w: d.x1 - d.x0, h: d.y1 - d.y0 };
+      Object.assign(d.it, { x: d.r.x, y: d.r.y, w: d.r.w, h: d.r.h });
+      renderBoxes();
+    });
+    const end = async () => {
+      if (!drag) return;
+      const d = drag; drag = null; $("viewer").classList.remove("resizing");
+      await recutItem(d.it, d.r);
+    };
+    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
   }
   function tileStatus(it, chosen) {
     if (it.excluded) return "off";
@@ -1894,6 +2033,7 @@ const Inkset = (() => {
       styleTile(t, it, chosen);
       frag.append(t);
     }
+    $("tilesHome").after($("inspector"));   // keep the edit panel in the page while the grid is rebuilt
     box.replaceChildren(frag);
     $("tilesEmpty").hidden = list.length > 0;
     renderInspector();
@@ -1927,6 +2067,7 @@ const Inkset = (() => {
     const it = itemById(state.selected), ins = $("inspector");
     ins.hidden = !it;
     if (!it) return;
+    placeInspector();
     paintInk($("insCanvas"), it);
     const g = $("insGuess"), opts = (it.guesses || []).slice();
     if (it.label && !opts.includes(it.label)) opts.unshift(it.label);
@@ -1943,6 +2084,17 @@ const Inkset = (() => {
     const row = currentItems(), i = row.indexOf(it);
     $("insMerge").disabled = i < 0 || i >= row.length - 1;
     updateCutLine();
+  }
+  // put the edit panel straight under the row that holds the selected letter, with its caret under that letter
+  function placeInspector() {
+    const ins = $("inspector"), box = $("tiles"), t = box.querySelector(`.tile[data-id="${state.selected}"]`);
+    if (!t) { if (ins.parentNode === box) $("tilesHome").after(ins); return; }
+    const tiles = Array.from(box.querySelectorAll(".tile")), top = t.offsetTop;
+    let last = t;
+    for (let i = tiles.indexOf(t) + 1; i < tiles.length && tiles[i].offsetTop === top; i++) last = tiles[i];
+    if (last.nextElementSibling !== ins) last.after(ins);
+    const tr = t.getBoundingClientRect(), br = box.getBoundingClientRect();
+    ins.style.setProperty("--caret", Math.round(tr.left - br.left + tr.width / 2) + "px");
   }
   function syncTileInput(it) { const t = $("tiles").querySelector(`[data-id="${it.id}"] input`); if (t) t.value = it.label || ""; }
   function updateCutLine() {
@@ -1997,7 +2149,8 @@ const Inkset = (() => {
       delete state.notes[state.activePhoto];
       renderTiles(); renderBoxes(); renderOrderNote(); scheduleSave(); rebuildSoon();
     };
-    el.append(n.typed ? `Labels now follow the text you typed. ${n.typed} ` : "These look written in alphabetical order, so the labels follow that order. ", undo);
+    el.title = n.typed ? "" : "The letters look written in alphabetical order, so their labels follow that order.";
+    el.append(n.typed ? `Labels follow your text. ${n.typed}` : "Read in A–Z order.", undo);
   }
   function applyTyped() {
     const p = state.activePhoto, raw = $("typedText").value;
@@ -2220,10 +2373,13 @@ const Inkset = (() => {
       if (files.length) { e.preventDefault(); addFiles(files); }
     });
     $("boxes").addEventListener("click", (e) => { const id = +e.target.dataset.id; if (id) select(id, true); });
+    bindBoxEditing();
     const tiles = $("tiles");
-    tiles.addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t && +t.dataset.id !== state.selected) select(+t.dataset.id); });
-    tiles.addEventListener("focusin", (e) => { if (e.target.tagName !== "INPUT") return; e.target.select(); const t = e.target.closest(".tile"); if (+t.dataset.id !== state.selected) select(+t.dataset.id); });
+    const inPanel = (e) => e.target.closest("#inspector");
+    tiles.addEventListener("click", (e) => { if (inPanel(e)) return; const t = e.target.closest(".tile"); if (t && +t.dataset.id !== state.selected) select(+t.dataset.id); });
+    tiles.addEventListener("focusin", (e) => { if (inPanel(e) || e.target.tagName !== "INPUT") return; e.target.select(); const t = e.target.closest(".tile"); if (+t.dataset.id !== state.selected) select(+t.dataset.id); });
     tiles.addEventListener("input", (e) => {
+      if (inPanel(e)) return;
       const it = itemById(+e.target.closest(".tile").dataset.id), chars = Array.from(e.target.value.normalize("NFC").replace(/\s/g, ""));
       const last = chars.length ? chars[chars.length - 1] : "";
       if (last && last.codePointAt(0) > 0xffff) { toast("Emoji and other special symbols can't go in this font."); e.target.value = it.label || ""; return; }
@@ -2231,14 +2387,16 @@ const Inkset = (() => {
       setLabel(it, last, "manual");
     });
     tiles.addEventListener("keydown", (e) => {
-      if (e.key !== "Enter") return;
+      if (e.key !== "Enter" || inPanel(e)) return;
       e.preventDefault();
       const it = itemById(+e.target.closest(".tile").dataset.id);
       if (it.label) { it.conf = 1; it.basis = it.basis === "auto" ? "manual" : it.basis; refreshAfterEdit(); }
-      const inputs = Array.from(tiles.querySelectorAll("input")), at = inputs.indexOf(e.target);
+      const inputs = Array.from(tiles.querySelectorAll(".tile input")), at = inputs.indexOf(e.target);
       const next = inputs.slice(at + 1).find((i) => i.closest(".tile").classList.contains("needs")) || inputs[at + 1];
       if (next) next.focus();
     });
+    $("insClose").onclick = () => { state.selected = null; refreshStates(); };
+    addEventListener("resize", () => { if (state.selected != null) placeInspector(); });
     $("insUse").onclick = () => {
       const it = itemById(state.selected);
       state.items.forEach((o) => { if (o.label === it.label) o.preferred = false; });
@@ -2252,7 +2410,8 @@ const Inkset = (() => {
     $("typedApply").onclick = applyTyped;
     $("rotL").onclick = () => redo(activePhoto(), -1);
     $("rotR").onclick = () => redo(activePhoto(), 1);
-    $("rescan").onclick = () => { const p = activePhoto(); p.sensitivity = +$("sens").value; redo(p, 0); };
+    // the ink slider scans again as soon as it is let go: no separate button
+    $("sens").onchange = () => { const p = activePhoto(); p.sensitivity = +$("sens").value; redo(p, 0); };
     $("removePhoto").onclick = async () => {
       const p = activePhoto();
       if (!(await confirmBox("Remove this photo?", "Its letters will be taken out of your font.", "Remove"))) return;

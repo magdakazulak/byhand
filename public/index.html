@@ -32,7 +32,7 @@
 .cta-alt .btn.link{font-size:var(--step--1)}
 .btn.cta-btn{min-height:56px;padding:var(--s-3) var(--s-6);font-size:var(--step-1);font-weight:600;text-decoration:none}
 .how{margin:var(--s-10) 0;text-align:left;padding:var(--s-8) clamp(var(--s-4),4vw,var(--s-8)) var(--s-8);border-radius:14px;background:var(--card)}
-.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1}
+.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5.6vw,var(--step-8));letter-spacing:-.02em;line-height:1.1}
 .how > p{margin:var(--s-4) 0 var(--s-7);font-size:var(--step-0)}
 .how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
 .how-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);padding:var(--s-6) var(--s-6) var(--s-7);border-radius:10px;background:var(--sheet)}
@@ -71,7 +71,7 @@ html.motion .reveal.in{opacity:1;transform:none}
 /* ---- sections ---- */
 .sec{margin:var(--s-10) 0}
 .sec-head{max-width:40em;margin:0 0 var(--s-7);text-align:left}
-.sec-head h2,.how h2,.start h2,.faq h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1}
+.sec-head h2,.how h2,.start h2,.faq h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5.6vw,var(--step-8));letter-spacing:-.02em;line-height:1.1}
 .sec-head p{margin:var(--s-4) 0 0;font-size:var(--step-0);color:var(--muted);max-width:34em;text-wrap:pretty}
 .hand{font-weight:400;letter-spacing:0}
 
@@ -157,15 +157,16 @@ html.motion .reveal.in{opacity:1;transform:none}
 }
 
 
-/* the maker's story */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:var(--s-9) 0 0;border-top:1px solid var(--line)}
-.story h2{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1;max-width:7.6em}
-.story h2::before{content:"\201C";position:absolute;left:-.5em;top:-.18em;font-size:1.6em;color:var(--accent);line-height:1}
-.story-body{font-size:var(--step-1);line-height:1.65;max-width:32em}
-.story-body p{margin:0 0 var(--s-5);text-wrap:pretty}
-.sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-6)!important}
-.sign .hand{margin-left:clamp(var(--s-8),48%,18rem);transform:translateY(var(--s-4)) rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-4);line-height:1;color:var(--accent)}
-.sign small{font-size:var(--step--1);color:var(--muted)}
+/* the maker's story: a full-width colour band, big type, key words in my own hand; words light up as you scroll */
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:var(--s-10) 0;color:#fbf4ea;background:var(--story-bg);box-shadow:0 0 0 100vmax var(--story-bg);clip-path:inset(0 -100vmax)}
+:root{--story-bg:#7d2f3c;--story-key:#ffd27a}
+.story-label{margin:0;padding-top:.6em;font:500 var(--step--1)/1.4 var(--font);letter-spacing:.06em;text-transform:uppercase;color:rgba(251,244,234,.75)}
+.story-text{margin:0;font:500 clamp(1.75rem,3.6vw,3.4rem)/1.14 var(--font);letter-spacing:-.025em;text-wrap:pretty}
+.story-text .k{font:400 1.32em/1 'H Magda',cursive;letter-spacing:0;color:var(--story-key);white-space:nowrap}
+html.motion .story-text .w{opacity:.22;transition:opacity .35s ease}
+html.motion .story-text .w.lit{opacity:1}
+.sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-7) 0 0}
+.sign .hand{margin-left:auto;margin-right:clamp(0px,8%,6rem);transform:rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-6);line-height:1;color:#fbf4ea}
 /* handwriting writes itself on, left to right, once its block comes into view (only with motion allowed) */
 .write{display:inline-block}
 html.motion .write{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.3s cubic-bezier(.55,.1,.3,1) .45s}
@@ -173,13 +174,10 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 /* the signatures on the story cards are written slower, like a real hand */
 html.motion #made .write{transition-duration:2.6s;transition-timing-function:cubic-bezier(.45,.05,.35,1)}
 @media (max-width:900px){
-  .story{grid-template-columns:minmax(0,1fr);margin:var(--s-9) 0;padding:var(--s-8) 0 var(--s-7)}
-  .story h2{max-width:none;font-size:var(--step-5)}
-  .story h2::before{position:static;display:block;height:.45em}
+  .story{grid-template-columns:minmax(0,1fr);margin:var(--s-9) 0;padding:var(--s-9) 0}
 }
 @media (max-width:600px){
-  .story{margin:var(--s-8) 0}
-  .story-body{font-size:var(--step-0);line-height:1.7}
+  .story{margin:var(--s-8) 0;padding:var(--s-8) 0}
 }
 
 
@@ -190,7 +188,7 @@ body{background:var(--band)}
 #hero::before{content:"";position:absolute;z-index:-1;top:-80px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--paper)}
 /* 1. hero: words on the left, a child's note turning into a font on the right */
 #hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s-7) var(--s-8);align-items:center;padding:var(--s-10) 0 var(--s-10)}
-#hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-6),6.4vw,var(--step-9));line-height:1;letter-spacing:-.028em}
+#hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-7),7.4vw,6.4rem);line-height:.98;letter-spacing:-.028em}
 .lead{text-wrap:pretty;margin:var(--s-6) 0 0;max-width:30em;font-size:clamp(var(--step-0),1.5vw,var(--step-1));line-height:1.5;color:var(--ink)}
 .cta{margin-top:var(--s-6)}
 .hero-art{position:relative;margin:0;min-height:480px}
@@ -375,11 +373,10 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 
   <!-- the maker's story -->
   <section class="story" id="story" aria-labelledby="storyH">
-    <h2 id="storyH" class="reveal">We&nbsp;all have handwriting worth keeping</h2>
-    <div class="story-body reveal" style="--d:.12s">
-      <p>I've always been fascinated by&nbsp;letters: how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and personalities. When my&nbsp;children started learning to&nbsp;write, I&nbsp;loved watching the way their handwriting evolved, with all its little quirks and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was both simple and completely free. So&nbsp;I&nbsp;built one myself.</p>
-      <p>That's how byhand. began. What started as&nbsp;a&nbsp;personal project became something I&nbsp;wanted to&nbsp;share, because we&nbsp;all have handwriting worth keeping. Our own, or&nbsp;that of&nbsp;someone we&nbsp;love.</p>
-      <p class="sign"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
+    <h2 id="storyH" class="story-label">Why I&nbsp;made byhand</h2>
+    <div class="story-body">
+      <p class="story-text" id="storyText">I've always loved letters: how a&nbsp;handful of&nbsp;shapes can take on&nbsp;a&nbsp;thousand <em class="k">personalities</em>. When my&nbsp;children learned to&nbsp;write, every wobbly “a” and backwards “s” was a&nbsp;little piece of&nbsp;<em class="k">them</em>. I&nbsp;wanted to&nbsp;keep it&nbsp;before it&nbsp;<em class="k">changed</em>. I&nbsp;couldn't find a&nbsp;simple, free tool, so&nbsp;I&nbsp;<em class="k">built one</em>. Now it's yours, for your own hand or&nbsp;for someone you <em class="k">love</em>.</p>
+      <p class="sign reveal"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
     </div>
   </section>
 
@@ -593,6 +590,34 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
     tabs.append(b);
   });
   show(0);
+})();
+/* story: wrap each word, then light them up in reading order as the text moves up the screen */
+(function () {
+  const el = document.getElementById("storyText");
+  if (!el || !document.documentElement.classList.contains("motion")) return;
+  const words = [];
+  const walk = (node) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/( +)/).forEach((t) => { if (!t) return; if (/^ +$/.test(t)) { frag.append(t); return; } const w = document.createElement("span"); w.className = "w"; w.textContent = t; words.push(w); frag.append(w); });
+        n.replaceWith(frag);
+      } else if (n.classList && n.classList.contains("k")) { n.classList.add("w"); words.push(n); }
+      else walk(n);
+    }
+  };
+  walk(el);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = el.getBoundingClientRect(), vh = innerHeight;
+    // starts when the text's top reaches 80% of the screen, done when its bottom reaches 55%
+    const p = Math.min(1, Math.max(0, (vh * .8 - r.top) / (r.height + vh * .25)));
+    const n = Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle("lit", i < n));
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update); update();
 })();
 /* hero: the child's note gets uneven letters, and the font card types a few lines in that hand */
 (function () {

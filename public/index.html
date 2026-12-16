@@ -161,10 +161,10 @@ html.motion .reveal.in{opacity:1;transform:none}
 .story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:var(--s-9) 0 0;border-top:1px solid var(--line)}
 .story h2{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1;max-width:7.6em}
 .story h2::before{content:"\201C";position:absolute;left:-.5em;top:-.18em;font-size:1.6em;color:var(--accent);line-height:1}
-.story-body{font-size:var(--step-0);line-height:1.5;max-width:32em}
-.story-body p{margin:0 0 var(--s-4);text-wrap:pretty}
+.story-body{font-size:var(--step-1);line-height:1.65;max-width:32em}
+.story-body p{margin:0 0 var(--s-5);text-wrap:pretty}
 .sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-6)!important}
-.sign .hand{margin-left:clamp(var(--s-7),38%,14rem);transform:rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-4);line-height:1;color:var(--accent)}
+.sign .hand{margin-left:clamp(var(--s-8),48%,18rem);transform:translateY(var(--s-4)) rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-4);line-height:1;color:var(--accent)}
 .sign small{font-size:var(--step--1);color:var(--muted)}
 /* handwriting writes itself on, left to right, once its block comes into view (only with motion allowed) */
 .write{display:inline-block}
@@ -177,7 +177,7 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 }
 @media (max-width:600px){
   .story{margin:var(--s-8) 0}
-  .story-body{font-size:var(--step-0)}
+  .story-body{font-size:var(--step-0);line-height:1.7}
 }
 
 
@@ -314,7 +314,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <section id="hero">
     <div class="hero-text">
       <h1 class="reveal">A&nbsp;little piece of <span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span> in&nbsp;every&nbsp;letter.</h1>
-      <p class="lead reveal" style="--d:.12s">Some things are impossible to&nbsp;recreate once they're gone. Preserve the familiar curves, little quirks and imperfections of&nbsp;a&nbsp;handwriting you never want to&nbsp;forget.</p>
+      <p class="lead reveal" style="--d:.12s">Handwriting changes, and some of&nbsp;it you only get once. Keep the curves and quirks of&nbsp;a&nbsp;hand you never want to&nbsp;forget.</p>
       <div class="cta reveal" style="--d:.24s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
     </div>
     <figure class="hero-art reveal" style="--d:.2s" role="img" aria-label="A note handwritten by a child, and the same handwriting being typed as a font">
@@ -335,7 +335,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
     <div class="ba-grid reveal" style="--d:.1s">
       <figure>
         <div class="paper"><p class="hand" id="baPaper" aria-label="Handwritten alphabet"></p></div>
-        <figcaption><b>Before</b> · written once, on&nbsp;paper</figcaption>
+        <figcaption><b>Before:</b> written once, on&nbsp;paper</figcaption>
       </figure>
       <div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
       <figure>
@@ -343,7 +343,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
           <div class="doc-bar"><i></i><i></i><i></i><span id="baFont"></span></div>
           <textarea class="hand" id="baType" spellcheck="false" aria-label="Type to try this handwriting"></textarea>
         </div>
-        <figcaption><b>After</b> · a&nbsp;font you can type with. Go&nbsp;on, try it.</figcaption>
+        <figcaption><b>After:</b> a&nbsp;font you can type with. Go&nbsp;on, try it.</figcaption>
       </figure>
     </div>
   </section>
@@ -365,7 +365,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
         <span class="who">For a&nbsp;keepsake</span>
         <div class="sig hand write" style="font-family:'H Adam',cursive">Love, Adam</div>
         <h3>Someone you love</h3>
-        <p>A&nbsp;grandparent's recipe cards, a&nbsp;child's first letters, a&nbsp;note from dad. Keep the way they wrote, and use it&nbsp;again for birthdays, keepsakes and quiet moments.</p>
+        <p>A&nbsp;grandparent's recipe cards, a&nbsp;child's first letters, a&nbsp;note from dad. Keep the way they wrote, and use it&nbsp;again for birthday cards and little keepsakes.</p>
         <ul class="chips"><li>Family recipes</li><li>A&nbsp;child's first letters</li><li>Gifts &amp;&nbsp;memories</li></ul>
       </article>
     </div>
@@ -375,7 +375,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <section class="story" id="story" aria-labelledby="storyH">
     <h2 id="storyH" class="reveal">We&nbsp;all have handwriting worth keeping.</h2>
     <div class="story-body reveal" style="--d:.12s">
-      <p>I've always been fascinated by&nbsp;letters —&nbsp;how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and personalities. When my&nbsp;children started learning to&nbsp;write, I&nbsp;found myself captivated by&nbsp;the way their handwriting evolved, with all its little quirks and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was both simple and completely free. So&nbsp;I&nbsp;built one myself.</p>
+      <p>I've always been fascinated by&nbsp;letters: how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and personalities. When my&nbsp;children started learning to&nbsp;write, I&nbsp;loved watching the way their handwriting evolved, with all its little quirks and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was both simple and completely free. So&nbsp;I&nbsp;built one myself.</p>
       <p>That's how byhand. began. What started as&nbsp;a&nbsp;personal project became something I&nbsp;wanted to&nbsp;share, because we&nbsp;all have handwriting worth keeping. Our own, or&nbsp;that of&nbsp;someone we&nbsp;love.</p>
       <p class="sign"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
     </div>
@@ -402,7 +402,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
         <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>
         <span class="n">Step 3</span>
         <h3>Check &amp;&nbsp;download</h3>
-        <p>Check the letters we&nbsp;found, give your font a&nbsp;name and download it, ready to&nbsp;use, share and keep.</p>
+        <p>Check the letters we&nbsp;found, give your font a&nbsp;name and download it, ready to&nbsp;use.</p>
       </li>
     </ol>
   </section>
@@ -411,7 +411,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <div>
   <section class="faq" id="faq" aria-labelledby="faqH">
     <div class="faq-head reveal">
-      <h2 id="faqH">Questions, answered</h2>
+      <h2 id="faqH">Questions</h2>
       <p>Still not sure? <a href="/create?sample">Try it&nbsp;with our sample sheet</a>.<br>It&nbsp;takes a&nbsp;minute.</p>
     </div>
     <div class="faq-list reveal" style="--d:.1s">
@@ -438,7 +438,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
       </details>
       <details>
         <summary>Do&nbsp;I&nbsp;need the template?</summary>
-        <div class="a"><p>No. Any plain sheet works. The template simply keeps the letters in&nbsp;order and spaced out, which makes the result more accurate. Its grey print is&nbsp;ignored when scanning. There's an&nbsp;English version and a&nbsp;Polish one with ą, ć, ę, ł, ń, ó, ś, ź and ż.</p></div>
+        <div class="a"><p>No. Any plain sheet works. The template keeps the letters in&nbsp;order and spaced out, which makes the result more accurate. Its grey print is&nbsp;ignored when scanning. There's an&nbsp;English version and a&nbsp;Polish one with ą, ć, ę, ł, ń, ó, ś, ź and ż.</p></div>
       </details>
       <details>
         <summary>Which photo formats can I&nbsp;upload?</summary>
@@ -462,10 +462,10 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <section class="start reveal" id="start" aria-labelledby="startH">
     <span class="scribble hand write" aria-hidden="true" style="font-family:'H Magda',cursive">byhand</span>
     <h2 id="startH">Keep it&nbsp;before it&nbsp;fades.</h2>
-    <p class="sub">A&nbsp;pen, a&nbsp;sheet of&nbsp;paper and a&nbsp;few minutes. That's all it&nbsp;takes.</p>
+    <p class="sub">Ten minutes with a&nbsp;pen is&nbsp;enough.</p>
     <div class="start-acts">
       <a class="btn big" href="/create">Start creating your font</a>
-      <p class="tpl">Download the template: <a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">English</a> · <a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">polski</a></p>
+      <p class="tpl">Download the template: <a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">English</a> or&nbsp;<a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">polski</a></p>
     </div>
   </section>
   </div>

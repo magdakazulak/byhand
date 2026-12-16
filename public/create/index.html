@@ -2774,7 +2774,7 @@ const Cloud = (() => {
   }
   function fontCard(row, gen) {
     const card = el("div", "lib-card"), sample = el("div", "lib-sample", "Aa Bb Cc 123");
-    const meta = el("div", "lib-meta"); meta.append(el("b", "", row.family), el("small", "", `${when(row.created_at)}${row.glyph_count ? ` · ${row.glyph_count} characters` : ""}`));
+    const meta = el("div", "lib-meta"); meta.append(el("b", "", row.family), el("small", "", `${when(row.created_at)}${row.glyph_count ? `, ${row.glyph_count} characters` : ""}`));
     const actions = el("div", "lib-actions");
     actions.append(
       button("Download", async (e) => {

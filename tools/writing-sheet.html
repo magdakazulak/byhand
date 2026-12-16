@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>byhand – writing sheet</title>
+<!--
+  Source of public/writing-sheet.pdf. Rebuild with: node tools/make-writing-sheet.js
+  Everything printed here is pale grey on purpose: the scanner in public/index.html ignores
+  marks that never reach full ink strength, so only the person's dark pen is picked up.
+  Characters run A–Z, a–z, 0–9 in reading order, which the scanner uses to label them.
+  Add ?lang=pl for the Polish text. Open with #filled to see the sheet filled in with a handwriting font (used for testing).
+-->
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff}
+body{width:210mm;height:297mm;padding:14mm 14mm 10mm;font-family:Arial,"Liberation Sans",sans-serif;color:#c8c8c8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;padding-bottom:3mm;margin-bottom:6mm}
+h1{margin:0;font-size:20pt;font-weight:800;letter-spacing:-.04em;line-height:1}
+.intro{margin:0;font-size:8pt;line-height:1.4;max-width:100mm;text-align:right}
+.row{position:relative;height:30mm;margin-bottom:5.5mm}
+.row .label{position:absolute;left:0;top:-3.6mm;font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase}
+/* full-width lines: long and thin, so the scanner treats them as ruled paper */
+.row::before,.row::after{content:"";position:absolute;left:0;right:0;height:0;border-top:.25mm solid #d2d2d2}
+.row::before{top:6mm}        /* cap height */
+.row::after{top:21mm}        /* baseline */
+.cells{position:absolute;inset:0;display:grid;grid-template-columns:repeat(13,1fr)}
+.cell{position:relative}
+.cell + .cell{border-left:.25mm dashed #e0e0e0}
+.hint{position:absolute;left:0;right:0;bottom:1mm;text-align:center;font-size:7.5pt}
+.ink{position:absolute;left:0;right:0;top:4.5mm;text-align:center;font:400 15mm/1 "Bradley Hand","Chalkboard SE",cursive;color:#1b1b2a;display:none}
+html.filled .ink{display:block}
+/* the Polish sheet has two more rows: make every row a little shorter so it all fits on A4 */
+html.tight header{margin-bottom:4mm}
+html.tight .row{height:25mm;margin-bottom:4.2mm}
+html.tight .row::before{top:5mm}
+html.tight .row::after{top:17.5mm}
+html.tight .ink{top:3.2mm;font-size:12.5mm}
+html.tight .hint{bottom:.5mm}
+footer{position:absolute;left:14mm;right:14mm;bottom:10mm;display:flex;justify-content:space-between;font-size:7pt}
+</style>
+</head>
+<body>
+<header>
+  <h1>byhand</h1>
+  <p class="intro" data-t="intro"></p>
+</header>
+<main id="rows"></main>
+<footer><span data-t="foot1"></span><span data-t="foot2"></span></footer>
+<script>
+const TEXT = {
+  en: {
+    title: "byhand – writing sheet",
+    intro: "Write one character in each box with a dark pen, sitting on the lower line. Leave a gap between them. Then photograph the page straight from above, in even light, and upload the photo.",
+    foot1: "Writing sheet · A–Z, a–z, 0–9", foot2: "The grey print is ignored by the scanner.",
+    caps: "Capitals", small: "Small letters", nums: "Numbers", punct: "Punctuation (optional)"
+  },
+  pl: {
+    title: "byhand – arkusz do pisania",
+    intro: "Wpisz ciemnym długopisem po jednym znaku w każdą kratkę, tak żeby stał na dolnej linii. Zostaw odstęp między znakami. Potem zrób zdjęcie kartki prosto z góry, w równym świetle, i wgraj je do aplikacji.",
+    foot1: "Arkusz do pisania · A–Z, a–z, 0–9, ą–ż", foot2: "Szary nadruk jest pomijany przy skanowaniu.",
+    caps: "Wielkie litery", small: "Małe litery", nums: "Cyfry", punct: "Interpunkcja (opcjonalnie)", polish: "Polskie litery"
+  }
+};
+const lang = new URLSearchParams(location.search).get("lang") === "pl" ? "pl" : "en", t = TEXT[lang];
+document.documentElement.lang = lang; document.title = t.title;
+for (const el of document.querySelectorAll("[data-t]")) el.textContent = t[el.dataset.t];
+const rows = [
+  [t.caps, "ABCDEFGHIJKLM"],
+  ["", "NOPQRSTUVWXYZ"],
+  [t.small, "abcdefghijklm"],
+  ["", "nopqrstuvwxyz"],
+  [t.nums, "0123456789"],
+  // Polish letters come after 0-9: the scanner knows this order
+  ...(lang === "pl" ? [[t.polish, "ĄĆĘŁŃÓŚŹŻ"], ["", "ąćęłńóśźż"]] : []),
+  [t.punct, ".,!?-'"]
+];
+if (lang === "pl") document.documentElement.classList.add("tight");
+if (location.hash === "#filled") document.documentElement.classList.add("filled");
+const host = document.getElementById("rows");
+for (const [label, chars] of rows) {
+  const row = document.createElement("div"); row.className = "row";
+  if (label) { const l = document.createElement("span"); l.className = "label"; l.textContent = label; row.append(l); }
+  const cells = document.createElement("div"); cells.className = "cells";
+  for (const ch of chars) {
+    const c = document.createElement("div"); c.className = "cell";
+    c.innerHTML = '<span class="ink"></span><span class="hint"></span>';
+    c.firstChild.textContent = ch; c.lastChild.textContent = ch;
+    cells.append(c);
+  }
+  row.append(cells); host.append(row);
+}
+</script>
+</body>
+</html>

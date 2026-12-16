@@ -1,3 +1,6 @@
 .DS_Store
 .vercel
 .env*
+
+# private handwriting photos (children): never commit
+zdjecia/

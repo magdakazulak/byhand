@@ -1,4 +1,4 @@
--- Just My Type: accounts, saved handwriting photos and saved fonts.
+-- byhand: accounts, saved handwriting photos and saved fonts.
 -- Run once in the Supabase dashboard: SQL Editor → New query → paste → Run.
 -- Every row and file belongs to one user, and Row Level Security lets each user see only their own.
 

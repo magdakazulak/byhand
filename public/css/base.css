@@ -1,0 +1,76 @@
+/* byhand: shared look for the landing page and the studio */
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --paper:#0f1426; --band:#131a31; --sheet:#1a2240; --sheet-2:#232c4d; --panel:#141b33; --line:rgba(243,241,236,.12); --line-strong:rgba(243,241,236,.28); --fill:rgba(243,241,236,.09);
+  --ink:#f3f1ec; --muted:#a3a8ba; --accent:#e0939f; --accent-fill:#f3f1ec; --accent-ink:#0f1426; --green:#30d158;
+  --warn-bg:rgba(255,159,10,.14); --warn:#ff9f0a; --ok:#30d158; --sel:#f3f1ec; --shadow:0 12px 40px rgba(0,0,0,.55); color-scheme:dark;
+  --bar:rgba(15,20,38,.82); --seg-on:#34406a; --seg-shadow:0 1px 3px rgba(0,0,0,.35); --well:rgba(0,0,0,.3); --glass:rgba(26,34,64,.94); --toast:rgba(35,44,77,.95);
+  /* boxes are drawn over the photo itself, which is usually light paper */
+  --box-ok:#248a3d; --box-warn:#d70015; --box-sel:#0071e3;
+  --r-card:10px; --r-ctl:8px;
+  /* type: one modular scale, 16px × 1.2 (minor third). Every size on the site is a step of it */
+  --step--2:.6944rem; --step--1:.8333rem; --step-0:1rem; --step-1:1.2rem; --step-2:1.44rem; --step-3:1.728rem;
+  --step-4:2.0736rem; --step-5:2.4883rem; --step-6:2.986rem; --step-7:3.5832rem; --step-8:4.2998rem; --step-9:5.1598rem;
+  /* space: an 8px grid. Steps go 2ⁿ and 1.5·2ⁿ, so each pair of steps doubles */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --serif:"Newsreader","Iowan Old Style",Georgia,serif;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+/* light theme: chosen with the header switch, or taken from the system setting */
+:root[data-theme=light]{
+  --paper:#faf9f6; --band:#f3f1eb; --sheet:#fffefb; --sheet-2:#efede8; --panel:#f0eee9; --line:rgba(30,39,71,.12); --line-strong:rgba(30,39,71,.3); --fill:rgba(30,39,71,.06);
+  --ink:#1e2747; --muted:#5f6478; --accent:#913f4c; --accent-fill:#1e2747; --accent-ink:#faf9f6; --green:#34c759;
+  --warn-bg:rgba(255,149,0,.12); --warn:#b25000; --ok:#248a3d; --sel:#1e2747; --shadow:0 12px 40px rgba(0,0,0,.12); color-scheme:light;
+  --bar:rgba(250,249,246,.86); --seg-on:#fff; --seg-shadow:0 1px 3px rgba(0,0,0,.14); --well:rgba(0,0,0,.05); --glass:rgba(255,255,255,.94); --toast:rgba(255,255,255,.96);
+}
+.top-end{display:flex;align-items:center;gap:var(--s-3)}
+#themeToggle{flex:none;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--fill);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+#themeToggle:hover{background:var(--accent-fill);color:var(--accent-ink)}
+#themeToggle svg{width:17px;height:17px}
+#themeToggle .moon{display:none}
+:root[data-theme=light] #themeToggle .moon{display:block}
+:root[data-theme=light] #themeToggle .sun{display:none}
+.top-end .btn{min-height:30px;padding:3px var(--s-3);font-size:var(--step--1)}
+*{box-sizing:border-box}
+/* paper grain: very faint specks over the whole page (dark on light paper, light on dark); never catches clicks */
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px;opacity:.08}
+:root[data-theme=light] body::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .118 0 0 0 0 .153 0 0 0 0 .278 2 0 0 0 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--s-8);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--step-0)/1.5 var(--font);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font);font-weight:600;line-height:1.1;margin:0;letter-spacing:-.022em;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+[hidden]{display:none!important}
+/* selected text: a soft wash of the accent, the text keeps its own colour */
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent);color:inherit}
+:root[data-theme=dark] ::selection{background:color-mix(in srgb,var(--accent) 34%,transparent)}
+/* on the dark band, the wash would vanish: use the paper-coloured accent there */
+.start ::selection{background:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent-ink)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
+code{font:var(--step--1) ui-monospace,"SF Mono",Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s-5)}
+/* navigation bar */
+header.top{position:sticky;top:0;z-index:4;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.top-in{max-width:1120px;margin:0 auto;padding:0 var(--s-5);height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4)}
+.mark{font-size:var(--step-1);font-weight:700;letter-spacing:-.035em;color:var(--ink);text-decoration:none}
+.mark i{font-style:normal;color:var(--accent)}
+.btn.outline{min-height:38px;padding:var(--s-2) var(--s-4);background:none;border:1px solid var(--line-strong);color:var(--ink);font-size:var(--step--1);font-weight:400;text-decoration:none}
+.btn.outline:hover:not(:disabled){background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.on-touch{display:none}
+@media (hover:none) and (pointer:coarse){.on-pointer{display:none}.on-touch{display:inline}}
+.num{display:block;font-size:var(--step--1);font-weight:500;letter-spacing:.02em;color:var(--accent);margin-bottom:var(--s-1)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);min-height:36px;padding:var(--s-2) var(--s-4);border:0;border-radius:10px;background:var(--fill);cursor:pointer;font-size:var(--step--1);font-weight:500;transition:background .15s,color .15s,border-color .15s,transform .1s,opacity .15s}
+/* links that look like buttons take the ink colour, not the browser's link blue */
+a.btn{color:var(--ink);text-decoration:none}
+.btn:hover:not(:disabled){background:var(--accent-fill);color:var(--accent-ink)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--accent-fill);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover:not(:disabled){background:var(--accent);color:var(--accent-ink)}
+.btn.big{min-height:46px;padding:var(--s-3) var(--s-5);font-size:var(--step-0)}
+.btn.link{background:none;padding:3px 2px;min-height:0;border-radius:4px;font-weight:400;color:var(--accent)}
+.btn.link:hover:not(:disabled){background:none;color:var(--accent);text-decoration:underline}
+@media (max-width:900px){
+  .wrap,.top-in{padding-left:var(--s-4);padding-right:var(--s-4)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

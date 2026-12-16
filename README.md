@@ -1,6 +1,6 @@
-# just-my-type
+# byhand
 
-Just My Type turns a photo of handwriting into a font. Everything is in one static page, `public/index.html`: there is no build step and no dependencies.
+byhand turns a photo of handwriting into a font. Everything is in one static page, `public/index.html`: there is no build step and no dependencies.
 
 ## Run locally
 

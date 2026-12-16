@@ -1,7 +1,7 @@
 /* byhand: shared look for the landing page and the studio */
 @font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
-  --paper:#0f1426; --band:#151c36; --sheet:#1a2240; --sheet-2:#232c4d; --panel:#141b33; --line:rgba(243,241,236,.12); --line-strong:rgba(243,241,236,.28); --fill:rgba(243,241,236,.09);
+  --paper:#0f1426; --band:#151c36; --card:#1f2849; --sheet:#1a2240; --sheet-2:#232c4d; --panel:#141b33; --line:rgba(243,241,236,.12); --line-strong:rgba(243,241,236,.28); --fill:rgba(243,241,236,.09);
   --ink:#f3f1ec; --muted:#a3a8ba; --accent:#e0939f; --accent-fill:#f3f1ec; --accent-ink:#0f1426; --green:#30d158;
   --warn-bg:rgba(255,159,10,.14); --warn:#ff9f0a; --ok:#30d158; --sel:#f3f1ec; --shadow:0 12px 40px rgba(0,0,0,.55); color-scheme:dark;
   --bar:rgba(15,20,38,.82); --seg-on:#34406a; --seg-shadow:0 1px 3px rgba(0,0,0,.35); --well:rgba(0,0,0,.3); --glass:rgba(26,34,64,.94); --toast:rgba(35,44,77,.95);
@@ -18,7 +18,7 @@
 }
 /* light theme: chosen with the header switch, or taken from the system setting */
 :root[data-theme=light]{
-  --paper:#faf9f6; --band:#ffffff; --sheet:#fffefb; --sheet-2:#efede8; --panel:#f0eee9; --line:rgba(30,39,71,.12); --line-strong:rgba(30,39,71,.3); --fill:rgba(30,39,71,.06);
+  --paper:#faf9f6; --band:#ffffff; --card:#f8f7f4; --sheet:#fffefb; --sheet-2:#efede8; --panel:#f0eee9; --line:rgba(30,39,71,.12); --line-strong:rgba(30,39,71,.3); --fill:rgba(30,39,71,.06);
   --ink:#1e2747; --muted:#5f6478; --accent:#913f4c; --accent-fill:#1e2747; --accent-ink:#faf9f6; --green:#34c759;
   --warn-bg:rgba(255,149,0,.12); --warn:#b25000; --ok:#248a3d; --sel:#1e2747; --shadow:0 12px 40px rgba(0,0,0,.12); color-scheme:light;
   --bar:rgba(250,249,246,.86); --seg-on:#fff; --seg-shadow:0 1px 3px rgba(0,0,0,.14); --well:rgba(0,0,0,.05); --glass:rgba(255,255,255,.94); --toast:rgba(255,255,255,.96);
@@ -71,6 +71,9 @@ a.btn{color:var(--ink);text-decoration:none}
 .btn.link{background:none;padding:3px 2px;min-height:0;border-radius:4px;font-weight:400;color:var(--accent)}
 .btn.link:hover:not(:disabled){background:none;color:var(--accent);text-decoration:underline}
 @media (max-width:900px){
-  .wrap,.top-in{padding-left:var(--s-4);padding-right:var(--s-4)}
+  .wrap,.top-in{padding-left:var(--s-6);padding-right:var(--s-6)}
+}
+@media (max-width:600px){
+  .wrap,.top-in{padding-left:var(--s-5);padding-right:var(--s-5)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}

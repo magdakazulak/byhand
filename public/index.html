@@ -19,7 +19,7 @@
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
 </script>
-<link rel="stylesheet" href="/css/base.css?v=4">
+<link rel="stylesheet" href="/css/base.css?v=6">
 <style>
 /* real handwriting, turned into fonts with byhand itself: mine and my three kids' */
 @font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=5) format("woff2");font-display:block}
@@ -169,6 +169,7 @@ html.motion .write{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.3s
 html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 @media (max-width:900px){
   .story{grid-template-columns:minmax(0,1fr);margin:var(--s-9) 0;padding:var(--s-8) 0 var(--s-7)}
+  .story h2{max-width:none;font-size:var(--step-5)}
   .story h2::before{position:static;display:block;height:.45em}
 }
 @media (max-width:600px){
@@ -179,7 +180,7 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 
 /* the hero sits on paper; everything below it is on the lighter colour */
 html{overflow-x:clip}
-body{background:var(--band);--card:color-mix(in srgb,var(--panel) 50%,var(--band))}
+body{background:var(--band)}
 #hero{position:relative;isolation:isolate}
 #hero::before{content:"";position:absolute;z-index:-1;top:-80px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--paper)}
 /* 1. hero: words on the left, a child's note turning into a font on the right */
@@ -217,7 +218,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 
 @media (max-width:900px){
   #hero{grid-template-columns:minmax(0,1fr);padding-top:var(--s-8)}
-  .hero-art{min-height:400px;max-width:560px;width:100%}
+  .hero-art{min-height:480px;max-width:560px;width:100%}
   #live .sec-head{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
@@ -260,9 +261,10 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 .foot-up{color:var(--ink);text-decoration:none}
 @media (max-width:900px){
   .foot-top{grid-template-columns:minmax(0,1fr)}
-  .site-foot .foot-in{padding:var(--s-8) var(--s-4) 0}
+  .site-foot .foot-in{padding:var(--s-8) var(--s-6) 0}
 }
 @media (max-width:600px){
+  .site-foot .foot-in{padding:var(--s-8) var(--s-5) 0}
   .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6) var(--s-4)}
   .foot-cols a{padding:var(--s-2) 0}
   .foot-mark{margin-top:var(--s-7)}
@@ -402,7 +404,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <section class="faq" id="faq" aria-labelledby="faqH">
     <div class="faq-head reveal">
       <h2 id="faqH">Questions, answered</h2>
-      <p>Still not sure? <a href="/create?sample">Try it&nbsp;with our sample sheet</a>. It&nbsp;takes a&nbsp;minute.</p>
+      <p>Still not sure? <a href="/create?sample">Try it&nbsp;with our sample sheet</a>.<br>It&nbsp;takes a&nbsp;minute.</p>
     </div>
     <div class="faq-list reveal" style="--d:.1s">
       <details>

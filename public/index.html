@@ -32,7 +32,7 @@
 html{overflow-x:clip}
 body{background:var(--paper);overflow-x:clip}
 :root{--pen:#1f2f66;--rule:rgba(60,90,160,.22);--margin-red:rgba(190,70,80,.45);--meta:color-mix(in srgb,var(--ink) 84%,var(--paper));--tint:#f2eee5;
-  --ln:96px;--gut:184px;--edge:calc(var(--s-5) + var(--gut));
+  --ln:64px;--gut:184px;--edge:calc(var(--s-5) + var(--gut));
   --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 C5 1.5 9 1.5 13 4.5 S22 7.5 27 4 S35 1.5 40 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
 :root{--note:#7d2433;--red-note:#c0303f}
 :root[data-theme=dark]{--red-note:#f2a7b1}
@@ -111,7 +111,7 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 .hands button:hover,.hands button[aria-selected=true]{color:var(--pen)}
 .hands .who{font-size:44px;line-height:1.1}
 .hands button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--pen)}
-.field{position:relative;font-size:calc(var(--hs,34) * 2px);color:var(--pen)}
+.field{position:relative;font-size:calc(var(--hs,34) * 1.15px);color:var(--pen)}
 .field textarea,.field .mirror{display:block;width:100%;margin:0;padding:14px 0 0;border:0;font:inherit;line-height:var(--ln);white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
 .field textarea{position:relative;z-index:1;height:calc(var(--ln) * 2 + 14px);resize:none;outline:none;overflow:hidden;background:repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),var(--rule) calc(var(--ln) - 1px) var(--ln)) 0 14px;color:inherit;caret-color:var(--accent)}
 .field .mirror{position:absolute;inset:0;z-index:2;color:transparent;pointer-events:none}
@@ -151,7 +151,7 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 html.motion .story-text .w{opacity:.22;transition:opacity .35s ease}
 html.motion .story-text .w.lit{opacity:1}
 .sign{margin:var(--s-6) 0 0!important}
-.sign .hand{display:block;letter-spacing:-.07em;font-size:clamp(3.6rem,6vw,5.5rem);line-height:1;color:var(--pen);transform:rotate(-4deg);transform-origin:left bottom}
+.sign .hand{display:block;letter-spacing:-.07em;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;color:var(--pen);transform:rotate(-4deg);transform-origin:left bottom}
 .sign .meta{display:block;margin-top:var(--s-3)}
 
 /* 5. the close: a line in Mum's hand, then the way in, with an arrow drawn by hand */
@@ -191,7 +191,7 @@ html.motion .start.in{background-size:100% 100%}
   :root{--gut:120px}
 }
 @media (max-width:900px){
-  :root{--gut:0px;--ln:72px}
+  :root{--gut:0px;--ln:64px}
   body::before{display:none}
   main.wrap,.top-in{padding-left:var(--s-6)}
   .foot-in{padding-left:var(--s-6)}
@@ -210,10 +210,10 @@ html.motion .start.in{background-size:100% 100%}
   .top-cta{display:none}
   .sn{position:static;display:block;width:auto;text-align:left;margin:var(--s-2) 0}
   .proof{gap:var(--s-4)}
-  .field{font-size:calc(var(--hs,34) * 1.4px)}
+  .field{font-size:calc(var(--hs,34) * 1.15px)}
 }
 @media (max-width:600px){
-  :root{--ln:52px}
+  :root{--ln:40px}
   main.wrap,.top-in{padding-left:var(--s-5)}
   #hero h1{font-size:var(--step-7)}
   .hero-top p{font-size:var(--step-1)}
@@ -222,7 +222,7 @@ html.motion .start.in{background-size:100% 100%}
   .hands .m{flex-basis:100%}
   .hands .who{font-size:20px}
   .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .field{font-size:calc(var(--hs,34) * 1.05px)}
+  .field{font-size:calc(var(--hs,34) * .55px)}
   .cutouts li span{width:44px;height:50px;font-size:34px}
 }
 </style>

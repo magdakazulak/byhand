@@ -148,13 +148,13 @@ html.motion .reveal.in{opacity:1;transform:none}
 
 
 /* the maker's story: a full-width colour band, big type, key words in my own hand; words light up as you scroll */
-.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:0;color:var(--ink)}
+.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-5);align-items:start;margin:var(--s-10) 0;padding:0;color:var(--ink)}
 :root{--story-key:var(--accent)}
 .story-label{margin:0;padding-top:.6em;font:500 var(--step--1)/1.4 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .story-text p{margin:0}
 .story-text p+p{margin-top:.75em}
-.story-text{margin:0;font:400 clamp(1.75rem,3.5vw,3.2rem)/1.14 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
-.story-text .k{font:400 1.12em/1 'H Magda',cursive;letter-spacing:0;color:var(--story-key);white-space:nowrap}
+.story-text{margin:0;font:400 clamp(1.75rem,3.5vw,3.2rem)/1.14 var(--serif);letter-spacing:-.02em;text-wrap:wrap}
+.story-text .k{font:400 1.12em/0 'H Magda',cursive;letter-spacing:0;color:var(--story-key);white-space:nowrap}
 html.motion .story-text .w{opacity:.22;transition:opacity .35s ease}
 html.motion .story-text .w.lit{opacity:1}
 .sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-7) 0 0}
@@ -364,7 +364,7 @@ html.motion html.motion .in
   <section class="story" id="story" aria-labelledby="storyH">
     <h2 id="storyH" class="story-label">Why I&nbsp;made byhand</h2>
     <div class="story-body">
-      <div class="story-text" id="storyText"><p>I've always been fascinated by&nbsp;letters: how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and <em class="k">personalities</em>. When my&nbsp;children started learning to&nbsp;write, I&nbsp;loved watching the way their handwriting evolved, with all its little <em class="k">quirks</em> and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was completely free. So&nbsp;I&nbsp;<em class="k">built one</em> myself.</p><p>That's how byhand. began. What started as&nbsp;a&nbsp;personal project became something I&nbsp;wanted to&nbsp;share, because we&nbsp;all have handwriting worth <em class="k">keeping</em>. Our own, or&nbsp;that of&nbsp;someone we&nbsp;<em class="k">love</em>.</p></div>
+      <div class="story-text" id="storyText"><p>I've always been fascinated by letters: how a handful of familiar shapes can take on endless forms and <em class="k">personalities</em>. When my children started learning to write, I loved watching the way their handwriting evolved, with all its little <em class="k">quirks</em> and imperfections. I wanted to capture it before it changed, but couldn't find a tool that was completely free. So I <em class="k">built one</em> myself.</p><p>That's how byhand. began. What started as a personal project became something I wanted to share, because we all have handwriting worth <em class="k">keeping</em>. Our own, or that of someone we <em class="k">love</em>.</p></div>
       <p class="sign reveal"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
     </div>
   </section>

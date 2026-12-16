@@ -20,21 +20,7 @@
 </script>
 <link rel="stylesheet" href="/css/base.css?v=7">
 <style>
-/* account and library */
-#library{padding-top:var(--s-7)}
-.lib-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4)}
-.lib-sub{font-size:var(--step-1);margin:var(--s-5) 0 var(--s-3)}
-.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--s-3)}
-.lib-card{background:var(--sheet);border-radius:var(--r-card);padding:var(--s-4);display:grid;gap:var(--s-3);align-content:start;min-width:0}
-.lib-sample{font-size:var(--step-4);line-height:1.2;min-height:78px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
-.lib-sample.off{font-size:var(--step--1);color:var(--muted)}
-.lib-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--fill);display:block}
-.lib-meta{min-width:0}
-.lib-meta b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lib-meta small{color:var(--muted);font-size:var(--step--1)}
-.lib-actions{display:flex;gap:var(--s-2);flex-wrap:wrap}
-.lib-actions .btn{min-height:30px;padding:3px var(--s-3);font-size:var(--step--1)}
-.lib-empty{color:var(--muted);margin:0}
+/* account */
 #siEmail{width:100%;height:38px;padding:var(--s-2) var(--s-3);border:0;border-radius:var(--r-ctl);background:var(--fill);margin:0 0 var(--s-4)}
 #siMsg{min-height:1em;margin:var(--s-3) 0 0;font-size:var(--step--1)}
 @media (max-width:600px){
@@ -299,7 +285,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
   <div class="top-end">
     <span id="saveState" role="status"></span>
     <button class="btn" id="signInBtn" type="button">Sign in</button>
-    <button class="btn" id="libraryBtn" type="button" hidden>My&nbsp;library</button>
+    <a class="btn" id="libraryBtn" href="/library" hidden style="text-decoration:none">My&nbsp;library</a>
     <button class="btn link" id="signOutBtn" type="button" hidden>Sign out</button>
     <button type="button" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -339,20 +325,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
   </div>
 </nav>
 <div class="wrap">
-
-  <section class="step" id="library" hidden aria-labelledby="libH">
-    <div class="step-head lib-head">
-      <div><span class="num">Your account</span><h2 id="libH">Your library</h2><p>Fonts and handwriting photos you saved. Open a&nbsp;photo to&nbsp;make a&nbsp;new font from it.</p></div>
-      <button class="btn" id="libClose" type="button">Close</button>
-    </div>
-    <p id="libStatus" class="lib-empty" role="status" hidden></p>
-    <h3 class="lib-sub">Fonts</h3>
-    <div class="lib-grid" id="libFonts"></div>
-    <p class="lib-empty" id="libFontsEmpty" hidden>No&nbsp;saved fonts yet. Make one below and choose <i>Save to&nbsp;my&nbsp;account</i>.</p>
-    <h3 class="lib-sub">Handwriting photos</h3>
-    <div class="lib-grid" id="libPhotos"></div>
-    <p class="lib-empty" id="libPhotosEmpty" hidden>No&nbsp;saved photos yet. Add a&nbsp;photo below and choose <i>Save to&nbsp;account</i>.</p>
-  </section>
 
   <main id="main" tabindex="-1">
     <section class="step" id="s1" aria-labelledby="h1">
@@ -2641,7 +2613,7 @@ const Inkset = (() => {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
 <script>
-/* ---- account: sign in with an e-mail link, save photos and fonts to Supabase, browse them in the library ---- */
+/* ---- account: sign in with an e-mail link, save photos and fonts to Supabase (the library is its own page, /library) ---- */
 const Cloud = (() => {
   // From the Supabase dashboard: Project Settings → API. The publishable (anon) key is meant to be public;
   // the Row Level Security rules in supabase/schema.sql are what keep each person's files private.
@@ -2651,8 +2623,7 @@ const Cloud = (() => {
   const $ = (id) => document.getElementById(id);
   const app = Inkset.api;
   const configured = !SUPABASE_URL.includes("YOUR-PROJECT") && !SUPABASE_KEY.startsWith("YOUR-");
-  let sb = null, user = null, libGen = 0, faceSeq = 0;
-  const libUrls = [], libFaces = [];
+  let sb = null, user = null;
   const errText = (e) => (e && e.message) || String(e);
 
   function setUser(u) {
@@ -2660,7 +2631,6 @@ const Cloud = (() => {
     $("signInBtn").hidden = !!user;
     $("libraryBtn").hidden = $("signOutBtn").hidden = !user;
     $("signOutBtn").title = user ? `Signed in as ${user.email}` : "";
-    if (!user) closeLibrary();
   }
 
   /* sign in */
@@ -2713,8 +2683,7 @@ const Cloud = (() => {
         await upload(paths[1], await thumbnail(p.blob), "image/jpeg");
         const { error } = await sb.from("photos").insert({ id, name: p.name || "Handwriting", path: paths[0], thumb_path: paths[1], width: p.w, height: p.h });
         if (error) throw error;
-        app.toast("Photo saved to your account.");
-        if (!$("library").hidden) loadLibrary();
+        app.toast("Photo saved. You'll find it in My library.");
       } catch (e) {
         sb.storage.from(BUCKET).remove(paths);
         app.toast(`Couldn't save the photo: ${errText(e)}`);
@@ -2731,8 +2700,7 @@ const Cloud = (() => {
         await upload(path, new Blob([font.bytes], { type: "font/ttf" }), "font/ttf");
         const { error } = await sb.from("fonts").insert({ id, family: font.family, path, glyph_count: font.glyphs.length });
         if (error) throw error;
-        app.toast(`${font.family} saved to your account.`);
-        if (!$("library").hidden) loadLibrary();
+        app.toast(`${font.family} saved. You'll find it in My library.`);
       } catch (e) {
         sb.storage.from(BUCKET).remove([path]);
         app.toast(`Couldn't save the font: ${errText(e)}`);
@@ -2740,96 +2708,16 @@ const Cloud = (() => {
     });
   }
 
-  /* library */
-  async function fetchFile(path) {
-    const { data, error } = await sb.storage.from(BUCKET).download(path);
-    if (error) throw error;
-    return data;
-  }
-  function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
-  function button(text, onclick) { const b = el("button", "btn", text); b.type = "button"; b.onclick = onclick; return b; }
-  const when = (iso) => new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-  function clearLibrary() {
-    libUrls.splice(0).forEach((u) => URL.revokeObjectURL(u));
-    libFaces.splice(0).forEach((f) => document.fonts.delete(f));
-    $("libFonts").replaceChildren(); $("libPhotos").replaceChildren();
-  }
-  function openLibrary() {
-    $("library").hidden = false;
-    $("library").scrollIntoView({ behavior: "smooth", block: "start" });
-    loadLibrary();
-  }
-  function closeLibrary() { $("library").hidden = true; libGen++; clearLibrary(); }
-  async function remove(kind, row, card) {
-    const what = kind === "fonts" ? `the font “${row.family}”` : "this photo";
-    if (!(await app.confirmBox(`Delete ${what}?`, "It will be removed from your account. Copies already on your computer are not affected.", "Delete"))) return;
-    const { error } = await sb.from(kind).delete().eq("id", row.id);
-    if (error) return app.toast(`Couldn't delete: ${error.message}`);
-    await sb.storage.from(BUCKET).remove(kind === "fonts" ? [row.path] : [row.path, row.thumb_path]);
-    card.remove(); emptyNotes();
-  }
-  function emptyNotes() {
-    $("libFontsEmpty").hidden = $("libFonts").children.length > 0;
-    $("libPhotosEmpty").hidden = $("libPhotos").children.length > 0;
-  }
-  function fontCard(row, gen) {
-    const card = el("div", "lib-card"), sample = el("div", "lib-sample", "Aa Bb Cc 123");
-    const meta = el("div", "lib-meta"); meta.append(el("b", "", row.family), el("small", "", `${when(row.created_at)}${row.glyph_count ? `, ${row.glyph_count} characters` : ""}`));
-    const actions = el("div", "lib-actions");
-    actions.append(
-      button("Download", async (e) => {
-        try {
-          const url = URL.createObjectURL(await fetchFile(row.path)), a = document.createElement("a");
-          a.href = url; a.download = `${row.family.replace(/[^\w -]+/g, "").trim() || "font"}.ttf`; document.body.append(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 30000);
-        } catch (err) { app.toast(`Couldn't download: ${errText(err)}`); }
-      }),
-      button("Delete", () => remove("fonts", row, card)));
-    card.append(sample, meta, actions);
-    fetchFile(row.path).then((b) => b.arrayBuffer()).then(async (buf) => {
-      const face = new FontFace(`InksetLibrary${++faceSeq}`, buf);
-      await face.load();
-      if (gen !== libGen) return;
-      document.fonts.add(face); libFaces.push(face);
-      sample.style.fontFamily = `"${face.family}", system-ui, sans-serif`;
-    }).catch(() => { sample.textContent = "Preview unavailable"; sample.classList.add("off"); });
-    return card;
-  }
-  function photoCard(row, gen) {
-    const card = el("div", "lib-card"), img = el("img"); img.alt = `Handwriting photo ${row.name}`;
-    const meta = el("div", "lib-meta"); meta.append(el("b", "", row.name), el("small", "", when(row.created_at)));
-    const actions = el("div", "lib-actions");
-    actions.append(
-      button("Open in editor", async (e) => {
-        const b = e.currentTarget;
-        await withButton(b, "Opening…", async () => {
-          try {
-            const blob = await fetchFile(row.path);
-            closeLibrary();
-            await app.addFiles([new File([blob], row.name || "handwriting.jpg", { type: "image/jpeg" })]);
-          } catch (err) { app.toast(`Couldn't open the photo: ${errText(err)}`); }
-        });
-      }),
-      button("Delete", () => remove("photos", row, card)));
-    card.append(img, meta, actions);
-    fetchFile(row.thumb_path).then((b) => { if (gen !== libGen) return; const u = URL.createObjectURL(b); libUrls.push(u); img.src = u; }).catch(() => {});
-    return card;
-  }
-  async function loadLibrary() {
-    const gen = ++libGen;
-    clearLibrary();
-    $("libStatus").hidden = false; $("libStatus").textContent = "Loading…";
-    $("libFontsEmpty").hidden = $("libPhotosEmpty").hidden = true;
-    const [f, p] = await Promise.all([
-      sb.from("fonts").select("*").order("created_at", { ascending: false }),
-      sb.from("photos").select("*").order("created_at", { ascending: false }),
-    ]);
-    if (gen !== libGen) return;
-    if (f.error || p.error) { $("libStatus").textContent = `Couldn't load your library: ${(f.error || p.error).message}`; return; }
-    $("libStatus").hidden = true;
-    f.data.forEach((row) => $("libFonts").append(fontCard(row, gen)));
-    p.data.forEach((row) => $("libPhotos").append(photoCard(row, gen)));
-    emptyNotes();
+  /* a photo opened from the library page: /create?photo=<id> */
+  async function openSavedPhoto(id) {
+    try {
+      const { data: row, error } = await sb.from("photos").select("*").eq("id", id).maybeSingle();
+      if (error) throw error;
+      if (!row) return app.toast("That photo isn't in your library any more.");
+      const { data: blob, error: e2 } = await sb.storage.from(BUCKET).download(row.path);
+      if (e2) throw e2;
+      await app.addFiles([new File([blob], row.name || "handwriting.jpg", { type: "image/jpeg" })]);
+    } catch (e) { app.toast(`Couldn't open the photo: ${errText(e)}`); }
   }
 
   function init() {
@@ -2837,8 +2725,6 @@ const Cloud = (() => {
     $("siCancel").onclick = () => $("signInDlg").close();
     $("siForm").onsubmit = sendLink;
     $("signOutBtn").onclick = async () => { await sb.auth.signOut(); app.toast("Signed out."); };
-    $("libraryBtn").onclick = () => ($("library").hidden ? openLibrary() : closeLibrary());
-    $("libClose").onclick = closeLibrary;
     $("savePhoto").onclick = savePhoto;
     $("saveFont").onclick = saveFont;
     setUser(null);
@@ -2857,9 +2743,12 @@ const Cloud = (() => {
         if (event === "SIGNED_IN" && $("signInDlg").open) $("signInDlg").close();
         if (event === "INITIAL_SESSION") {
           const q = new URLSearchParams(location.search);
-          if (q.has("signin") || q.has("library")) history.replaceState(null, "", location.pathname + location.hash);
-          if (session && q.has("library")) openLibrary();
-          else if (!session && (q.has("signin") || q.has("library"))) openSignIn();
+          // old links to the in-page library go to the library page
+          if (q.has("library")) { location.replace("/library"); return; }
+          const photo = q.get("photo");
+          if (q.has("signin") || photo) history.replaceState(null, "", location.pathname + location.hash);
+          if (session && photo) openSavedPhoto(photo);
+          else if (!session && (q.has("signin") || photo)) openSignIn(photo ? "Sign in to open this photo from your library." : undefined);
         }
       }, 0);
     });

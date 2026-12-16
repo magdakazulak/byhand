@@ -19,7 +19,7 @@
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
 </script>
-<link rel="stylesheet" href="/css/base.css?v=3">
+<link rel="stylesheet" href="/css/base.css?v=4">
 <style>
 /* real handwriting, turned into fonts with byhand itself: mine and my three kids' */
 @font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=5) format("woff2");font-display:block}
@@ -31,14 +31,14 @@
 .cta-alt{margin:var(--s-3) 0 0;font-size:var(--step--1);color:var(--muted)}
 .cta-alt .btn.link{font-size:var(--step--1)}
 .btn.cta-btn{min-height:56px;padding:var(--s-3) var(--s-6);font-size:var(--step-1);font-weight:600;text-decoration:none}
-.how{margin:var(--s-10) 0;text-align:center;padding:var(--s-8) clamp(var(--s-4),4vw,var(--s-8)) var(--s-8);border-radius:14px;background:var(--panel)}
+.how{margin:var(--s-10) 0;text-align:left;padding:var(--s-8) clamp(var(--s-4),4vw,var(--s-8)) var(--s-8);border-radius:14px;background:var(--card)}
 .how h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1}
 .how > p{margin:var(--s-4) 0 var(--s-7);font-size:var(--step-0)}
-.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);max-width:980px;margin:0 auto;padding:0;list-style:none}
-.how-card{display:flex;flex-direction:column;align-items:center;gap:var(--s-3);padding:var(--s-6) var(--s-6) var(--s-7);border-radius:10px;background:var(--sheet)}
+.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
+.how-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);padding:var(--s-6) var(--s-6) var(--s-7);border-radius:10px;background:var(--sheet)}
 .how-card .n{color:var(--accent);font-size:var(--step--1);font-weight:500;letter-spacing:.02em;line-height:1.5}
-.how-card h3{margin-top:-4px;font-size:var(--step-1);font-weight:400;letter-spacing:-.015em}
-.how-card p{margin:0;max-width:25ch;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
+.how-card h3{margin-top:-4px;font-family:var(--serif);font-size:var(--step-3);font-weight:400;line-height:1.2;letter-spacing:-.02em}
+.how-card p{margin:0;max-width:32ch;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
 /* "someone": shown in a random handwriting font while hovered */
 .swap{position:relative;display:inline-block;cursor:default;-webkit-tap-highlight-color:transparent}
 .swap-base{transition:opacity .18s}
@@ -68,9 +68,9 @@ html.motion .reveal.in{opacity:1;transform:none}
 }
 /* ---- sections ---- */
 .sec{margin:var(--s-10) 0}
-.sec-head{max-width:40em;margin:0 auto var(--s-7);text-align:center}
+.sec-head{max-width:40em;margin:0 0 var(--s-7);text-align:left}
 .sec-head h2,.how h2,.start h2,.faq h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1}
-.sec-head p{margin:var(--s-4) auto 0;font-size:var(--step-0);color:var(--muted);max-width:34em;text-wrap:pretty}
+.sec-head p{margin:var(--s-4) 0 0;font-size:var(--step-0);color:var(--muted);max-width:34em;text-wrap:pretty}
 .hand{font-weight:400;letter-spacing:0}
 
 /* 03 before / after */
@@ -95,8 +95,8 @@ html.motion .reveal.in{opacity:1;transform:none}
 .ba-note{margin:var(--s-5) auto 0;text-align:center;font-size:var(--step--1);color:var(--muted)}
 
 /* 04 made for you */
-.made-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);max-width:1000px;margin:0 auto}
-.made-card{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-7) var(--s-6) var(--s-6);border-radius:12px;background:var(--panel)}
+.made-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5);margin:0}
+.made-card{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-7) var(--s-6) var(--s-6);border-radius:12px;background:var(--card)}
 .made-card .who{font-size:var(--step--1);font-weight:500;color:var(--accent);letter-spacing:.02em}
 .made-card .sig{font-size:var(--step-6);line-height:1.2;min-height:78px;color:var(--ink);margin:var(--s-2) 0 var(--s-1)}
 .made-card h3{font-family:var(--serif);font-weight:400;font-size:var(--step-3);letter-spacing:-.015em}
@@ -105,11 +105,11 @@ html.motion .reveal.in{opacity:1;transform:none}
 .chips li{padding:var(--s-1) var(--s-3);border-radius:6px;background:var(--sheet);font-size:var(--step--1)}
 
 /* 05 start creating: the one dark band on the page */
-.start{margin:var(--s-10) 0;padding:var(--s-8) clamp(var(--s-5),6vw,var(--s-9));border-radius:14px;background:var(--accent-fill);color:var(--accent-ink);text-align:center;position:relative;overflow:hidden}
-.start p.sub{margin:var(--s-4) auto 0;max-width:32em;font-size:var(--step-0);opacity:.75}
+.start{margin:var(--s-10) 0;padding:var(--s-8) clamp(var(--s-5),6vw,var(--s-9));border-radius:14px;background:var(--accent-fill);color:var(--accent-ink);text-align:left;position:relative;overflow:hidden}
+.start p.sub{margin:var(--s-4) 0 0;max-width:32em;font-size:var(--step-0);opacity:.75}
 .start .btn{background:var(--accent-ink);color:var(--accent-fill);text-decoration:none}
 .start .btn:hover:not(:disabled){background:var(--accent);color:#faf9f6}
-.start-acts{margin-top:var(--s-6);display:grid;justify-items:center;gap:var(--s-4)}
+.start-acts{margin-top:var(--s-6);display:grid;justify-items:start;gap:var(--s-4)}
 .start-acts .btn.big{min-height:56px;padding:var(--s-3) var(--s-6);font-size:var(--step-1)}
 .start .tpl{margin:0;font-size:var(--step--1);opacity:.8}
 .start .tpl a{color:inherit;text-underline-offset:3px}
@@ -118,7 +118,7 @@ html.motion .reveal.in{opacity:1;transform:none}
 .start .scribble{position:absolute;right:-10px;bottom:-34px;font-size:8.9161rem;line-height:1;opacity:.07;pointer-events:none;transform:rotate(-8deg)}
 
 /* 06 faq */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--s-6) var(--s-8);align-items:start;max-width:1000px;margin:var(--s-10) auto}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0}
 .faq-head p{margin:var(--s-4) 0 0;color:var(--muted);font-size:var(--step-0)}
 .faq-head a{color:var(--accent)}
 .faq-list{border-top:1px solid var(--line)}
@@ -137,7 +137,7 @@ html.motion .reveal.in{opacity:1;transform:none}
   .sec,.start,.faq{margin:var(--s-9) 0}
   .ba-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-2);max-width:560px}
   .ba-arrow svg{transform:rotate(90deg)}
-  .made-grid{grid-template-columns:minmax(0,1fr);max-width:640px}
+  .made-grid{grid-template-columns:minmax(0,1fr)}
   .faq{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){
@@ -155,13 +155,13 @@ html.motion .reveal.in{opacity:1;transform:none}
 
 
 /* the maker's story */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6) var(--s-8);align-items:start;max-width:1000px;margin:var(--s-10) auto;padding:var(--s-8) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.story h2{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1;max-width:11em}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:var(--s-9) 0 0;border-top:1px solid var(--line)}
+.story h2{position:relative;font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-4),4.2vw,var(--step-6));letter-spacing:-.02em;line-height:1.1;max-width:7.6em}
 .story h2::before{content:"\201C";position:absolute;left:-.5em;top:-.18em;font-size:1.6em;color:var(--accent);line-height:1}
 .story-body{font-size:var(--step-0);line-height:1.5;max-width:32em}
 .story-body p{margin:0 0 var(--s-4);text-wrap:pretty}
 .sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-6)!important}
-.sign .hand{font-size:var(--step-4);line-height:1;color:var(--accent)}
+.sign .hand{margin-left:clamp(var(--s-7),38%,14rem);transform:rotate(-3deg);font-size:var(--step-4);line-height:1;color:var(--accent)}
 .sign small{font-size:var(--step--1);color:var(--muted)}
 /* handwriting writes itself on, left to right, once its block comes into view (only with motion allowed) */
 .write{display:inline-block}
@@ -177,10 +177,11 @@ html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 }
 
 
-/* sections: alternate ones sit on a softly tinted band, edge to edge (shadow + clip: no sideways scroll) */
-.band{margin-top:0!important;margin-bottom:0!important;padding:var(--s-10) 0;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
-.story.band{border:0}
-@media (max-width:600px){.band{padding:var(--s-8) 0}}
+/* the hero sits on paper; everything below it is on the lighter colour */
+html{overflow-x:clip}
+body{background:var(--band);--card:color-mix(in srgb,var(--panel) 50%,var(--band))}
+#hero{position:relative;isolation:isolate}
+#hero::before{content:"";position:absolute;z-index:-1;top:-80px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--paper)}
 /* 1. hero: words on the left, a child's note turning into a font on the right */
 #hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--s-7) var(--s-8);align-items:center;padding:var(--s-10) 0 var(--s-10)}
 #hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-6),6.4vw,var(--step-9));line-height:1;letter-spacing:-.028em}
@@ -244,15 +245,15 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
 .foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7) var(--s-8);align-items:start}
 .foot-line{margin:0;font-weight:700;font-size:var(--step-1);letter-spacing:-.03em;line-height:1}
 .foot-line i{font-style:normal;color:var(--accent)}
-.foot-desc{margin:var(--s-4) 0 0;max-width:30em;color:var(--muted);font-size:var(--step--1);line-height:1.5}
+.foot-desc{margin:var(--s-4) 0 0;max-width:30em;text-wrap:balance;color:var(--muted);font-size:var(--step--1);line-height:1.5}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
 .foot-cols h3{font-size:var(--step--1);font-weight:500;color:var(--muted);letter-spacing:.01em;margin:0 0 var(--s-4)}
 .foot-cols a{display:block;width:fit-content;padding:var(--s-1) 0;color:var(--ink);text-decoration:none;font-size:var(--step-0)}
 .foot-cols a span{font-size:var(--step--2);color:var(--muted);margin-left:var(--s-1);letter-spacing:.04em}
 .foot-cols a:hover,.foot-up:hover{color:var(--accent)}
 /* the wordmark, set as large as the page allows */
-.foot-mark{margin:var(--s-7) 0 0;padding-bottom:.04em;font-weight:700;letter-spacing:-.055em;line-height:1;font-size:clamp(var(--step-8),21.5vw,15.4rem);color:color-mix(in srgb,var(--ink) 6%,var(--paper));white-space:nowrap;user-select:none;text-align:center;height:.6em;overflow:hidden}
-.foot-mark i{color:color-mix(in srgb,var(--accent) 14%,var(--paper))!important}
+.foot-mark{margin:var(--s-7) 0 0;padding-bottom:.04em;font-weight:700;letter-spacing:-.055em;line-height:1;font-size:clamp(var(--step-8),21.5vw,15.4rem);color:color-mix(in srgb,var(--ink) 6%,var(--band));white-space:nowrap;user-select:none;text-align:center;height:.6em;overflow:hidden}
+.foot-mark i{color:color-mix(in srgb,var(--accent) 14%,var(--band))!important}
 .foot-mark i{font-style:normal;color:var(--accent)}
 .foot-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-5);flex-wrap:wrap;padding:var(--s-4) 0 var(--s-5);border-top:1px solid var(--line);font-size:var(--step--1);color:var(--muted)}
 .foot-bottom small{font-size:var(--step--1)}
@@ -305,29 +306,29 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 1. hero -->
   <section id="hero">
     <div class="hero-text">
-      <h1 class="reveal">A little piece of <span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span> in every&nbsp;letter.</h1>
-      <p class="lead reveal" style="--d:.12s">Some things are impossible to recreate once they're gone. Preserve the familiar curves, little quirks and imperfections of a handwriting you never want to forget.</p>
+      <h1 class="reveal">A&nbsp;little piece of <span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span> in&nbsp;every&nbsp;letter.</h1>
+      <p class="lead reveal" style="--d:.12s">Some things are impossible to&nbsp;recreate once they're gone. Preserve the familiar curves, little quirks and imperfections of&nbsp;a&nbsp;handwriting you never want to&nbsp;forget.</p>
       <div class="cta reveal" style="--d:.24s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
     </div>
     <figure class="hero-art reveal" style="--d:.2s" role="img" aria-label="A note handwritten by a child, and the same handwriting being typed as a font">
-      <div class="note"><span class="note-name">Lucy, age 7</span><p class="kid hand" id="kidNote" style="font-family:'H Lucy',cursive">I love you Mum! Love, Lucy</p></div>
+      <div class="note"><span class="note-name">Lucy, age 7</span><p class="kid hand" id="kidNote" style="font-family:'H Lucy',cursive">I&nbsp;love you Mum! Love, Lucy</p></div>
       <div class="typed-card"><div class="doc-bar"><i></i><i></i><i></i><span>Font: Lucy's hand</span></div><p class="hand" id="typeOut" style="font-family:'H Lucy',cursive"></p></div>
       <svg class="annot-arrow" viewBox="0 0 74 58" aria-hidden="true"><path d="M6 4c4 22 22 40 58 46"/><path d="M53 41l12 9-13 5"/></svg>
-      <span class="annot hand write" style="font-family:'H Magda',cursive">Lucy's letters, now a font</span>
+      <span class="annot hand write" style="font-family:'H Magda',cursive">Lucy's letters, now a&nbsp;font</span>
     </figure>
   </section>
 
   <!-- 2. see it come to life: the result first -->
-  <section class="sec band" id="live" aria-labelledby="liveH">
+  <section class="sec" id="live" aria-labelledby="liveH">
     <div class="sec-head">
-      <h2 id="liveH" class="reveal">Write it once. Type it forever.</h2>
-      <p class="reveal" style="--d:.08s">On the left, letters written on paper. On the right, the font made from them. Pick a sample, then type anything.</p>
+      <h2 id="liveH" class="reveal">Write it&nbsp;once. Type it&nbsp;forever.</h2>
+      <p class="reveal" style="--d:.08s">On&nbsp;the left, letters written on&nbsp;paper. On&nbsp;the right, the font made from them. Pick a&nbsp;sample, then type anything.</p>
     </div>
     <div class="ba-tabs reveal" role="tablist" aria-label="Handwriting samples"></div>
     <div class="ba-grid reveal" style="--d:.1s">
       <figure>
         <div class="paper"><p class="hand" id="baPaper" aria-label="Handwritten alphabet"></p></div>
-        <figcaption><b>Before</b> · written once, on paper</figcaption>
+        <figcaption><b>Before</b> · written once, on&nbsp;paper</figcaption>
       </figure>
       <div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
       <figure>
@@ -335,7 +336,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
           <div class="doc-bar"><i></i><i></i><i></i><span id="baFont"></span></div>
           <textarea class="hand" id="baType" spellcheck="false" aria-label="Type to try this handwriting"></textarea>
         </div>
-        <figcaption><b>After</b> · a font you can type with. Go on, try it.</figcaption>
+        <figcaption><b>After</b> · a&nbsp;font you can type with. Go&nbsp;on, try it.</figcaption>
       </figure>
     </div>
   </section>
@@ -343,119 +344,121 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
   <!-- 3. made for you -->
   <section class="sec" id="made" aria-labelledby="madeH">
     <div class="sec-head">
-      <h2 id="madeH" class="reveal">Your handwriting, or theirs.</h2>
+      <h2 id="madeH" class="reveal">Every handwriting has a&nbsp;story.</h2>
     </div>
     <div class="made-grid">
       <article class="made-card lift reveal">
         <span class="who">For you</span>
         <div class="sig hand write" style="font-family:'H Magda',cursive;font-size:var(--step-7)">Yours truly,</div>
         <h3>Your handwriting</h3>
-        <p>Cards, invitations, journal pages or a label for your small shop. Everything you type still looks like you wrote it.</p>
-        <ul class="chips"><li>Cards &amp; invitations</li><li>Journals</li><li>Small-business labels</li></ul>
+        <p>Cards, invitations, journal pages or&nbsp;a&nbsp;label for your small shop. Everything you type still looks like you wrote it.</p>
+        <ul class="chips"><li>Cards &amp;&nbsp;invitations</li><li>Journals</li><li>Small-business labels</li></ul>
       </article>
       <article class="made-card lift reveal" style="--d:.12s">
-        <span class="who">For a keepsake</span>
+        <span class="who">For a&nbsp;keepsake</span>
         <div class="sig hand write" style="font-family:'H Adam',cursive">Love, Adam</div>
         <h3>Someone you love</h3>
-        <p>A grandparent's recipe cards, a child's first letters, a note from dad. Keep the way they wrote, and use it again for birthdays, keepsakes and quiet moments.</p>
-        <ul class="chips"><li>Family recipes</li><li>A child's first letters</li><li>Gifts &amp; memories</li></ul>
+        <p>A&nbsp;grandparent's recipe cards, a&nbsp;child's first letters, a&nbsp;note from dad. Keep the way they wrote, and use it&nbsp;again for birthdays, keepsakes and quiet moments.</p>
+        <ul class="chips"><li>Family recipes</li><li>A&nbsp;child's first letters</li><li>Gifts &amp;&nbsp;memories</li></ul>
       </article>
     </div>
   </section>
 
   <!-- the maker's story -->
-  <section class="story band" id="story" aria-labelledby="storyH">
-    <h2 id="storyH" class="reveal">We all have handwriting worth keeping.</h2>
+  <section class="story" id="story" aria-labelledby="storyH">
+    <h2 id="storyH" class="reveal">We&nbsp;all have handwriting worth keeping.</h2>
     <div class="story-body reveal" style="--d:.12s">
-      <p>I've always been fascinated by letters — how a handful of familiar shapes can take on endless forms and personalities. When my children started learning to write, I found myself captivated by the way their handwriting evolved, with all its little quirks and imperfections. I wanted to capture it before it changed, but couldn't find a tool that was both simple and completely free. So I built one myself.</p>
-      <p>That's how byhand. began. What started as a personal project became something I wanted to share, because we all have handwriting worth keeping. Our own, or that of someone we love.</p>
+      <p>I've always been fascinated by&nbsp;letters —&nbsp;how a&nbsp;handful of&nbsp;familiar shapes can take on&nbsp;endless forms and personalities. When my&nbsp;children started learning to&nbsp;write, I&nbsp;found myself captivated by&nbsp;the way their handwriting evolved, with all its little quirks and imperfections. I&nbsp;wanted to&nbsp;capture it&nbsp;before it&nbsp;changed, but couldn't find a&nbsp;tool that was both simple and completely free. So&nbsp;I&nbsp;built one myself.</p>
+      <p>That's how byhand. began. What started as&nbsp;a&nbsp;personal project became something I&nbsp;wanted to&nbsp;share, because we&nbsp;all have handwriting worth keeping. Our own, or&nbsp;that of&nbsp;someone we&nbsp;love.</p>
       <p class="sign"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
     </div>
   </section>
 
   <!-- 4. how it works: explanation only; the same three steps as the studio -->
   <section class="how" id="how" aria-labelledby="howH">
-    <h2 id="howH" class="reveal">From pen to font in three steps</h2>
-    <p class="reveal" style="--d:.08s">All you need is a pen, a piece of paper and a few minutes.</p>
+    <h2 id="howH" class="reveal">From pen to&nbsp;font in&nbsp;three steps</h2>
+    <p class="reveal" style="--d:.08s">All you need is&nbsp;a&nbsp;pen, a&nbsp;piece of&nbsp;paper and a&nbsp;few minutes.</p>
     <ol class="how-grid">
       <li class="how-card lift reveal">
         <span class="n">Step 1</span>
-        <h3>Write it down</h3>
-        <p>Write the alphabet by hand, on a blank sheet or on our printable template.</p>
+        <h3>Write it&nbsp;down</h3>
+        <p>Write the alphabet by&nbsp;hand, on&nbsp;a&nbsp;blank sheet or&nbsp;on&nbsp;our printable template.</p>
       </li>
       <li class="how-card lift reveal" style="--d:.12s">
         <span class="n">Step 2</span>
-        <h3>Upload a photo</h3>
-        <p>Take a clear photo or a scan of the page and add it in the studio.</p>
+        <h3>Upload a&nbsp;photo</h3>
+        <p>Take a&nbsp;clear photo or&nbsp;a&nbsp;scan of&nbsp;the page and add it&nbsp;in&nbsp;the studio.</p>
       </li>
       <li class="how-card lift reveal" style="--d:.24s">
         <span class="n">Step 3</span>
-        <h3>Check &amp; download</h3>
-        <p>Check the letters we found, give your font a name and download it, ready to use, share and keep.</p>
+        <h3>Check &amp;&nbsp;download</h3>
+        <p>Check the letters we&nbsp;found, give your font a&nbsp;name and download it, ready to&nbsp;use, share and keep.</p>
       </li>
     </ol>
   </section>
 
   <!-- 5. faq: answer the doubts before the last call to action -->
-  <section class="faq band" id="faq" aria-labelledby="faqH">
+  <div>
+  <section class="faq" id="faq" aria-labelledby="faqH">
     <div class="faq-head reveal">
       <h2 id="faqH">Questions, answered</h2>
-      <p>Still not sure? <a href="/create?sample">Try it with our sample sheet</a>. It takes a minute.</p>
+      <p>Still not sure? <a href="/create?sample">Try it&nbsp;with our sample sheet</a>. It&nbsp;takes a&nbsp;minute.</p>
     </div>
     <div class="faq-list reveal" style="--d:.1s">
       <details>
-        <summary>Is byhand really free?</summary>
+        <summary>Is&nbsp;byhand really free?</summary>
         <div class="a"><ul>
-          <li><b>100% free.</b> Making your font and downloading it costs nothing.</li>
-          <li><b>No account needed.</b> An account is free too, and you only need one to save your fonts and photos online.</li>
-          <li><b>No watermark.</b> The font is yours to keep and use.</li>
+          <li><b>100% free.</b> Making your font and downloading it&nbsp;costs nothing.</li>
+          <li><b>No&nbsp;account needed.</b> An&nbsp;account is&nbsp;free too, and you only need one to&nbsp;save your fonts and photos online.</li>
+          <li><b>No&nbsp;watermark.</b> The font is&nbsp;yours to&nbsp;keep and use.</li>
         </ul></div>
       </details>
       <details>
-        <summary>How should I prepare the sheet?</summary>
+        <summary>How should I&nbsp;prepare the sheet?</summary>
         <div class="a"><ul>
-          <li>Write each character separately, with a little gap around it. Joined-up writing can't be cut apart reliably.</li>
-          <li>Use a dark pen on plain white paper. Lined or squared paper is fine too.</li>
-          <li>Write <b>A–Z, a–z, 0–9 in that order</b> for the most accurate result. The template does this for you.</li>
-          <li>Take the photo straight from above, in even light, with the whole page in frame.</li>
+          <li>Write each character separately, with a&nbsp;little gap around it. Joined-up writing can't be&nbsp;cut apart reliably.</li>
+          <li>Use a&nbsp;dark pen on&nbsp;plain white paper. Lined or&nbsp;squared paper is&nbsp;fine too.</li>
+          <li>Write <b>A–Z, a–z, 0–9 in&nbsp;that order</b> for the most accurate result. The template does this for you.</li>
+          <li>Take the photo straight from above, in&nbsp;even light, with the whole page in&nbsp;frame.</li>
         </ul></div>
       </details>
       <details>
-        <summary>Can I try it without writing anything?</summary>
-        <div class="a"><p>Yes. <a href="/create?sample" style="color:var(--accent)">Try it with our sample sheet</a>: it opens the studio with a ready-made page of letters, so you can see the whole process in a minute.</p></div>
+        <summary>Can I&nbsp;try it&nbsp;without writing anything?</summary>
+        <div class="a"><p>Yes. <a href="/create?sample" style="color:var(--accent)">Try it&nbsp;with our sample sheet</a>: it&nbsp;opens the studio with a&nbsp;ready-made page of&nbsp;letters, so&nbsp;you can see the whole process in&nbsp;a&nbsp;minute.</p></div>
       </details>
       <details>
-        <summary>Do I need the template?</summary>
-        <div class="a"><p>No. Any plain sheet works. The template simply keeps the letters in order and spaced out, which makes the result more accurate. Its grey print is ignored when scanning. There's an English version and a Polish one with ą, ć, ę, ł, ń, ó, ś, ź and ż.</p></div>
+        <summary>Do&nbsp;I&nbsp;need the template?</summary>
+        <div class="a"><p>No. Any plain sheet works. The template simply keeps the letters in&nbsp;order and spaced out, which makes the result more accurate. Its grey print is&nbsp;ignored when scanning. There's an&nbsp;English version and a&nbsp;Polish one with ą, ć, ę, ł, ń, ó, ś, ź and ż.</p></div>
       </details>
       <details>
-        <summary>Which photo formats can I upload?</summary>
-        <div class="a"><p>JPG, PNG and WebP work everywhere, and you can upload several photos for one font. iPhone photos (HEIC) open in Safari, or upload them straight from the phone, which converts them for you. A scan works just as well as a photo.</p></div>
+        <summary>Which photo formats can I&nbsp;upload?</summary>
+        <div class="a"><p>JPG, PNG and WebP work everywhere, and you can upload several photos for one font. iPhone photos (HEIC) open in&nbsp;Safari, or&nbsp;upload them straight from the phone, which converts them for you. A&nbsp;scan works just as&nbsp;well as&nbsp;a&nbsp;photo.</p></div>
       </details>
       <details>
-        <summary>What do I get at the end?</summary>
-        <div class="a"><p>A <b>.ttf font file</b> that you install like any other font on Mac, Windows or Linux. Then it shows up in the font list of your apps: Word, Pages, Keynote and many more.</p></div>
+        <summary>What do&nbsp;I&nbsp;get at&nbsp;the end?</summary>
+        <div class="a"><p>A <b>.ttf font file</b> that you install like any other font on&nbsp;Mac, Windows or&nbsp;Linux. Then it&nbsp;shows up&nbsp;in&nbsp;the font list of&nbsp;your apps: Word, Pages, Keynote and many more.</p></div>
       </details>
       <details>
-        <summary>Can I fix a letter that came out wrong?</summary>
-        <div class="a"><p>Yes. Before the font is made, you see every letter that was found. You can retype its label, leave it out, split two letters that touch or join pieces that belong together.</p></div>
+        <summary>Can I&nbsp;fix a&nbsp;letter that came out wrong?</summary>
+        <div class="a"><p>Yes. Before the font is&nbsp;made, you see every letter that was found. You can retype its label, leave it&nbsp;out, split two letters that touch or&nbsp;join pieces that belong together.</p></div>
       </details>
       <details>
-        <summary>Is my handwriting private?</summary>
-        <div class="a"><p>Your photos are read and the font is made <b>right in your browser</b>, so they aren't sent anywhere. They're only stored online if you sign in and choose to save them to your account, and only you can see them there.</p></div>
+        <summary>Is&nbsp;my&nbsp;handwriting private?</summary>
+        <div class="a"><p>Your photos are read and the font is&nbsp;made <b>right in&nbsp;your browser</b>, so&nbsp;they aren't sent anywhere. They're only stored online if&nbsp;you sign in&nbsp;and choose to&nbsp;save them to&nbsp;your account, and only you can see them there.</p></div>
       </details>
     </div>
   </section>
   <!-- 6. start creating: the one place to act, besides the hero -->
   <section class="start reveal" id="start" aria-labelledby="startH">
     <span class="scribble hand write" aria-hidden="true" style="font-family:'H Magda',cursive">byhand</span>
-    <h2 id="startH">Keep it before it fades.</h2>
-    <p class="sub">A pen, a sheet of paper and a few minutes. That's all it takes.</p>
+    <h2 id="startH">Keep it&nbsp;before it&nbsp;fades.</h2>
+    <p class="sub">A&nbsp;pen, a&nbsp;sheet of&nbsp;paper and a&nbsp;few minutes. That's all it&nbsp;takes.</p>
     <div class="start-acts">
       <a class="btn big" href="/create">Start creating your font</a>
       <p class="tpl">Download the template: <a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">English</a> · <a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">polski</a></p>
     </div>
   </section>
+  </div>
 
 </div>
 
@@ -464,13 +467,13 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
     <div class="foot-top reveal">
       <div class="foot-brand">
         <p class="foot-line">byhand<i>.</i></p>
-        <p class="foot-desc">byhand turns a handwriting you love into a font you can keep, for free.</p>
+        <p class="foot-desc">byhand turns a&nbsp;handwriting you love into a&nbsp;font you can keep, for free.</p>
       </div>
       <nav class="foot-cols" aria-label="More">
         <div>
           <h3>Create</h3>
           <a href="/create">Start creating</a>
-          <a href="/create?sample">Try a sample sheet</a>
+          <a href="/create?sample">Try a&nbsp;sample sheet</a>
         </div>
         <div>
           <h3>Templates</h3>
@@ -479,7 +482,7 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
         </div>
         <div>
           <h3>Learn</h3>
-          <a href="#how">How it works</a>
+          <a href="#how">How it&nbsp;works</a>
           <a href="#faq">Questions</a>
         </div>
       </nav>
@@ -487,8 +490,8 @@ html.motion .in .annot-arrow path{stroke-dashoffset:0}
     <div class="foot-mark" aria-hidden="true">byhand<i>.</i></div>
     <div class="foot-bottom">
       <small>© 2026 byhand</small>
-      <small class="foot-made">Made by hand, right in your browser.</small>
-      <a class="foot-up" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <small class="foot-made">Made by&nbsp;hand, right in&nbsp;your browser.</small>
+      <a class="foot-up" href="#top">Back to&nbsp;top <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>

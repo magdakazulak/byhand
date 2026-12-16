@@ -18,7 +18,7 @@
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
 </script>
-<link rel="stylesheet" href="/css/base.css?v=3">
+<link rel="stylesheet" href="/css/base.css?v=4">
 <style>
 /* account and library */
 #library{padding-top:var(--s-7)}
@@ -252,7 +252,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
   <div class="top-end">
     <span id="saveState" role="status"></span>
     <button class="btn" id="signInBtn" type="button">Sign in</button>
-    <button class="btn" id="libraryBtn" type="button" hidden>My library</button>
+    <button class="btn" id="libraryBtn" type="button" hidden>My&nbsp;library</button>
     <button class="btn link" id="signOutBtn" type="button" hidden>Sign out</button>
     <button type="button" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -286,7 +286,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
     <ol>
       <li data-step="1"><button type="button" data-go="1"><span class="dot">1</span><span class="lbl"><b>Add your handwriting</b></span></button></li>
       <li data-step="2"><button type="button" data-go="2"><span class="dot">2</span><span class="lbl"><b>Check the letters</b></span></button></li>
-      <li data-step="3"><button type="button" data-go="3"><span class="dot">3</span><span class="lbl"><b>Style &amp; download</b></span></button></li>
+      <li data-step="3"><button type="button" data-go="3"><span class="dot">3</span><span class="lbl"><b>Style &amp;&nbsp;download</b></span></button></li>
     </ol>
     <p id="stepLeft" aria-live="polite"></p>
   </div>
@@ -295,51 +295,51 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 
   <section class="step" id="library" hidden aria-labelledby="libH">
     <div class="step-head lib-head">
-      <div><span class="num">Your account</span><h2 id="libH">Your library</h2><p>Fonts and handwriting photos you saved. Open a photo to make a new font from it.</p></div>
+      <div><span class="num">Your account</span><h2 id="libH">Your library</h2><p>Fonts and handwriting photos you saved. Open a&nbsp;photo to&nbsp;make a&nbsp;new font from it.</p></div>
       <button class="btn" id="libClose" type="button">Close</button>
     </div>
     <p id="libStatus" class="lib-empty" role="status" hidden></p>
     <h3 class="lib-sub">Fonts</h3>
     <div class="lib-grid" id="libFonts"></div>
-    <p class="lib-empty" id="libFontsEmpty" hidden>No saved fonts yet. Make one below and choose <i>Save to my account</i>.</p>
+    <p class="lib-empty" id="libFontsEmpty" hidden>No&nbsp;saved fonts yet. Make one below and choose <i>Save to&nbsp;my&nbsp;account</i>.</p>
     <h3 class="lib-sub">Handwriting photos</h3>
     <div class="lib-grid" id="libPhotos"></div>
-    <p class="lib-empty" id="libPhotosEmpty" hidden>No saved photos yet. Add a photo below and choose <i>Save to account</i>.</p>
+    <p class="lib-empty" id="libPhotosEmpty" hidden>No&nbsp;saved photos yet. Add a&nbsp;photo below and choose <i>Save to&nbsp;account</i>.</p>
   </section>
 
   <main>
     <section class="step" id="s1" aria-labelledby="h1">
       <div class="studio-head">
         <h1 id="h1">Add your handwriting</h1>
-        <p>A photo or a scan of the letters you wrote. It stays on this device.</p>
+        <p>A&nbsp;photo or&nbsp;a&nbsp;scan of&nbsp;the letters you wrote. It&nbsp;stays on&nbsp;this device.</p>
       </div>
       <div id="drop" style="margin-top:var(--s-5)">
         <div class="drop-main">
-          <h3 class="lead-copy"><span class="on-pointer">Drop a photo here</span><span class="on-touch">Add a photo of your handwriting</span></h3>
-          <p class="lead-copy on-pointer">or paste one from the clipboard</p>
-          <button class="btn primary big" id="pick" type="button">Choose a photo</button>
+          <h3 class="lead-copy"><span class="on-pointer">Drop a&nbsp;photo here</span><span class="on-touch">Add a&nbsp;photo of&nbsp;your handwriting</span></h3>
+          <p class="lead-copy on-pointer">or&nbsp;paste one from the clipboard</p>
+          <button class="btn primary big" id="pick" type="button">Choose a&nbsp;photo</button>
           <input id="file" type="file" accept="image/*" multiple hidden>
-          <button class="btn link" id="sample" type="button">No photo handy? Try a sample sheet</button>
+          <button class="btn link" id="sample" type="button">No&nbsp;photo handy? Try a&nbsp;sample sheet</button>
         </div>
         <div class="tips">
           <h3>For the best result</h3>
           <ul>
-            <li>Write each character separately, with a gap around it.</li>
-            <li>Use a dark pen on plain paper.</li>
-            <li>Write <b>A–Z, a–z, 0–9 in order</b> for the best labels.</li>
-            <li>Shoot from straight above, in even light.</li>
+            <li>Write each character separately, with a&nbsp;gap around it.</li>
+            <li>Use a&nbsp;dark pen on&nbsp;plain paper.</li>
+            <li>Write <b>A–Z, a–z, 0–9 in&nbsp;order</b> for the best labels.</li>
+            <li>Shoot from straight above, in&nbsp;even light.</li>
           </ul>
           <div class="sheet-dl">
-            <b>Writing sheet to print (PDF)</b>
+            <b>Writing sheet to&nbsp;print (PDF)</b>
             <div class="sheet-btns">
               <a class="btn" href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf" hreflang="en">English</a>
-              <a class="btn" href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" hreflang="pl" lang="pl">Polski (z ą, ę, ł…)</a>
+              <a class="btn" href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" hreflang="pl" lang="pl">Polski (z&nbsp;ą, ę, ł…)</a>
             </div>
-            <small>Its grey print is ignored when scanning.</small>
+            <small>Its grey print is&nbsp;ignored when scanning.</small>
           </div>
         </div>
       </div>
-      <div id="have" hidden><span id="haveText"></span><button class="btn primary" type="button" data-go="2">Continue to the letters →</button></div>
+      <div id="have" hidden><span id="haveText"></span><button class="btn primary" type="button" data-go="2">Continue to&nbsp;the letters →</button></div>
     </section>
 
     <section class="step" id="s2" aria-labelledby="h2" hidden>
@@ -355,14 +355,14 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
             <label for="sens">Faint ink <input id="sens" type="range" min="0" max="1" step=".05" value=".5"> Strong</label>
             <button class="btn" id="rescan" type="button">Scan again</button>
             <button class="btn" id="removePhoto" type="button">Remove photo</button>
-            <button class="btn" id="savePhoto" type="button">Save to account</button>
+            <button class="btn" id="savePhoto" type="button">Save to&nbsp;account</button>
           </div>
         </div>
         <div>
           <div id="orderNote" class="notice quiet" hidden style="margin:0 0 var(--s-4)"></div>
           <details class="typed">
             <summary>Type what you wrote instead</summary>
-            <small>In reading order. The surest way to label a whole page, and the way to add characters like ą, é or ß.</small>
+            <small>In&nbsp;reading order. The surest way to&nbsp;label a&nbsp;whole page, and the way to&nbsp;add characters like ą, é or&nbsp;ß.</small>
             <div class="typed-row"><textarea id="typedText" aria-label="The characters on this photo, in reading order" rows="1" spellcheck="false" placeholder="ABCDEFG…"></textarea><button class="btn" id="typedApply" type="button">Apply</button></div>
           </details>
           <div id="inspector" hidden>
@@ -370,10 +370,10 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
             <div class="ins-body">
               <div class="guess" id="insGuess"></div>
               <div class="ins-actions">
-                <button class="btn" id="insUse" type="button">Use this version in the font</button>
+                <button class="btn" id="insUse" type="button">Use this version in&nbsp;the font</button>
                 <button class="btn" id="insExclude" type="button">Leave out</button>
                 <button class="btn" id="insMerge" type="button" title="Join with the next box, if one letter was cut in two">Join with next</button>
-                <button class="btn" id="insSplitToggle" type="button" title="Cut this box in two, if two letters were joined">Cut in two…</button>
+                <button class="btn" id="insSplitToggle" type="button" title="Cut this box in two, if two letters were joined">Cut in&nbsp;two…</button>
               </div>
               <div class="cut-row" id="cutRow" hidden><label for="cutAt">Cut at</label><input id="cutAt" type="range" min="5" max="95" value="50"><button class="btn primary" id="cutApply" type="button">Cut</button></div>
             </div>
@@ -385,12 +385,12 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
       </div>
       <div class="step-nav">
         <button class="btn" type="button" data-go="1">← Back</button>
-        <div class="right"><button class="btn primary big" type="button" data-go="3">Next: style &amp; download →</button></div>
+        <div class="right"><button class="btn primary big" type="button" data-go="3">Next: style &amp;&nbsp;download →</button></div>
       </div>
     </section>
 
     <section class="step" id="s3" aria-labelledby="h3" hidden>
-      <div class="studio-head step-head"><h1 id="h3">Style &amp; download</h1></div>
+      <div class="studio-head step-head"><h1 id="h3">Style &amp;&nbsp;download</h1></div>
       <div class="font-grid">
         <div class="controls">
           <div class="field"><label for="family">Font name</label><input id="family" type="text" maxlength="31" autocomplete="off"></div>
@@ -398,30 +398,30 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
           <div class="field"><label for="smooth">Smoothing <output id="smoothOut"></output></label><input id="smooth" type="range" min="0" max="1" step=".05"></div>
           <div class="field"><label for="tracking">Letter spacing <output id="trackOut"></output></label><input id="tracking" type="range" min="-60" max="160" step="5"></div>
           <label class="check"><input id="even" type="checkbox"><span>Even out pen thickness<small>One pen thickness for every letter.</small></span></label>
-          <label class="check"><input id="fill" type="checkbox"><span>Fill gaps from the other case<small>A missing “a” is made from your “A”, and the other way round.</small></span></label>
+          <label class="check"><input id="fill" type="checkbox"><span>Fill gaps from the other case<small>A&nbsp;missing “a” is&nbsp;made from your “A”, and the other way round.</small></span></label>
         </div>
         <div>
           <textarea id="preview" spellcheck="false" aria-label="Type here to preview your font"></textarea>
-          <div class="preview-meta"><span id="previewNote">Type to try it.</span><label for="pvSize">Size <input id="pvSize" type="range" min="18" max="96" value="44"></label></div>
+          <div class="preview-meta"><span id="previewNote">Type to&nbsp;try it.</span><label for="pvSize">Size <input id="pvSize" type="range" min="18" max="96" value="44"></label></div>
           <div id="specimen" role="group" aria-label="Characters in your font"></div>
         </div>
       </div>
       <div class="dl">
         <div id="fontStatus" role="status"></div>
-        <button class="btn big" id="saveFont" type="button" disabled>Save to my account</button>
+        <button class="btn big" id="saveFont" type="button" disabled>Save to&nbsp;my&nbsp;account</button>
         <button class="btn primary big" id="download" type="button" disabled>Download font (.ttf)</button>
       </div>
       <details class="install">
-        <summary>How to install it</summary>
+        <summary>How to&nbsp;install it</summary>
         <ul>
-          <li><b>Mac:</b> double-click the downloaded .ttf, then click <i>Install</i> in Font Book.</li>
+          <li><b>Mac:</b> double-click the downloaded .ttf, then click <i>Install</i> in&nbsp;Font Book.</li>
           <li><b>Windows:</b> right-click the .ttf and choose <i>Install</i>.</li>
-          <li><b>Linux:</b> copy it to <code>~/.local/share/fonts</code>.</li>
-          <li>Restart any app that was already open and pick your font from its list. If you reinstall a new version, remove the old one first, or use a new font name.</li>
+          <li><b>Linux:</b> copy it&nbsp;to <code>~/.local/share/fonts</code>.</li>
+          <li>Restart any app that was already open and pick your font from its list. If&nbsp;you reinstall a&nbsp;new version, remove the old one first, or&nbsp;use a&nbsp;new font name.</li>
         </ul>
       </details>
       <div class="step-nav">
-        <button class="btn" type="button" data-go="2">← Back to the letters</button>
+        <button class="btn" type="button" data-go="2">← Back to&nbsp;the letters</button>
       </div>
     </section>
   </main>

@@ -1,0 +1,36 @@
+/* byhand notebook: the look every page shares with the landing page.
+   An exercise book: a red margin rule, navy pen ink, burgundy notes, one serif, and Magda's hand for the name. */
+@font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=6) format("woff2");font-display:block}
+:root{--pen:#1f2f66;--note:#7d2433;--rule:rgba(60,90,160,.22);--margin-red:rgba(190,70,80,.45);--tint:#f2eee5;--meta:color-mix(in srgb,var(--ink) 84%,var(--paper));--smudge:#1f2f66;--on-smudge:#fffaf6;--red-on-smudge:#f2a7b1}
+:root[data-theme=dark]{--pen:#dfe4f5;--note:#e39aa6;--rule:rgba(160,180,230,.2);--margin-red:rgba(224,147,159,.45);--tint:color-mix(in srgb,#fff 4%,var(--paper));--smudge:#2c3d86}
+
+/* one voice for words: the serif */
+body{font-family:var(--serif)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
+
+/* the name, written in Magda's hand and kerned pair by pair */
+.mark{display:inline-flex;align-items:baseline;font:400 32px/1 "H Magda",cursive!important;letter-spacing:0;color:var(--pen)!important;text-decoration:none}
+.mark i{font-style:normal;color:inherit!important}
+.mark .k-y{margin-left:.03em}.mark .k-h{margin-left:.07em}.mark .k-a{margin-left:-.02em}.mark .k-d{margin-left:-.03em}
+
+/* header links: words, not pills */
+.top-end .navlink,.top-end .btn:not(#themeToggle){min-height:0;padding:0;border-radius:0;background:none!important;font:400 var(--step-1)/1.2 var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.top-end .navlink:hover,.top-end .btn:not(#themeToggle):hover{color:var(--accent)!important;border-color:currentColor}
+#themeToggle{background:none}
+
+/* the way in: red words with a hand-drawn arrow, underlined in the same red */
+.go-red{display:inline-flex;align-items:baseline;gap:.1em;padding-bottom:5px;border-bottom:1.5px solid currentColor;color:var(--accent)!important;text-decoration:none;font:400 var(--step-3)/1.2 var(--serif);letter-spacing:-.02em;transition:color .15s}
+.go-red svg{display:inline-block;width:1.5em;height:.7em;margin-left:.3em;align-self:center;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.go-red:hover{color:var(--ink)!important}
+.go-red:hover svg{transform:translateX(4px)}
+.go-red.small{font-size:var(--step-1);border-bottom-width:1px}
+
+/* notes in the margin voice */
+.note-voice{font:italic 400 var(--step-0)/1.4 var(--serif);color:var(--note)}
+
+/* the red margin rule, a little left of the content column */
+body.nb::before{content:"";position:fixed;top:0;bottom:0;left:calc(max(0px,(100vw - 1120px) / 2) + var(--s-5) - var(--s-6));width:1px;background:var(--margin-red);pointer-events:none;z-index:5}
+@media (max-width:900px){body.nb::before{display:none}}
+
+/* buttons in the studio speak in the same serif, never bold */
+.btn{font-family:var(--serif);font-weight:400!important;letter-spacing:-.005em}

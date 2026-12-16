@@ -20,259 +20,220 @@
 })();
 </script>
 <link rel="stylesheet" href="/css/base.css?v=7">
+<link rel="stylesheet" href="/css/notebook.css?v=1">
 <style>
 /* real handwriting, turned into fonts with byhand itself: mine and my three kids' */
 @font-face{font-family:"H Magda";src:url(/fonts/hand-magda.woff2?v=6) format("woff2");font-display:block}
 @font-face{font-family:"H Lucy";src:url(/fonts/hand-lucy.woff2?v=7) format("woff2");font-display:block}
 @font-face{font-family:"H Chris";src:url(/fonts/hand-chris.woff2?v=6) format("woff2");font-display:block}
 @font-face{font-family:"H Adam";src:url(/fonts/hand-adam.woff2?v=10) format("woff2");font-display:block}
-/* handwriting fonts for the word that changes on hover (downloaded only when first used) */
-/* landing: serif headline, one call to action, three steps */
-.cta-alt{margin:var(--s-3) 0 0;font-size:var(--step--1);color:var(--muted)}
-.cta-alt .btn.link{font-size:var(--step--1)}
-.btn.cta-btn{min-height:56px;padding:var(--s-3) var(--s-6);font-size:var(--step-1);font-weight:600;text-decoration:none}
-.how{margin:var(--s-10) 0;text-align:left;padding:var(--s-8) clamp(var(--s-4),4vw,var(--s-8)) var(--s-8);border-radius:14px;background:var(--card)}
-.how h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5.6vw,var(--step-8));letter-spacing:-.035em;line-height:1}
-.how > p{margin:var(--s-4) 0 var(--s-7);font-size:var(--step-0)}
-.how-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:0;padding:0;list-style:none}
-.how-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-3);padding:var(--s-6) var(--s-6) var(--s-7);border-radius:10px;background:var(--sheet)}
-.how-icon{display:block;line-height:0;margin-bottom:var(--s-6);color:var(--accent)}
-.how-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.how-card .n{color:var(--accent);font-size:var(--step--1);font-weight:500;letter-spacing:.02em;line-height:1.5}
-.how-card h3{margin-top:-4px;font-family:var(--serif);font-size:var(--step-3);font-weight:400;line-height:1.2;letter-spacing:-.02em}
-.how-card p{margin:0;max-width:32ch;font-size:var(--step--1);line-height:1.5;color:var(--muted)}
+/* landing: an exercise book. A left margin (the gutter) holds notes and numbers, a red rule separates it from the page,
+   and ruled lines appear only where something is actually written on them. Two voices: the serif, and the family's hands. */
+html{overflow-x:clip}
+body{background:var(--paper);overflow-x:clip}
+:root{--pen:#1f2f66;--rule:rgba(60,90,160,.22);--margin-red:rgba(190,70,80,.45);--meta:color-mix(in srgb,var(--ink) 84%,var(--paper));--tint:#f2eee5;
+  --ln:96px;--gut:184px;--edge:calc(var(--s-5) + var(--gut));
+  --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='8' viewBox='0 0 40 8'%3E%3Cpath d='M0 5 C5 1.5 9 1.5 13 4.5 S22 7.5 27 4 S35 1.5 40 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root{--note:#7d2433;--red-note:#c0303f}
+:root[data-theme=dark]{--red-note:#f2a7b1}
+:root[data-theme=dark]{--note:#e39aa6;--tint:color-mix(in srgb,#fff 4%,var(--paper));--pen:#dfe4f5;--rule:rgba(160,180,230,.2);--margin-red:rgba(224,147,159,.45)}
+.wrap,.top-in{max-width:1280px}
+main.wrap{position:relative;padding-left:calc(var(--edge) + var(--s-6))}
+html{position:relative}
+body::before{content:"";position:absolute;top:0;bottom:0;left:calc(max(0px,(100vw - 1280px) / 2) + var(--edge));width:1px;background:var(--margin-red);pointer-events:none;z-index:5}
+header.top{background:color-mix(in srgb,var(--paper) 86%,transparent)}
+.top-in{padding-left:calc(var(--edge) + var(--s-6))}
+.mark{display:inline-flex;font:400 32px/1 'H Magda',cursive!important;letter-spacing:0;color:var(--pen)!important;text-decoration:none}
+.mark i{font-style:normal;color:inherit!important}
+.mark .k-y{margin-left:.03em}.mark .k-h{margin-left:.07em}.mark .k-a{margin-left:-.02em}.mark .k-d{margin-left:-.03em}
+.top-cta{font:400 var(--step-1) var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink)}
+.top-cta:hover{color:var(--accent);border-color:var(--accent)}
+.toplink{font:400 var(--step-1) var(--serif);color:var(--meta)!important;border-bottom:0!important;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line-strong)}
+.toplink:hover{color:var(--accent);border-color:var(--accent)}
+#themeToggle{background:none}
+#themeToggle:hover{background:var(--fill);color:var(--ink)}
+main p{font:400 var(--step-1)/1.55 var(--serif);letter-spacing:-.005em;color:var(--ink)}
+.hand{font-weight:400;letter-spacing:0}
+.meta,main p.meta{font:italic 400 var(--step-1)/1.45 var(--serif);letter-spacing:0;color:var(--meta)}
+.meta a,.m a{color:var(--ink);text-underline-offset:3px}
+.bleed{margin-right:calc(-1 * (max(0px,(100vw - 1280px) / 2) + var(--s-5)))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* marginalia: notes that hang in the gutter, to the left of the red rule */
+.has-m{position:relative}
+.m{position:absolute;right:calc(100% + var(--s-6) + var(--s-5));width:calc(var(--gut) - var(--s-4));text-align:right;font:italic 400 var(--step-0)/1.4 var(--serif)!important;color:var(--note)!important}
+.m b{font-style:normal;font-weight:400;color:inherit}
+/* sections: each opens with a rule and a heading, so it is clear where one ends and the next begins */
+.sec{margin:var(--s-9) 0 0;padding-top:var(--s-6);border-top:1px solid var(--line-strong,var(--rule))}
+.sec-h{margin:0 0 var(--s-7);font:400 clamp(var(--step-5),4vw,3.6rem)/1.05 var(--serif);letter-spacing:-.035em;color:var(--ink)}
+.m .num{font:400 2.4em/1 'H Magda',cursive;font-style:normal;color:var(--accent)}
+/* the call to action: a line of serif, underlined with a stroke of red pen */
+.go{position:relative;display:inline-block;padding-bottom:6px;border-bottom:1px solid var(--ink);font:400 var(--step-3)/1.2 var(--serif);letter-spacing:-.02em;color:var(--ink);text-decoration:none;transition:color .15s}
+.go:hover{color:var(--accent);border-color:var(--accent)}
+.go svg,.close-go svg{display:inline-block;width:1.5em;height:.7em;margin-left:.3em;vertical-align:.05em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.go:hover svg,.close-go:hover svg{transform:translateX(4px)}
+
 /* "someone": shown in a random handwriting font while hovered */
 .swap{position:relative;display:inline-block;cursor:default;-webkit-tap-highlight-color:transparent}
 .swap-base{transition:opacity .18s}
 .swap-ink{color:var(--accent);position:absolute;left:.08em;top:0;white-space:nowrap;line-height:1;font-weight:400;letter-spacing:0;opacity:0;pointer-events:none;transform-origin:0 var(--bl,0);transform:scale(var(--k,1)) rotate(var(--r,0deg));transition:opacity .18s}
-/* zero-size markers that sit on each word's baseline, for measuring */
 .swap .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 .swap.on .swap-base{opacity:0}
 .swap.on .swap-ink{opacity:1}
 /* scroll reveal */
 html.motion .reveal{opacity:0;transform:translateY(16px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 html.motion .reveal.in{opacity:1;transform:none}
-/* the hero comes in slowly, one piece after another: title, text, button, then each note settles onto the page */
 html.motion #hero .reveal{transition-duration:1.3s,1.3s}
-html.motion #hero .hero-art.reveal{opacity:1;transform:none}
-html.motion #hero .note{opacity:0;translate:0 22px;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),translate 1.4s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-html.motion #hero .hero-art.in .note{opacity:1;translate:0 0}
-.lift.settled{transition:transform .25s ease,box-shadow .25s ease}
-.lift.settled:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(30,39,71,.1)}
-@media (max-width:900px){
-  .how{margin-top:var(--s-8);padding-top:var(--s-7);padding-bottom:var(--s-7)}
-  /* tablet: each step is a row - number on the left, text and button beside it */
-  .how-grid{grid-template-columns:minmax(0,1fr);max-width:640px;gap:var(--s-3)}
-  .how-card{align-items:flex-start;gap:var(--s-2);text-align:left;padding:var(--s-5) var(--s-6)}
-  .how-card h3{margin-top:0}
-  .how-card p{max-width:none}
-}
-@media (max-width:600px){
-  .how{margin:var(--s-8) -4px var(--s-5);padding:var(--s-6) var(--s-3) var(--s-4);border-radius:12px}
-  .how > p{margin:var(--s-3) var(--s-2) var(--s-5)}
-  .how-card{padding:var(--s-5) var(--s-5);border-radius:10px}
-  .how-card h3{font-size:var(--step-1)}
-}
-/* ---- sections ---- */
-.sec{margin:var(--s-10) 0}
-.sec-head{max-width:40em;margin:0 0 var(--s-7);text-align:left}
-.sec-head h2,.how h2,.start h2,.faq h2{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5.6vw,var(--step-8));letter-spacing:-.035em;line-height:1}
-.sec-head p{margin:var(--s-4) 0 0;font-size:var(--step-0);color:var(--muted);max-width:34em;text-wrap:pretty}
-.hand{font-weight:400;letter-spacing:0}
+.write{display:inline-block}
+html.motion .write{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.6s cubic-bezier(.55,.1,.3,1) .45s}
+html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
 
-/* 03 before / after */
-.ba-grid{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;max-width:1000px;margin:0 auto}
-.ba-grid figure{margin:0;display:grid;gap:var(--s-4)}
-.ba-grid figcaption{font-size:var(--step--1);color:var(--muted);text-align:center}
-.ba-grid figcaption b{color:var(--ink);font-weight:600}
-/* a real-looking scrap of paper: always light, with pen-blue ink */
-.paper{position:relative;min-height:300px;padding:var(--s-6) var(--s-6) var(--s-6) var(--s-7);border-radius:4px;background:#fffdf6 repeating-linear-gradient(transparent 0 33px,rgba(60,90,160,.16) 33px 34px) 0 22px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(30,39,71,.14);transform:rotate(-1.6deg);color:#24346e}
-.paper::before{content:"";position:absolute;top:0;bottom:0;left:38px;width:1px;background:rgba(200,70,80,.3)}
-.paper::after{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(2deg);background:rgba(230,220,190,.7);box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.paper p{margin:0;line-height:34px;word-break:break-word}
-.paper p span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg))}
-.ba-arrow{display:grid;place-items:center;color:var(--accent)}
-.ba-arrow svg{width:34px;height:34px}
-.doc:has(textarea:focus-visible){outline:3px solid color-mix(in srgb,var(--accent) 70%,transparent);outline-offset:2px}
-.doc{position:relative;border-radius:12px;background:var(--sheet);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
-.doc-bar{display:flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4);border-bottom:1px solid var(--line);font-size:var(--step--2);color:var(--muted)}
-.doc-bar i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
-.doc-bar span{margin-left:auto;padding:2px var(--s-3);border-radius:6px;background:var(--fill);color:var(--ink)}
-.doc textarea{display:block;width:100%;min-height:250px;padding:var(--s-5) var(--s-5);border:0;background:none;resize:none;color:var(--ink);line-height:1.2;outline:none}
-.doc:focus-within{border-color:var(--accent)}
-.ba-note{margin:var(--s-5) auto 0;text-align:center;font-size:var(--step--1);color:var(--muted)}
+/* 1. hero: headline, line and way in on the left; Chris's note, cut out of the paper, on the right */
+#hero{display:grid;grid-template-columns:minmax(0,1fr);padding:var(--s-9) 0 var(--s-6)}
+#hero > div{display:contents}
+#hero h1{order:1}
+#hero .chris{order:2}
+#hero .lead{order:3}
+#hero .go-red{order:4;justify-self:start}
+#hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-7),6.2vw,5.6rem);line-height:.98;letter-spacing:-.035em}
+.lead{margin:var(--s-6) 0 0!important;max-width:28em;font-size:var(--step-2)!important;line-height:1.45!important;text-wrap:pretty}
+#hero .go-red{margin-top:var(--s-6)}
+.chris{position:relative;width:68%;margin:var(--s-5) 0 0 auto}
+.chris .ink-note{width:100%;aspect-ratio:900/260;background:var(--pen);-webkit-mask:url(/img/chris-ink.png) no-repeat center/contain;mask:url(/img/chris-ink.png) no-repeat center/contain;transform:rotate(-5deg)}
+.chris figcaption{margin-top:0;text-align:right;font:italic 400 var(--step-0)/1.4 var(--serif);color:var(--note)}
 
-.chips{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-3) 0 0;padding:0;list-style:none}
-.chips li{padding:var(--s-1) var(--s-3);border-radius:6px;background:var(--sheet);font-size:var(--step--1)}
+/* 2. try a hand: names written in each child's own hand, then ruled lines you write on */
 
-/* 05 start creating: the one dark band on the page */
-.start{margin:var(--s-10) 0;padding:var(--s-8) clamp(var(--s-5),6vw,var(--s-9));border-radius:14px;background:var(--accent-fill);color:var(--accent-ink);text-align:left;position:relative;overflow:hidden}
-.start p.sub{margin:var(--s-4) 0 0;max-width:32em;font-size:var(--step-0);opacity:.75}
-.start .btn{background:var(--accent-ink);color:var(--accent-fill);text-decoration:none}
-.start .btn:hover:not(:disabled){background:var(--accent);color:#faf9f6}
-.start-acts{margin-top:var(--s-6);display:grid;justify-items:start;gap:var(--s-4)}
-.start-acts .btn.big{min-height:56px;padding:var(--s-3) var(--s-6);font-size:var(--step-1)}
-.start .tpl{margin:0;font-size:var(--step--1);opacity:.8}
-.start .tpl a{color:inherit;text-underline-offset:3px}
-.start .tpl a:hover{color:var(--accent)}
-:root[data-theme=dark] .start .tpl a:hover{color:#913f4c}
-.start .scribble{position:absolute;right:-10px;bottom:-34px;font-size:8.9161rem;line-height:1;opacity:.07;pointer-events:none;transform:rotate(-8deg)}
+.big-h{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-6),4.6vw,4.25rem);letter-spacing:-.035em;line-height:1.02;margin:0 0 var(--s-7)}
+.hands{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-7);border-bottom:1px solid var(--rule)}
+.hands .m{top:var(--s-2)}
+.hands button{position:relative;display:flex;align-items:baseline;padding:0 0 var(--s-4);border:0;background:none;cursor:pointer;color:var(--ink);transition:color .2s}
+.hands button{color:var(--pen)}
+.hands button:hover,.hands button[aria-selected=true]{color:var(--pen)}
+.hands .who{font-size:44px;line-height:1.1}
+.hands button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--pen)}
+.field{position:relative;font-size:calc(var(--hs,34) * 2px);color:var(--pen)}
+.field textarea,.field .mirror{display:block;width:100%;margin:0;padding:14px 0 0;border:0;font:inherit;line-height:var(--ln);white-space:pre-wrap;overflow-wrap:break-word;letter-spacing:0}
+.field textarea{position:relative;z-index:1;height:calc(var(--ln) * 2 + 14px);resize:none;outline:none;overflow:hidden;background:repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),var(--rule) calc(var(--ln) - 1px) var(--ln)) 0 14px;color:inherit;caret-color:var(--accent)}
+.field .mirror{position:absolute;inset:0;z-index:2;color:transparent;pointer-events:none}
+.field .mirror i{display:inline-block;width:3px;height:.85em;margin-left:3px;vertical-align:-.08em;background:var(--accent);animation:blink 1.1s steps(1) infinite}
+.field textarea:focus + .mirror i{display:none}
+.field .m{top:calc(var(--ln) * .42)}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.field .mirror i{animation:none}}
 
-/* 06 faq */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0}
-.faq-head p{margin:var(--s-4) 0 0;color:var(--muted);font-size:var(--step-0)}
-.faq-head a{color:var(--accent)}
-.faq-list{border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);padding:var(--s-5) 2px;font-size:var(--step-0);font-weight:500}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--accent),var(--accent)) center/100% 1.5px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1.5px 100% no-repeat;transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:hover{color:var(--accent)}
-.faq .a{padding:0 2px var(--s-5);color:var(--muted);font-size:var(--step-0);line-height:1.5}
-.faq .a p{margin:0 0 var(--s-3)}
-.faq .a ul{margin:0;padding-left:var(--s-4);display:grid;gap:var(--s-2)}
-.faq .a b{color:var(--ink);font-weight:600}
+/* 3. how it works: a photo of a filled-in writing sheet, and two sentences */
+.how{}
+.specimen{position:relative}
+.specimen .m{top:var(--s-4)}
+.ink{width:86%;aspect-ratio:1000/443;background:var(--pen);-webkit-mask:url(/img/sheet-ink.png) no-repeat center/contain;mask:url(/img/sheet-ink.png) no-repeat center/contain}
+.how-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-8);align-items:start;margin-top:var(--s-7);padding-top:var(--s-5);border-top:1px solid var(--rule)}
+.how-text{display:contents}
+.how-grid > .m{top:calc(var(--s-5) + .35em)}
+.m.m-red{color:var(--red-note)!important}
+.m-red a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.m-red a:hover{color:var(--ink)}
+.scrap{filter:sepia(.14) brightness(1.06) contrast(1.04)}
+.sheet{filter:brightness(1.04) saturate(.9)}
+.sheet{display:block;width:100%;height:auto}
+.how-text p{margin:0 0 var(--s-5);font-size:var(--step-2);line-height:1.5;text-wrap:pretty}
+.how-text p.meta{font-size:var(--step-1);margin:0}
 
-@media (max-width:900px){
-  .sec,.start,.faq{margin:var(--s-9) 0}
-  .ba-grid{grid-template-columns:minmax(0,1fr);gap:var(--s-2);max-width:560px}
-  .ba-arrow svg{transform:rotate(90deg)}
-    .faq{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:600px){
-  .sec,.start,.faq{margin:var(--s-8) 0}
-  .sec-head{margin-bottom:var(--s-6)}
-  .paper{min-height:0;padding:var(--s-5) var(--s-5) var(--s-5) var(--s-7)}
-  .paper::before{left:30px}
-  .doc textarea{min-height:190px;padding:var(--s-4)}
-      .start{margin-left:-4px;margin-right:-4px;padding:var(--s-7) var(--s-4);border-radius:12px}
-  .start-acts .btn.big{width:100%;max-width:340px}
-      .faq summary{font-size:var(--step-0)}
-}
-
-
-/* the maker's story: a full-width colour band, big type, key words in my own hand; words light up as you scroll */
-.story{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:var(--s-6) var(--s-8);align-items:start;margin:var(--s-10) 0;padding:0;color:var(--ink)}
-:root{--story-key:var(--accent)}
-.story-label{margin:0;padding-top:.6em;font:500 var(--step--1)/1.4 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.story-text p{margin:0}
-.story-text p+p{margin-top:.75em}
-.story-text{margin:0;font:400 clamp(1.75rem,3.5vw,3.2rem)/1.14 var(--serif);letter-spacing:-.035em;text-wrap:wrap}
-.story-text .k{font:400 1.12em/0 'H Magda',cursive;letter-spacing:0;color:var(--story-key);white-space:nowrap}
+/* 4. my letter: one column, signed at the end, footnotes in the margin */
+.letter{position:relative}
+.letter .story-text,.letter .sign{max-width:calc((100% - var(--s-8)) * 7 / 12)}
+.story-text{position:relative}
+.story-text p{margin:0;font-size:var(--step-2);line-height:1.55}
+.story-text p{font-size:var(--step-2)!important}
+.story-text p+p{margin-top:var(--s-4)}
+.story-text sup{font:400 .62em/0 var(--serif);color:var(--note);margin-left:1px}
+.sn{position:absolute;right:calc(100% + var(--s-6) + var(--s-5));width:calc(var(--gut) - var(--s-4));margin-top:.3em;text-align:right;font:italic 400 var(--step-0)/1.45 var(--serif);color:var(--note)}
+.sn b{font-style:normal;font-weight:400;color:inherit}
 html.motion .story-text .w{opacity:.22;transition:opacity .35s ease}
 html.motion .story-text .w.lit{opacity:1}
-.sign{display:flex;align-items:baseline;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-6) 0 0}
-.sign .hand{margin-left:clamp(var(--s-7),42%,20rem);transform:rotate(-8deg) skewX(-6deg);transform-origin:left bottom;font-size:var(--step-6);line-height:1;color:var(--accent)}
-/* handwriting writes itself on, left to right, once its block comes into view (only with motion allowed) */
-.write{display:inline-block}
-html.motion .write{clip-path:inset(-30% 100% -30% -5%);transition:clip-path 1.3s cubic-bezier(.55,.1,.3,1) .45s}
-html.motion .in .write,html.motion .write.in{clip-path:inset(-30% -5% -30% -5%)}
-@media (max-width:900px){
-  .story{grid-template-columns:minmax(0,1fr);margin:var(--s-9) 0}
-}
-@media (max-width:600px){
-  .story{margin:var(--s-8) 0}
-}
+.sign{margin:var(--s-6) 0 0!important}
+.sign .hand{display:block;letter-spacing:-.07em;font-size:clamp(3.6rem,6vw,5.5rem);line-height:1;color:var(--pen);transform:rotate(-4deg);transform-origin:left bottom}
+.sign .meta{display:block;margin-top:var(--s-3)}
 
+/* 5. the close: a line in Mum's hand, then the way in, with an arrow drawn by hand */
+.start{margin-top:var(--s-10)!important;padding:48px 0 calc(var(--s-9) - 1px)!important;border-top:0!important;background:repeating-linear-gradient(transparent 0 47px,var(--rule) 47px 48px) 0 0/100% 100% no-repeat}
+html.motion .start{background-size:0% 100%;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),background-size 1.8s cubic-bezier(.45,0,.2,1) .2s}
+html.motion .start.in{background-size:100% 100%}
+/* the underline lands on a rule */
+.smudge .go-red{height:48px;margin-top:48px;padding:0;border:0;align-items:center}
+.smudge .go-red:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.start + * {margin-top:0}
+.start + *{margin-top:0}
+.start .m{top:76px}
+.close-line{margin:0;font:400 clamp(2.6rem,5.2vw,4.8rem)/96px 'H Chris',cursive!important;letter-spacing:-.06em;position:relative;top:calc(48px - .32em - 2px);white-space:nowrap;color:var(--pen)!important}
+.close-go{display:none;margin-top:var(--s-6);padding-bottom:6px;border-bottom:1px solid var(--ink);color:var(--ink);text-decoration:none;font:400 var(--step-5)/1.05 var(--serif);letter-spacing:-.03em}
+.close-go:hover{color:var(--accent);border-color:var(--accent)}
+.start .meta{margin-top:var(--s-5)}
 
-/* the hero sits on paper; everything below it is on the lighter colour */
-html{overflow-x:clip}
-body{background:var(--band)}
-#hero{position:relative;isolation:isolate}
-#hero::before{content:"";position:absolute;z-index:-1;top:-80px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--paper)}
-/* 1. hero: words on the left, a child's note turning into a font on the right */
-#hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:var(--s-7) var(--s-10);align-items:center;padding:var(--s-10) 0 var(--s-10)}
-#hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-7),6.6vw,5.6rem);line-height:.98;letter-spacing:-.028em}
-.lead{text-wrap:pretty;margin:var(--s-6) 0 0;max-width:30em;font-size:clamp(var(--step-0),1.5vw,var(--step-1));line-height:1.5;color:var(--ink)}
-.cta{margin-top:var(--s-6)}
-.hero-art{position:relative;margin:0;min-height:430px;max-width:560px;width:100%;justify-self:end}
-/* a page torn from a squared school notebook (always paper-coloured) */
-.note{position:absolute;z-index:2;top:2%;left:0;width:92%;padding:var(--s-5) var(--s-5) var(--s-6);background:#fffef8;background-image:linear-gradient(rgba(70,110,190,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,190,.16) 1px,transparent 1px);background-size:22px 22px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 22px 46px rgba(30,39,71,.16);transform:rotate(-3deg);color:#25366f}
-.note::after{content:"";position:absolute;top:-13px;left:38%;width:90px;height:26px;transform:rotate(-4deg);background:rgba(232,222,192,.75)}
-.note-name{display:block;font:500 var(--step--2) var(--font);color:#8a8fa3;letter-spacing:.02em;margin-bottom:var(--s-2)}
-.note{display:flex;flex-direction:column;box-sizing:border-box;min-height:200px}
-/* Adam's note sits behind, on lined paper, tilted the other way */
-.note.note-2{z-index:1;top:auto;bottom:0;left:auto;right:-2%;width:74%;min-height:170px;transform:rotate(4deg);background-color:#fffdf6;background-image:linear-gradient(transparent 27px,rgba(70,110,190,.22) 28px);background-size:100% 28px;color:#1d2c5e}
-.note.note-2::after{left:auto;right:16%;transform:rotate(5deg)}
-.note-2 .kid{font-size:var(--step-4);column-gap:.5em}
-/* the real pen strokes, cut out of a photo of the note */
-.kid-ink{margin:0;flex:1;display:flex;align-items:center;justify-content:center;padding:var(--s-2) var(--s-2) 0}
-.kid-ink img{display:block;width:92%;height:auto;transform:rotate(-2deg)}
-.kid{margin:0;flex:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:.25em;text-align:center;font-size:var(--step-5);line-height:1.2}
-.kid .w{font-weight:inherit;white-space:nowrap}
-.kid span{display:inline-block;transform:translateY(var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1))}
-html.motion html.motion .in 
-/* 2. before / after: big heading on the left, note beside it; plain text tabs */
-#live{margin-top:var(--s-8)}
-#live .sec-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s-4) var(--s-8);align-items:end;max-width:none;margin:0 0 var(--s-6);text-align:left}
-#live .sec-head h2{max-width:13em}
-#live .sec-head p{margin:0 0 var(--s-2);max-width:30em}
-.ba-tabs{display:flex;gap:var(--s-1) var(--s-5);flex-wrap:wrap;margin:0 0 var(--s-6);border-bottom:1px solid var(--line)}
-.ba-tabs button{padding:var(--s-3) 0 var(--s-3);margin-bottom:-1px;border:0;border-bottom:2px solid transparent;background:none;cursor:pointer;font-size:var(--step-0);color:var(--muted);transition:color .15s,border-color .15s}
-.ba-tabs button:hover{color:var(--ink)}
-.ba-tabs button[aria-selected=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
-
-@media (max-width:900px){
-  #hero{grid-template-columns:minmax(0,1fr);padding-top:var(--s-8)}
-  .hero-art{min-height:400px;max-width:560px;width:100%}
-  #live .sec-head{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:600px){
-  #hero{padding-top:var(--s-6);gap:var(--s-7)}
-  #hero h1{font-size:var(--step-6)}
-  .lead{margin-top:var(--s-5);font-size:var(--step-0)}
-  .cta{margin-top:var(--s-5)}
-  .btn.cta-btn{width:100%}
-  .hero-art{min-height:340px}
-  .note{width:86%;left:0;padding:var(--s-5) var(--s-4) var(--s-5);min-height:149px}
-  .note.note-2{width:74%;min-height:130px}
-  .note-2 .kid{font-size:var(--step-3)}
-  .kid{font-size:var(--step-4)}
-          /* tabs stay on one line; swipe sideways if they don't fit */
-  .ba-tabs{flex-wrap:nowrap;gap:var(--s-5);overflow-x:auto;scrollbar-width:none}
-  .ba-tabs::-webkit-scrollbar{display:none}
-  .ba-tabs button{flex:none;font-size:var(--step--1)}
-}
-
-/* footer: a quiet sign-off, links in columns, and the name written large */
-.site-foot{margin-top:0;border-top:1px solid var(--line);overflow:hidden}
-.site-foot .foot-in{max-width:1120px;margin:0 auto;padding:var(--s-8) var(--s-5) 0}
+/* footer: brand and a line about it, three short columns, then the small print */
+.site-foot{border-top:1px solid var(--line)}
+.foot-in{max-width:1280px;margin:0 auto;padding:var(--s-8) var(--s-5) var(--s-6) calc(var(--edge) + var(--s-6))}
 .foot-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7) var(--s-8);align-items:start}
-.foot-line{margin:0;font-weight:700;font-size:var(--step-1);letter-spacing:-.03em;line-height:1}
-.foot-line i{font-style:normal;color:var(--accent)}
-.foot-desc{margin:var(--s-4) 0 0;max-width:30em;text-wrap:balance;color:var(--muted);font-size:var(--step--1);line-height:1.5}
+.foot-line{margin:0;font:400 34px/1 'H Magda',cursive;color:var(--pen)}
+.foot-desc{margin:var(--s-4) 0 0;max-width:30em;text-wrap:balance;color:var(--muted);font:400 var(--step-0)/1.5 var(--serif)}
 .foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-5)}
-.foot-cols h3{font-size:var(--step--1);font-weight:500;color:var(--muted);letter-spacing:.01em;margin:0 0 var(--s-4)}
-.foot-cols a{display:block;width:fit-content;padding:var(--s-1) 0;color:var(--ink);text-decoration:none;font-size:var(--step-0)}
+.foot-cols h3{font:italic 400 var(--step-0)/1.4 var(--serif);color:var(--note);margin:0 0 var(--s-3)}
+.foot-cols a{display:block;width:fit-content;white-space:nowrap;padding:var(--s-1) 0;color:var(--ink);text-decoration:none;font:400 var(--step-1)/1.4 var(--serif)}
 .foot-cols a span{font-size:var(--step--2);color:var(--muted);margin-left:var(--s-1);letter-spacing:.04em}
 .foot-cols a:hover,.foot-up:hover{color:var(--accent)}
-/* the wordmark, set as large as the page allows */
-.foot-mark{margin:var(--s-7) 0 0;padding-bottom:.04em;font-weight:700;letter-spacing:-.055em;line-height:1;font-size:clamp(var(--step-8),21.5vw,15.4rem);color:color-mix(in srgb,var(--ink) 6%,var(--band));white-space:nowrap;user-select:none;text-align:center;height:.6em;overflow:hidden}
-.foot-mark i{color:color-mix(in srgb,var(--accent) 14%,var(--band))!important}
-.foot-mark i{font-style:normal;color:var(--accent)}
-.foot-bottom{position:relative;display:flex;justify-content:space-between;align-items:center;gap:var(--s-2) var(--s-5);flex-wrap:wrap;padding:var(--s-4) 0 var(--s-5);border-top:1px solid var(--line);font-size:var(--step--1);color:var(--muted)}
-.foot-bottom small{font-size:var(--step--1)}
-.foot-up{display:inline-flex;align-items:center;min-height:24px;color:var(--ink);text-decoration:none}
+/* links stay on one line: a smaller size, and the brand sits above the columns once they get tight */
+.foot-cols a{font-size:var(--step-0)}
+@media (max-width:1100px){.foot-top{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.foot-cols a{font-size:var(--step--1)}}
+.foot-bottom{display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-8);padding-top:var(--s-5);border-top:1px solid var(--line)}
+.foot-bottom small,.foot-up{font:400 var(--step--1)/1.4 var(--serif);color:var(--muted);text-decoration:none}
+
+@media (max-width:1100px){
+  :root{--gut:120px}
+}
 @media (max-width:900px){
+  :root{--gut:0px;--ln:72px}
+  body::before{display:none}
+  main.wrap,.top-in{padding-left:var(--s-6)}
+  .foot-in{padding-left:var(--s-6)}
+  #hero{grid-template-columns:minmax(0,1fr)}
+  .chris{margin:var(--s-5) 0 0;width:100%}
   .foot-top{grid-template-columns:minmax(0,1fr)}
-  .site-foot .foot-in{padding:var(--s-8) var(--s-6) 0}
+  .letter .story-text,.letter .sign{max-width:none}
+  .m{position:static;display:block;width:auto;text-align:left;margin:0 0 var(--s-3)}
+  .how-grid,.letter{grid-template-columns:minmax(0,1fr)}
+  .bleed{margin-right:0}
+  .proof,.letter{width:auto}
+  .hero-sub{grid-template-columns:minmax(0,1fr)}
+  .close-line{white-space:normal;line-height:48px!important;top:calc(24px - .32em - 2px)!important}
+  .smudge .go-red{font-size:var(--step-2)}
+  .start .m{line-height:24px!important;margin:0 0 24px}
+  .top-cta{display:none}
+  .sn{position:static;display:block;width:auto;text-align:left;margin:var(--s-2) 0}
+  .proof{gap:var(--s-4)}
+  .field{font-size:calc(var(--hs,34) * 1.4px)}
 }
 @media (max-width:600px){
-  .site-foot .foot-in{padding:var(--s-8) var(--s-5) 0}
-  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-6) var(--s-4)}
-  .foot-cols a{padding:var(--s-2) 0}
-  .foot-mark{margin-top:var(--s-7)}
-  .foot-made{order:3;width:100%}
+  :root{--ln:52px}
+  main.wrap,.top-in{padding-left:var(--s-5)}
+  #hero h1{font-size:var(--step-7)}
+  .hero-top p{font-size:var(--step-1)}
+  .hands{gap:var(--s-2) var(--s-5)}
+  .hands{gap:var(--s-2) var(--s-3)!important}
+  .hands .m{flex-basis:100%}
+  .hands .who{font-size:20px}
+  .foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .field{font-size:calc(var(--hs,34) * 1.05px)}
+  .cutouts li span{width:44px;height:50px;font-size:34px}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="top-in">
-  <a class="mark" href="#top" aria-label="byhand, back to the top">byhand<i aria-hidden="true">.</i></a>
+  <a class="mark" href="#top" aria-label="byhand, back to the top"><i aria-hidden="true">b</i><i class="k-y" aria-hidden="true">y</i><i class="k-h" aria-hidden="true">h</i><i class="k-a" aria-hidden="true">a</i><i aria-hidden="true">n</i><i class="k-d" aria-hidden="true">d</i></a>
   <div class="top-end">
-    <a class="btn" id="account" href="/create?signin" style="text-decoration:none">Sign in</a>
+    <a class="top-cta" href="/create">Start creating your font</a>
+    <a class="toplink" id="account" href="/create?signin">Sign in</a>
     <button type="button" id="themeToggle" aria-label="Switch to light mode" title="Switch to light mode">
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
@@ -303,147 +264,66 @@ html.motion html.motion .in
 <main class="wrap" id="main" tabindex="-1">
   <!-- 1. hero -->
   <section id="hero">
-    <div class="hero-text">
+    <div>
       <h1 class="reveal" style="--d:.15s">A&nbsp;little piece of&nbsp;<span class="swap" id="someone"><span class="swap-base">someone,</span><span class="swap-ink" aria-hidden="true">someone,</span></span><br> in&nbsp;every&nbsp;letter</h1>
-      <p class="lead reveal" style="--d:.65s">Handwriting changes, and some of&nbsp;it you only get once. Keep the curves and quirks of&nbsp;a&nbsp;hand you never want to&nbsp;forget.</p>
-      <div class="cta reveal" style="--d:1s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
+      <p class="lead reveal" style="--d:.5s">Handwriting changes, and some of&nbsp;it you only get once. Keep the curves and quirks of&nbsp;a&nbsp;hand you never want to&nbsp;forget.</p>
+      <a class="go-red reveal" style="--d:.8s" href="/create">Start creating your font<svg viewBox="0 0 44 20" aria-hidden="true"><path d="M2 11.5c7-1.2 16-.6 25-1.3 4.5-.3 8.6-.9 13.5-.4"/><path d="M33 3.5c2.6 2.4 5.2 4.3 8 6.3-2.9 1.8-5.6 4-7.9 6.6"/></svg></a>
     </div>
-    <figure class="hero-art reveal" role="img" aria-label="Two handwritten notes from children: “I love you Mum” from Chris, age 9, and “Fed the stick insects. Can we have cake?” from Adam, age 11">
-      <div class="note note-2" style="--d:1.75s"><span class="note-name">Adam, age 11</span><p class="kid hand" style="font-family:'H Adam',cursive">Fed the stick insects. Can we have cake?</p></div>
-      <div class="note" style="--d:1.3s"><span class="note-name">Chris, age 9</span><p class="kid-ink"><img src="/img/note-i-love-you-mum.png" width="749" height="177" alt="I love you Mum"></p></div>
+    <figure class="chris reveal" style="--d:1s">
+      <div class="ink-note" role="img" aria-label="I love you Mum, handwritten by Chris"></div>
+      <figcaption>Chris, 9, with a&nbsp;pen</figcaption>
     </figure>
   </section>
 
-  <!-- 2. see it come to life: the result first -->
+  <!-- 2. try a hand -->
   <section class="sec" id="live" aria-labelledby="liveH">
-    <div class="sec-head">
-      <h2 id="liveH" class="reveal">Write it&nbsp;once, type it&nbsp;forever</h2>
-      <p class="reveal" style="--d:.08s">Four real hands from our family, each made into a&nbsp;font. Pick one, then type anything to&nbsp;see it&nbsp;in&nbsp;their writing.</p>
-    </div>
-    <div class="ba-tabs reveal" role="tablist" aria-label="Handwriting samples"></div>
-    <div class="ba-grid reveal" style="--d:.1s">
-      <figure>
-        <div class="paper"><p class="hand" id="baPaper" aria-label="Handwritten alphabet"></p></div>
-        <figcaption><b>Their alphabet,</b> as&nbsp;a&nbsp;font</figcaption>
-      </figure>
-      <div class="ba-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
-      <figure>
-        <div class="doc">
-          <div class="doc-bar"><i></i><i></i><i></i><span id="baFont"></span></div>
-          <textarea class="hand" id="baType" spellcheck="false" aria-label="Type to try this handwriting"></textarea>
-        </div>
-        <figcaption><b>Your words</b> in&nbsp;their hand. Go&nbsp;on, try it.</figcaption>
-      </figure>
+    <h2 id="liveH" class="sec-h reveal">Write it&nbsp;once, type it&nbsp;forever</h2>
+    <div class="reveal" style="--d:.1s">
+      <div class="hands has-m" role="tablist" aria-label="Handwriting samples"><p class="m">Type on the lines.<br>This hand is <span id="baFont"></span>.</p></div>
+      <div class="field" id="baField">
+        <textarea class="hand" id="baType" spellcheck="false" aria-label="Type to try this handwriting"></textarea>
+        <div class="mirror" id="baMirror" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
-
-
-  <!-- 4. how it works: explanation only; the same three steps as the studio -->
-  <section class="how" id="how" aria-labelledby="howH">
-    <h2 id="howH" class="reveal">From pen to&nbsp;font in&nbsp;three steps</h2>
-    <p class="reveal" style="--d:.08s">All you need is&nbsp;a&nbsp;pen, a&nbsp;piece of&nbsp;paper and a&nbsp;few minutes.</p>
-    <ol class="how-grid">
-      <li class="how-card lift reveal">
-        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.38 3.62a1 1 0 0 1 3 3L7.37 18.64a2 2 0 0 1-.86.5l-2.87.84a.5.5 0 0 1-.62-.62l.84-2.87a2 2 0 0 1 .5-.86z"/></svg></span>
-        <span class="n">Step 1</span>
-        <h3>Write it&nbsp;down</h3>
-        <p>Write the alphabet by&nbsp;hand, on&nbsp;a&nbsp;blank sheet or&nbsp;on&nbsp;our printable template.</p>
-      </li>
-      <li class="how-card lift reveal" style="--d:.12s">
-        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
-        <span class="n">Step 2</span>
-        <h3>Upload a&nbsp;photo</h3>
-        <p>Take a&nbsp;clear photo or&nbsp;a&nbsp;scan of&nbsp;the page and add it&nbsp;in&nbsp;the studio.</p>
-      </li>
-      <li class="how-card lift reveal" style="--d:.24s">
-        <span class="how-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></span>
-        <span class="n">Step 3</span>
-        <h3>Check &amp;&nbsp;download</h3>
-        <p>Check the letters we&nbsp;found, give your font a&nbsp;name and download it, ready to&nbsp;use.</p>
-      </li>
-    </ol>
-  </section>
-
-  <!-- the maker's story -->
-  <section class="story" id="story" aria-labelledby="storyH">
-    <h2 id="storyH" class="story-label">Why I&nbsp;made byhand</h2>
-    <div class="story-body">
-      <div class="story-text" id="storyText"><p>I've always been fascinated by <em class="k">letters</em>: how a handful of familiar shapes can take on endless forms and <em class="k">personalities</em>. When my children started learning to write, I&nbsp;loved watching the way their handwriting evolved. I&nbsp;wanted to capture it before it changed, but couldn't find a tool that was completely free. So&nbsp;I&nbsp;built one&nbsp;myself.</p><p>What started as a personal project became something I&nbsp;wanted to share, because we all have handwriting <em class="k">worth keeping</em>. Our own, or that of someone we <em class="k">love</em>.</p></div>
-      <p class="sign reveal"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
+  <!-- 3. how it works -->
+  <section class="how sec" id="how" aria-labelledby="howH">
+    <h2 id="howH" class="sec-h reveal">Ten minutes, one page</h2>
+    <figure class="specimen has-m reveal" style="margin:0">
+      <p class="m">One filled-in sheet,<br>as it&nbsp;was written</p>
+      <div class="ink" role="img" aria-label="A byhand writing sheet filled in by hand: capitals, small letters and numbers"></div>
+    </figure>
+    <div class="how-grid has-m">
+      <p class="m m-red">Print the writing sheet in&nbsp;<a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">English</a> or&nbsp;<a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">polski</a>.</p>
+      <div class="how-text reveal" style="--d:.15s">
+        <p>Write one character in&nbsp;each box of&nbsp;our writing sheet, or&nbsp;on&nbsp;any plain page, and photograph it&nbsp;from above. byhand finds every letter and cuts it&nbsp;out. You check them, name the font and download&nbsp;it.</p>
+      </div>
     </div>
   </section>
 
-  <!-- 5. faq: answer the doubts before the last call to action -->
-  <div>
-  <section class="faq" id="faq" aria-labelledby="faqH">
-    <div class="faq-head reveal">
-      <h2 id="faqH">Questions</h2>
-      <p>Still not sure? <a href="/create?sample">Try it&nbsp;with our sample sheet</a>.<br>It&nbsp;takes a&nbsp;minute.</p>
-    </div>
-    <div class="faq-list reveal" style="--d:.1s">
-      <details>
-        <summary>Is&nbsp;byhand really free?</summary>
-        <div class="a"><ul>
-          <li><b>100% free.</b> Making your font and downloading it&nbsp;costs nothing.</li>
-          <li><b>No&nbsp;account needed.</b> An&nbsp;account is&nbsp;free too, and you only need one to&nbsp;save your fonts and photos online.</li>
-          <li><b>No&nbsp;watermark.</b> The font is&nbsp;yours to&nbsp;keep and use.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary>How should I&nbsp;prepare the sheet?</summary>
-        <div class="a"><ul>
-          <li>Write each character separately, with a&nbsp;little gap around it. Joined-up writing can't be&nbsp;cut apart reliably.</li>
-          <li>Use a&nbsp;dark pen on&nbsp;plain white paper. Lined or&nbsp;squared paper is&nbsp;fine too.</li>
-          <li>Write <b>A–Z, a–z, 0–9 in&nbsp;that order</b> for the most accurate result. The template does this for you.</li>
-          <li>Take the photo straight from above, in&nbsp;even light, with the whole page in&nbsp;frame.</li>
-        </ul></div>
-      </details>
-      <details>
-        <summary>Can I&nbsp;try it&nbsp;without writing anything?</summary>
-        <div class="a"><p>Yes. <a href="/create?sample" style="color:var(--accent)">Try it&nbsp;with our sample sheet</a>: it&nbsp;opens the studio with a&nbsp;ready-made page of&nbsp;letters, so&nbsp;you can see the whole process in&nbsp;a&nbsp;minute.</p></div>
-      </details>
-      <details>
-        <summary>Do&nbsp;I&nbsp;need the template?</summary>
-        <div class="a"><p>No. Any plain sheet works. The template keeps the letters in&nbsp;order and spaced out, which makes the result more accurate. Its grey print is&nbsp;ignored when scanning. There's an&nbsp;English version and a&nbsp;Polish one with ą, ć, ę, ł, ń, ó, ś, ź and ż.</p></div>
-      </details>
-      <details>
-        <summary>Which photo formats can I&nbsp;upload?</summary>
-        <div class="a"><p>JPG, PNG and WebP work everywhere, and you can upload several photos for one font. iPhone photos (HEIC) open in&nbsp;Safari, or&nbsp;upload them straight from the phone, which converts them for you. A&nbsp;scan works just as&nbsp;well as&nbsp;a&nbsp;photo.</p></div>
-      </details>
-      <details>
-        <summary>What do&nbsp;I&nbsp;get at&nbsp;the end?</summary>
-        <div class="a"><p>A <b>.ttf font file</b> that you install like any other font on&nbsp;Mac or&nbsp;Windows. Then it&nbsp;shows up&nbsp;in&nbsp;the font list of&nbsp;your apps: Word, Pages, Keynote and many more.</p></div>
-      </details>
-      <details>
-        <summary>Can I&nbsp;fix a&nbsp;letter that came out wrong?</summary>
-        <div class="a"><p>Yes. Before the font is&nbsp;made, you see every letter that was found. You can retype its label, leave it&nbsp;out, split two letters that touch or&nbsp;join pieces that belong together.</p></div>
-      </details>
-      <details>
-        <summary>Is&nbsp;my&nbsp;handwriting private?</summary>
-        <div class="a"><p>Your photos are read and the font is&nbsp;made <b>right in&nbsp;your browser</b>, so&nbsp;they aren't sent anywhere. They're only stored online if&nbsp;you sign in&nbsp;and choose to&nbsp;save them to&nbsp;your account, and only you can see them there.</p></div>
-      </details>
-    </div>
+  <!-- 4. the maker's story, with footnotes in the margin -->
+  <section class="letter sec reveal" id="story" aria-labelledby="storyH">
+    <h2 id="storyH" class="sec-h">Why I&nbsp;made byhand</h2>
+    <div class="story-text" id="storyText"><p>I've always been fascinated by&nbsp;letters: how a&nbsp;handful of&nbsp;familiar shapes can take on endless forms and personalities. When my children started learning to&nbsp;write, I&nbsp;loved watching the way their handwriting evolved. I&nbsp;wanted to capture it before it changed, but couldn't find a tool that was completely free. So&nbsp;I&nbsp;built one&nbsp;myself.</p><p>What started as a personal project became something I&nbsp;wanted to share, because we all have handwriting worth keeping. Our own, or that of someone we love.</p></div>
+    <p class="sign"><span class="hand write" style="font-family:'H Magda',cursive">Magda</span></p>
   </section>
-  <!-- 6. start creating: the one place to act, besides the hero -->
-  <section class="start reveal" id="start" aria-labelledby="startH">
-    <span class="scribble hand write" aria-hidden="true" style="font-family:'H Magda',cursive">byhand</span>
-    <h2 id="startH">Keep it&nbsp;before it&nbsp;fades</h2>
-    <p class="sub">Ten minutes with a&nbsp;pen is&nbsp;enough.</p>
-    <div class="start-acts">
-      <a class="btn big" href="/create">Start creating your font</a>
-      <p class="tpl">Download the template: <a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">English</a> or&nbsp;<a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">polski</a></p>
-    </div>
-  </section>
-  </div>
 
+  <!-- 5. the close -->
+  <section class="start sec has-m reveal" id="start" aria-labelledby="startH">
+    <p class="m">Any hand will do:<br>a&nbsp;child&rsquo;s, a&nbsp;parent&rsquo;s,<br>your own.</p>
+    <div class="smudge">
+      <h2 id="startH" class="close-line hand write">Keep it before it fades.</h2>
+      <a class="go-red" href="/create">Start creating your font<svg viewBox="0 0 44 20" aria-hidden="true"><path d="M2 11.5c7-1.2 16-.6 25-1.3 4.5-.3 8.6-.9 13.5-.4"/><path d="M33 3.5c2.6 2.4 5.2 4.3 8 6.3-2.9 1.8-5.6 4-7.9 6.6"/></svg></a>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
   <div class="foot-in">
-    <div class="foot-top reveal">
+    <div class="foot-top">
       <div class="foot-brand">
-        <p class="foot-line">byhand<i>.</i></p>
+        <p class="foot-line">byhand</p>
         <p class="foot-desc">byhand turns a&nbsp;handwriting you love into a&nbsp;font you can keep, for free.</p>
       </div>
       <nav class="foot-cols" aria-label="More">
@@ -460,18 +340,21 @@ html.motion html.motion .in
         <div>
           <h3>Learn</h3>
           <a href="#how">How it&nbsp;works</a>
-          <a href="#faq">Questions</a>
+          <a href="#story">Why byhand</a>
         </div>
       </nav>
     </div>
-    <div class="foot-mark" aria-hidden="true">byhand<i>.</i></div>
     <div class="foot-bottom">
       <small>© 2026 byhand</small>
-      <small class="foot-made">Made by&nbsp;hand, right in&nbsp;your browser.</small>
+      <small>Made by&nbsp;hand, right in&nbsp;your browser.</small>
       <a class="foot-up" href="#top">Back to&nbsp;top <span aria-hidden="true">↑</span></a>
     </div>
   </div>
 </footer>
+
+
+
+
 <script>
 /* scroll reveal: each marked block fades up once, the first time it comes into view */
 (function () {
@@ -522,42 +405,50 @@ html.motion html.motion .in
   // fetch the fonts quietly once the page has settled, so the first hover is instant
   addEventListener("load", () => setTimeout(load, 1500));
 })();
-/* before / after: four family hands (made with byhand); the "after" side is a text box you can type into */
+/* try a hand: four family hands (made with byhand); pick one, then type on the ruled page */
 (function () {
-  // skip: characters missing from that hand (Adam crossed out his Q), left out of the alphabet on paper
   const SAMPLES = [
-    { tab: "Lucy, age 7", font: "Lucy", size: 34, paper: 28, name: "Lucy",
-      text: "Can we have pancakes\non Saturday? Please!" },
-    { tab: "Chris, age 9", font: "Chris", size: 36, paper: 30, name: "Chris",
-      text: "Dear Grandma, thank you for the football. See you on Sunday!" },
-    { tab: "Adam, age 11", font: "Adam", size: 34, paper: 28, name: "Adam", skip: "Qq",
-      text: "Gone to the park with Max. Back at six!" },
-    { tab: "Mum's notes", font: "Magda", size: 34, paper: 28, name: "Magda",
-      text: "Thank you for coming. It meant the world to us." },
+    { who: "Lucy", age: "age 7", font: "Lucy", size: 34, label: "Lucy, 7", text: "Can we have pancakes\non Saturday? Please!" },
+    { who: "Chris", age: "age 9", font: "Chris", size: 36, label: "Chris, 9", text: "Dear Grandma, thank you for the football. See you on Sunday!" },
+    { who: "Adam", age: "age 11", font: "Adam", size: 34, label: "Adam, 11", text: "Gone to the park with Max. Back at six!" },
+    { who: "Magda", age: "", font: "Magda", size: 34, label: "Magda, their mum", text: "Thank you for coming. It meant the world to us." },
   ];
-  const ALPHABET = "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz 0123456789";
-  const tabs = document.querySelector(".ba-tabs"), paper = document.getElementById("baPaper"), type = document.getElementById("baType"), tag = document.getElementById("baFont");
-  // small random tilts, so the paper side looks written rather than typeset
-  const jitter = (s) => s.split(" ").map((w) => `<span style="--r:${(Math.random() * 6 - 3).toFixed(1)}deg;--y:${(Math.random() * 3 - 1.5).toFixed(1)}px">${w}</span>`).join(" ");
+  const ABC = "Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm";
+  const tabs = document.querySelector(".hands"), field = document.getElementById("baField"), type = document.getElementById("baType"), mirror = document.getElementById("baMirror"), tag = document.getElementById("baFont");
   const edited = new Map();
   let cur = -1;
+  // the caret drawn after the last letter, so the page shows where to write before it is clicked
+  const sync = () => { mirror.textContent = type.value; const c = document.createElement("i"); mirror.append(c); };
   function show(i) {
     if (cur >= 0) edited.set(cur, type.value);
-    cur = i; const s = SAMPLES[i], fam = `"H ${s.font}", cursive`;
+    cur = i; const s = SAMPLES[i];
     tabs.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
-    paper.style.fontFamily = type.style.fontFamily = fam;
-    paper.style.fontSize = s.paper + "px"; type.style.fontSize = s.size + "px";
-    paper.innerHTML = jitter(s.skip ? ALPHABET.split(" ").filter((p) => !s.skip.includes(p[0])).join(" ") : ALPHABET);
+    field.style.fontFamily = `"H ${s.font}", cursive`;
+    field.style.setProperty("--hs", s.size);
     type.value = edited.has(i) ? edited.get(i) : s.text;
-    tag.textContent = "Font: " + s.name;
+    tag.textContent = s.label;
+    sync(); if (typeof grow === "function") grow();
   }
   SAMPLES.forEach((s, i) => {
     const b = document.createElement("button");
-    b.type = "button"; b.role = "tab"; b.textContent = s.tab;
+    b.type = "button"; b.role = "tab";
+    b.innerHTML = `<span class="who hand" style="font-family:'H ${s.font}',cursive">${s.who}</span>`;
+    b.setAttribute("aria-label", s.age ? `${s.who}, ${s.age}` : s.who);
     b.onclick = () => show(i);
     tabs.append(b);
   });
+  const grow = () => { const line = parseFloat(getComputedStyle(type).lineHeight); type.style.height = "0"; const used = Math.max(1, Math.round((type.scrollHeight - 14) / line)); type.style.height = used * line + 14 + "px"; };
+  type.addEventListener("input", () => { sync(); grow(); });
+  addEventListener("resize", grow);
+  document.fonts.ready.then(grow);
   show(0);
+})();
+/* hero: the typed twin is set exactly as wide as the photo of the note next to it */
+(function () {
+  const img = document.querySelector(".typed-wrap"), t = document.getElementById("typedTwin");
+  if (!img || !t) return;
+  const fit = () => { t.style.setProperty("--typed", "100px"); const k = img.getBoundingClientRect().width / t.scrollWidth; t.style.setProperty("--typed", Math.max(32, Math.min(300, 100 * k * .76)) + "px"); };
+  document.fonts.load('100px "H Chris"', "I love you Mum").then(fit); addEventListener("resize", fit); fit();
 })();
 /* story: wrap each word, then light them up in reading order as the text moves up the screen */
 (function () {
@@ -570,7 +461,7 @@ html.motion html.motion .in
         const frag = document.createDocumentFragment();
         n.textContent.split(/( +)/).forEach((t) => { if (!t) return; if (/^ +$/.test(t)) { frag.append(t); return; } const w = document.createElement("span"); w.className = "w"; w.textContent = t; words.push(w); frag.append(w); });
         n.replaceWith(frag);
-      } else if (n.classList && n.classList.contains("k")) { n.classList.add("w"); words.push(n); }
+      } else if (n.classList && (n.classList.contains("sn") || n.tagName === "SUP")) { /* footnotes keep their own colour */ }
       else walk(n);
     }
   };
@@ -590,7 +481,7 @@ html.motion html.motion .in
 /* hero: the children's notes get uneven letters (fixed tilts, so they look the same on every visit) */
 (function () {
   const tilt = [-4, 3, -2, 5, -3, 2, -5, 4, -1, 3, -4, 2];
-  document.querySelectorAll(".hero-art .kid").forEach((note) => {
+  document.querySelectorAll(".inkline").forEach((note) => {
     let i = 0;
     note.innerHTML = note.textContent.split(" ").map((w) => `<b class="w">${Array.from(w).map((c) => { i++;
       return `<span style="--r:${tilt[i % 12]}deg;--y:${(i * 7 % 5) - 2}px;--s:${1 + ((i * 5) % 7 - 3) / 40}">${c}</span>`; }).join("")}</b>`).join(" ");

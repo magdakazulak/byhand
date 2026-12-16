@@ -83,7 +83,7 @@ section.step{padding:var(--s-6) 0 var(--s-6)}
 
 .photo-tabs button,.filters button{font-size:var(--step--1);font-weight:500;min-height:28px;padding:3px var(--s-3);border-radius:7px;border:0;background:none;cursor:pointer;transition:background .15s}
 .photo-tabs button[aria-pressed=true],.filters button[aria-pressed=true]{background:var(--seg-on);box-shadow:var(--seg-shadow)}
-.viewer{position:relative;background:var(--sheet);border-radius:var(--r-card);overflow:hidden;line-height:0;max-height:68vh;overflow-y:auto}
+.viewer{position:relative;background:var(--sheet);border-radius:var(--r-card);overflow:auto;line-height:0;max-height:68vh;overscroll-behavior:contain}
 .viewer img{width:100%;height:auto;display:block}
 .viewer-in{position:relative}
 .viewer svg{position:absolute;inset:0;width:100%;height:100%}
@@ -383,10 +383,15 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
               <button class="icon-btn" id="rotL" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
               <button class="icon-btn" id="rotR" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
             </div>
+            <div class="tool-group" role="group" aria-label="Zoom the photo">
+              <button class="icon-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg></button>
+              <button class="icon-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></button>
+            </div>
             <label class="ink" for="sens" title="Left: also picks up pale pen or pencil. Right: only dark strokes, ignores smudges. Scans again when you let go."><b>Ink</b> catch faint <input id="sens" type="range" min="0" max="1" step=".05" value=".5"> only dark</label>
           </div>
           <div class="photo-links">
             <button class="btn link" id="savePhoto" type="button">Save to&nbsp;account</button>
+            <button class="btn link quiet" id="rescan" type="button">Scan again</button>
             <button class="btn link quiet" id="removePhoto" type="button">Remove photo</button>
           </div>
         </div>
@@ -1724,16 +1729,22 @@ const Inkset = (() => {
   }
   function setBusy(v) {
     busy = v;
-    for (const id of ["pick", "addMore", "sample", "rotL", "rotR", "sens", "removePhoto", "savePhoto", "typedApply"]) $(id).disabled = v;
+    for (const id of ["pick", "addMore", "sample", "rotL", "rotR", "sens", "rescan", "removePhoto", "savePhoto", "typedApply"]) $(id).disabled = v;
   }
   const inkColor = () => getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
   function hexRGB(c) { const m = /^#(..)(..)(..)$/.exec(c); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [30, 40, 70]; }
-  function paintInk(canvas, it) {
-    canvas.width = it.aw; canvas.height = it.ah;
-    const c = canvas.getContext("2d"), im = c.createImageData(it.aw, it.ah), [r, g, b] = hexRGB(inkColor());
+  // ref: the usual letter height on this photo. With it, every mark is drawn at the same scale,
+  // so a dot stays a small dot and a dash a thin line instead of being blown up to fill the tile.
+  function paintInk(canvas, it, ref) {
+    const c0 = document.createElement("canvas"); c0.width = it.aw; c0.height = it.ah;
+    const c = c0.getContext("2d"), im = c.createImageData(it.aw, it.ah), [r, g, b] = hexRGB(inkColor());
     for (let i = 0, p = 0; i < it.alpha.length; i++, p += 4) { im.data[p] = r; im.data[p + 1] = g; im.data[p + 2] = b; im.data[p + 3] = it.alpha[i]; }
     c.putImageData(im, 0, 0);
+    const s = it.aw / Math.max(1, it.w), H = Math.max(it.ah, Math.round((ref || 0) * 1.2 * s)), W = it.aw;
+    canvas.width = W; canvas.height = H;
+    canvas.getContext("2d").drawImage(c0, 0, Math.round((H - it.ah) / 2));
   }
+  function refHeight() { return Vision.median(currentItems().filter((i) => !i.excluded).map((i) => i.h)) || 0; }
   const itemById = (id) => state.items.find((i) => i.id === id);
   const needsCheck = (it) => !it.excluded && (!it.label || it.conf < LOW_CONF);
   function chosenMap() {
@@ -1904,7 +1915,7 @@ const Inkset = (() => {
       return b;
     }) : []));
     if (!p) return;
-    if ($("photoImg").dataset.src !== p.url) { $("photoImg").src = p.url; $("photoImg").dataset.src = p.url; }
+    if ($("photoImg").dataset.src !== p.url) { $("photoImg").src = p.url; $("photoImg").dataset.src = p.url; if (zoom !== 1) setZoom(1); }
     $("boxes").setAttribute("viewBox", `0 0 ${p.w} ${p.h}`);
     $("sens").value = p.sensitivity === undefined ? .5 : p.sensitivity;
     $("typedText").value = state.typed[p.id] || "";
@@ -1960,6 +1971,38 @@ const Inkset = (() => {
     if (joined.length) state.items = state.items.filter((o) => !joined.includes(o));
     renderTiles(); refreshAfterEdit();
     if (joined.length) toast(joined.length === 1 ? "Joined with the mark inside the box." : `Joined with ${joined.length} marks inside the box.`);
+  }
+  /* zoom: the photo grows inside its frame; the selected letter is kept in view */
+  const ZOOMS = [1, 1.5, 2, 3, 4, 6];
+  let zoom = 1;
+  function setZoom(z, focus) {
+    const v = $("viewer"), inner = v.querySelector(".viewer-in"), old = zoom;
+    zoom = Math.max(ZOOMS[0], Math.min(ZOOMS[ZOOMS.length - 1], z));
+    // the point to keep still: the selected box, else the middle of what is shown
+    const it = itemById(state.selected), p = activePhoto();
+    let fx, fy;
+    if (focus) { fx = focus.x; fy = focus.y; }
+    else if (it && p && it.photoId === p.id) { fx = (it.x + it.w / 2) / p.w; fy = (it.y + it.h / 2) / p.h; }
+    else { fx = (v.scrollLeft + v.clientWidth / 2) / inner.offsetWidth; fy = (v.scrollTop + v.clientHeight / 2) / inner.offsetHeight; }
+    inner.style.width = zoom * 100 + "%";
+    v.scrollLeft = fx * inner.offsetWidth - v.clientWidth / 2;
+    v.scrollTop = fy * inner.offsetHeight - v.clientHeight / 2;
+    $("zoomOut").disabled = zoom <= ZOOMS[0]; $("zoomIn").disabled = zoom >= ZOOMS[ZOOMS.length - 1];
+    v.classList.toggle("zoomed", zoom > 1);
+    if (old !== zoom) renderBoxes();
+  }
+  const stepZoom = (dir) => setZoom(dir > 0 ? ZOOMS.find((z) => z > zoom) || zoom : [...ZOOMS].reverse().find((z) => z < zoom) || zoom);
+  function bindZoom() {
+    $("zoomIn").onclick = () => stepZoom(1);
+    $("zoomOut").onclick = () => stepZoom(-1);
+    // pinch on a trackpad (sent as ctrl + wheel) zooms around the pointer
+    $("viewer").addEventListener("wheel", (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      const inner = $("viewer").querySelector(".viewer-in"), b = inner.getBoundingClientRect();
+      setZoom(zoom * Math.exp(-e.deltaY * .01), { x: (e.clientX - b.left) / b.width, y: (e.clientY - b.top) / b.height });
+    }, { passive: false });
+    setZoom(1);
   }
   function bindBoxEditing() {
     const svg = $("boxes");
@@ -2021,11 +2064,11 @@ const Inkset = (() => {
   function renderTiles() {
     renderFilters();
     const chosen = chosenMap(), box = $("tiles"), frag = document.createDocumentFragment();
-    const list = currentItems().filter((it) => state.filter === "all" || tileStatus(it, chosen) === state.filter);
+    const list = currentItems().filter((it) => state.filter === "all" || tileStatus(it, chosen) === state.filter), ref = refHeight();
     for (const it of list) {
       const t = document.createElement("div");
       t.dataset.id = it.id;
-      const cv = document.createElement("canvas"); paintInk(cv, it);
+      const cv = document.createElement("canvas"); paintInk(cv, it, ref);
       const inp = document.createElement("input");
       inp.value = it.label || ""; inp.setAttribute("aria-label", `Character for box ${it.id}`); inp.autocomplete = "off"; inp.spellcheck = false; inp.autocapitalize = "off";
       const f = document.createElement("span"); f.className = "flag";
@@ -2055,6 +2098,7 @@ const Inkset = (() => {
     if (it && state.filter !== "all") { state.filter = "all"; renderTiles(); }
     refreshStates();
     if (scroll) { const el = $("tiles").querySelector(`[data-id="${id}"]`); if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+    if (zoom > 1) setZoom(zoom);
   }
   function setLabel(it, value, basis) {
     it.label = value; it.basis = basis; it.conf = value ? 1 : 0;
@@ -2068,7 +2112,7 @@ const Inkset = (() => {
     ins.hidden = !it;
     if (!it) return;
     placeInspector();
-    paintInk($("insCanvas"), it);
+    paintInk($("insCanvas"), it, refHeight());
     const g = $("insGuess"), opts = (it.guesses || []).slice();
     if (it.label && !opts.includes(it.label)) opts.unshift(it.label);
     const label = document.createElement("span"); label.textContent = opts.length ? "Maybe:" : "";
@@ -2373,7 +2417,7 @@ const Inkset = (() => {
       if (files.length) { e.preventDefault(); addFiles(files); }
     });
     $("boxes").addEventListener("click", (e) => { const id = +e.target.dataset.id; if (id) select(id, true); });
-    bindBoxEditing();
+    bindBoxEditing(); bindZoom();
     const tiles = $("tiles");
     const inPanel = (e) => e.target.closest("#inspector");
     tiles.addEventListener("click", (e) => { if (inPanel(e)) return; const t = e.target.closest(".tile"); if (t && +t.dataset.id !== state.selected) select(+t.dataset.id); });
@@ -2411,6 +2455,7 @@ const Inkset = (() => {
     $("rotL").onclick = () => redo(activePhoto(), -1);
     $("rotR").onclick = () => redo(activePhoto(), 1);
     // the ink slider scans again as soon as it is let go: no separate button
+    $("rescan").onclick = () => redo(activePhoto(), 0);
     $("sens").onchange = () => { const p = activePhoto(); p.sensitivity = +$("sens").value; redo(p, 0); };
     $("removePhoto").onclick = async () => {
       const p = activePhoto();

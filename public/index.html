@@ -190,7 +190,7 @@ body{background:var(--band)}
 /* Adam's note sits behind, on lined paper, tilted the other way */
 .note.note-2{z-index:1;top:auto;bottom:0;left:auto;right:-2%;width:62%;min-height:170px;transform:rotate(4deg);background-color:#fffdf6;background-image:linear-gradient(transparent 27px,rgba(70,110,190,.22) 28px);background-size:100% 28px;color:#1d2c5e}
 .note.note-2::after{left:auto;right:16%;transform:rotate(5deg)}
-.note-2 .kid{font-size:var(--step-4)}
+.note-2 .kid{font-size:var(--step-4);column-gap:.5em}
 /* the real pen strokes, cut out of a photo of the note */
 .kid-ink{margin:0;flex:1;display:flex;align-items:center;justify-content:center;padding:var(--s-2) var(--s-2) 0}
 .kid-ink img{display:block;width:92%;height:auto;transform:rotate(-2deg)}
@@ -303,8 +303,8 @@ html.motion html.motion .in
       <p class="lead reveal" style="--d:.12s">Handwriting changes, and some of&nbsp;it you only get once. Keep the curves and quirks of&nbsp;a&nbsp;hand you never want to&nbsp;forget.</p>
       <div class="cta reveal" style="--d:.24s"><a class="btn primary cta-btn" href="/create">Start creating your font</a></div>
     </div>
-    <figure class="hero-art reveal" style="--d:.2s" role="img" aria-label="Two handwritten notes from children: “I love you Mum” from Chris, age 9, and “Gone to the park. Back at ten!” from Adam, age 11">
-      <div class="note note-2"><span class="note-name">Adam, age 11</span><p class="kid hand" style="font-family:'H Adam',cursive">Gone to&nbsp;the park. Back at&nbsp;ten!</p></div>
+    <figure class="hero-art reveal" style="--d:.2s" role="img" aria-label="Two handwritten notes from children: “I love you Mum” from Chris, age 9, and “Fed the dog. Can we have cake?” from Adam, age 11">
+      <div class="note note-2"><span class="note-name">Adam, age 11</span><p class="kid hand" style="font-family:'H Adam',cursive">Fed the dog. Can we have cake?</p></div>
       <div class="note"><span class="note-name">Chris, age 9</span><p class="kid-ink"><img src="/img/note-i-love-you-mum.png" width="749" height="177" alt="I love you Mum"></p></div>
     </figure>
   </section>

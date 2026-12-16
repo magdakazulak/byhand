@@ -37,7 +37,9 @@
 .lib-empty{color:var(--muted);margin:0}
 #siEmail{width:100%;height:38px;padding:var(--s-2) var(--s-3);border:0;border-radius:var(--r-ctl);background:var(--fill);margin:0 0 var(--s-4)}
 #siMsg{min-height:1em;margin:var(--s-3) 0 0;font-size:var(--step--1)}
-@media (max-width:600px){#saveState{display:none}}
+@media (max-width:600px){
+  .dl #download{width:100%;order:-1}
+  .dl #fontStatus{order:-2}#saveState{display:none}}
 #saveState{font-size:var(--step--2);color:var(--muted);text-align:right}
 #saveState.bad{color:var(--warn);font-weight:500}
 /* floating progress / error card */
@@ -168,6 +170,15 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba
 input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent)}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 /* step 3 */
+.name-block{display:grid;gap:var(--s-2);margin:var(--s-2) 0 var(--s-6)}
+.name-block label{font-size:var(--step--1);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.name-block input{width:100%;max-width:480px;height:56px;padding:0 var(--s-4);border:0;border-radius:var(--r-ctl);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:var(--step-2);line-height:1.2;letter-spacing:0;outline:none;transition:box-shadow .15s}
+.name-block input::placeholder{color:var(--muted)}
+.name-block input:hover{box-shadow:inset 0 0 0 1px var(--line-strong)}
+.name-block input:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.name-block p{margin:0;font-size:var(--step--1);color:var(--muted)}
+.panel-h{margin:0;font:600 var(--step--1)/1.2 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#specimenH{margin:var(--s-5) 0 var(--s-3)}
 .font-grid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:var(--s-5);align-items:start}
 .controls{display:grid;gap:var(--s-4);background:var(--sheet);border-radius:var(--r-card);padding:var(--s-4)}
 .field label{display:flex;justify-content:space-between;font-weight:500;font-size:var(--step--1);margin-bottom:var(--s-1)}
@@ -181,14 +192,14 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radiu
 .check input:checked{background:var(--accent)}
 .check input:checked::before{transform:translateX(17px)}
 #preview{display:block;width:100%;min-height:180px;padding:var(--s-5) var(--s-5);border:0;border-radius:var(--r-card);background:var(--sheet);resize:vertical;line-height:1.2;font-size:var(--step-6);letter-spacing:0}
-.preview-meta{display:flex;justify-content:space-between;gap:var(--s-3);align-items:center;font-size:var(--step--1);color:var(--muted);margin:var(--s-2) var(--s-1) var(--s-4);flex-wrap:wrap}
+.preview-meta{display:flex;justify-content:space-between;min-height:28px;gap:var(--s-3);align-items:center;font-size:var(--step--1);color:var(--muted);margin:var(--s-2) var(--s-1) var(--s-4);flex-wrap:wrap}
 .preview-meta label{display:flex;gap:var(--s-2);align-items:center}
 #specimen{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:var(--s-1)}
-.cell{position:relative;height:62px;background:var(--sheet);border:0;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:var(--step-3);line-height:1;padding:0 0 var(--s-2);overflow:hidden;letter-spacing:0}
+.cell{position:relative;height:56px;background:var(--sheet);border:0;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:var(--step-3);line-height:1;padding:0;overflow:hidden;letter-spacing:0}
 button.cell:hover{background:var(--sheet-2)}
-.cell small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font:var(--step--2) var(--font);color:var(--muted)}
 .cell.missing{background:none;box-shadow:inset 0 0 0 1px var(--line);color:#6e6e73;cursor:default;font-family:var(--font);font-size:var(--step-0)}
-.cell.borrowed{box-shadow:inset 0 0 0 1px var(--line-strong)}
+
+.cell.borrowed::after{content:"";position:absolute;top:6px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .dl{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap;margin-top:var(--s-5);padding:var(--s-5) var(--s-5);background:var(--sheet);border-radius:var(--r-card)}
 #fontStatus{font-size:var(--step--1);color:var(--muted);flex:1;min-width:220px}
 #fontStatus b{color:var(--ink);font-weight:600}
@@ -228,7 +239,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 }
 /* the studio: one step at a time, with the way to the finished font always in view */
 .stepper{position:sticky;top:64px;z-index:3;background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-.stepper-in{max-width:1120px;margin:0 auto;padding:var(--s-3) var(--s-5) var(--s-4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-2) var(--s-5);align-items:center}
+.stepper-in{max-width:1120px;margin:0 auto;padding:var(--s-3) var(--s-5) var(--s-4);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-2) var(--s-5);align-items:center}
 .stepper ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-2);position:relative}
 .stepper li{position:relative;min-width:0;display:flex;align-items:center;gap:var(--s-3)}
 /* the line that joins one step to the next, filled up to where you are */
@@ -246,8 +257,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 .stepper li.done button{color:var(--ink)}
 .stepper li.done .dot{border-color:var(--accent);color:var(--accent)}
 .stepper li.done button:hover .lbl b{text-decoration:underline}
-#stepLeft{margin:0;font-size:var(--step--1);color:var(--muted);white-space:nowrap}
-#stepLeft b{color:var(--ink);font-weight:600}
+#stepLeft{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .studio-head{padding:var(--s-7) 0 var(--s-2)}
 .studio-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5vw,var(--step-7));letter-spacing:-.02em;line-height:1.1}
 .studio-head p{margin:var(--s-3) 0 0;color:var(--muted);max-width:60ch;font-size:var(--step-0)}
@@ -265,7 +275,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 .studio-foot a:hover{color:var(--accent);text-decoration:underline}
 @media (max-width:900px){
   .stepper-in{padding:var(--s-3) var(--s-4) var(--s-3);grid-template-columns:minmax(0,1fr)}
-  #stepLeft{order:-1}
   .stepper .lbl small{display:none}
   .studio-foot .foot-in{padding-left:var(--s-4);padding-right:var(--s-4)}
 }
@@ -388,10 +397,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
               <button class="icon-btn" id="rotL" type="button" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
               <button class="icon-btn" id="rotR" type="button" aria-label="Rotate right" title="Rotate right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
             </div>
-            <div class="tool-group" role="group" aria-label="Zoom the photo">
-              <button class="icon-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg></button>
-              <button class="icon-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></button>
-            </div>
             <label class="ink" for="sens" title="Left: also picks up pale pen or pencil. Right: only dark strokes, ignores smudges. Scans again when you let go."><b>Ink</b> catch faint <input id="sens" type="range" min="0" max="1" step=".05" value=".5"> only dark</label>
           </div>
           <div class="photo-links">
@@ -437,9 +442,14 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 
     <section class="step" id="s3" aria-labelledby="h3" hidden>
       <div class="studio-head step-head"><h1 id="h3">Style &amp;&nbsp;download</h1></div>
+      <div class="name-block">
+        <label for="family">Name your font</label>
+        <input id="family" type="text" maxlength="31" autocomplete="off" spellcheck="false" placeholder="My Handwriting" aria-describedby="familyHelp">
+        <p id="familyHelp">Once it’s installed, you’ll find it under this name in&nbsp;Word, Pages, Figma or&nbsp;Canva.</p>
+      </div>
       <div class="font-grid">
         <div class="controls">
-          <div class="field"><label for="family">Font name</label><input id="family" type="text" maxlength="31" autocomplete="off"></div>
+          <h2 class="panel-h">Style</h2>
           <div class="field"><label for="weight">Stroke weight <output id="weightOut"></output></label><input id="weight" type="range" min="-1" max="1" step=".05"></div>
           <div class="field"><label for="smooth">Smoothing <output id="smoothOut"></output></label><input id="smooth" type="range" min="0" max="1" step=".05"></div>
           <div class="field"><label for="tracking">Letter spacing <output id="trackOut"></output></label><input id="tracking" type="range" min="-60" max="160" step="5"></div>
@@ -448,13 +458,14 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
         </div>
         <div>
           <textarea id="preview" spellcheck="false" aria-label="Type here to preview your font"></textarea>
-          <div class="preview-meta"><span id="previewNote">Type to&nbsp;try it.</span><label for="pvSize">Size <input id="pvSize" type="range" min="18" max="96" value="44"></label></div>
-          <div id="specimen" role="group" aria-label="Characters in your font"></div>
+          <div class="preview-meta"><span id="previewNote"></span><label for="pvSize">Size <input id="pvSize" type="range" min="18" max="96" value="44"></label></div>
+          <h2 class="panel-h" id="specimenH">Characters</h2>
+          <div id="specimen" role="group" aria-labelledby="specimenH"></div>
         </div>
       </div>
       <div class="dl">
         <div id="fontStatus" role="status"></div>
-        <button class="btn big" id="saveFont" type="button" disabled>Save to&nbsp;my&nbsp;account</button>
+        <button class="btn link" id="saveFont" type="button" disabled>Save to&nbsp;my&nbsp;account</button>
         <button class="btn primary big" id="download" type="button" disabled>Download font (.ttf)</button>
       </div>
       <details class="install">
@@ -1996,14 +2007,10 @@ const Inkset = (() => {
     const ax = focus && focus.ax != null ? focus.ax : v.clientWidth / 2, ay = focus && focus.ay != null ? focus.ay : v.clientHeight / 2;
     v.scrollLeft = fx * inner.offsetWidth - ax;
     v.scrollTop = fy * inner.offsetHeight - ay;
-    $("zoomOut").disabled = zoom <= ZOOMS[0]; $("zoomIn").disabled = zoom >= ZOOMS[ZOOMS.length - 1];
     v.classList.toggle("zoomed", zoom > 1);
     if (old !== zoom) renderBoxes();
   }
-  const stepZoom = (dir) => setZoom(dir > 0 ? ZOOMS.find((z) => z > zoom) || zoom : [...ZOOMS].reverse().find((z) => z < zoom) || zoom);
   function bindZoom() {
-    $("zoomIn").onclick = () => stepZoom(1);
-    $("zoomOut").onclick = () => stepZoom(-1);
     const v = $("viewer"), inner = () => v.querySelector(".viewer-in");
     // the photo point under a screen point, plus where that screen point sits in the frame
     const at = (cx, cy) => { const b = inner().getBoundingClientRect(), f = v.getBoundingClientRect(); return { x: (cx - b.left) / b.width, y: (cy - b.top) / b.height, ax: cx - f.left, ay: cy - f.top }; };
@@ -2346,7 +2353,8 @@ const Inkset = (() => {
       $("preview").style.fontFamily = `"${fam}", system-ui, sans-serif`;
       status.classList.remove("bad");
       const nb = glyphs.filter((g) => g.borrowed).length, missing = Array.from(UPPER + LOWER + DIGITS).filter((c) => !glyphs.some((g) => g.ch === c)).length;
-      status.replaceChildren(Object.assign(document.createElement("b"), { textContent: latest.family }), ` has ${glyphs.length} characters${nb ? `, ${nb} of them filled in for you` : ""}. `, missing ? `${missing} of A–Z, a–z, 0–9 ${missing === 1 ? "is" : "are"} missing, and apps will show a system font in ${missing === 1 ? "its" : "their"} place. Add another photo to fill ${missing === 1 ? "it" : "them"}.` : "All of A–Z, a–z and 0–9 are covered.");
+      status.replaceChildren(`${glyphs.length} characters${nb ? `, ${nb} filled in for you` : ""}.`, missing ? ` ${missing} of A–Z, a–z and 0–9 ${missing === 1 ? "is" : "are"} missing: add another photo to fill ${missing === 1 ? "it" : "them"}.` : "");
+      $("family").style.fontFamily = `"${fam}", var(--font)`;
       $("download").disabled = $("saveFont").disabled = false;
       renderSpecimen(glyphs);
       updatePreviewNote();
@@ -2366,7 +2374,6 @@ const Inkset = (() => {
         b.type = "button"; b.textContent = ch; b.style.fontFamily = `"${fam}"`;
         b.setAttribute("aria-label", `${ch}${!g.itemId ? ", drawn to match your pen" : g.borrowed ? ", borrowed from other case" : ". Show in step 2"}`);
         b.title = !g.itemId ? "Drawn to match your pen" : g.borrowed ? "Borrowed from the other case" : "Show this letter in step 2";
-        const sm = document.createElement("small"); sm.textContent = g.borrowed ? `${ch}*` : ch; b.append(sm);
         if (g.itemId) b.onclick = () => { goStep(2); select(g.itemId, true); };
       } else { b.textContent = ch; b.setAttribute("aria-label", `${ch} is missing`); }
       return b;
@@ -2375,7 +2382,7 @@ const Inkset = (() => {
   function updatePreviewNote() {
     const have = new Set(latest ? latest.glyphs.map((g) => g.ch) : []), miss = [];
     for (const c of Array.from(new Set($("preview").value))) if (!/\s/.test(c) && !have.has(c)) miss.push(c);
-    $("previewNote").textContent = miss.length ? `Not in your font, shown in a system font: ${miss.slice(0, 14).join(" ")}${miss.length > 14 ? " …" : ""}` : "Type to try it.";
+    $("previewNote").textContent = miss.length ? `Not in your font, shown in a system font: ${miss.slice(0, 14).join(" ")}${miss.length > 14 ? " …" : ""}` : "";
   }
   async function download() {
     await pending;

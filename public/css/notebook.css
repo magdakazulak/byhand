@@ -21,8 +21,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 
 /* header links never wrap; on a narrow phone "Create your font" shortens to "Create" */
 .top-end a,.top-end .btn{white-space:nowrap}
+.top-end{gap:var(--s-6)}
 @media (max-width:600px){.top-end{gap:var(--s-4)}.top-end .navlink,.top-end .toplink,.top-end .btn:not(#themeToggle){font-size:var(--step-0)!important}}
 @media (max-width:420px){.nav-long{display:none}}
+/* an empty save note takes no room; on a narrow phone the studio keeps "My library", and signing out lives in the library */
+#saveState:empty{display:none}
+@media (max-width:420px){#libraryBtn:not([hidden]) ~ #signOutBtn{display:none}}
 
 /* the way in: red words with a hand-drawn arrow, underlined in the same red */
 .go-red{display:inline-flex;align-items:baseline;gap:.1em;padding-bottom:5px;border-bottom:1.5px solid currentColor;color:var(--accent)!important;text-decoration:none;font:400 var(--step-3)/1.2 var(--serif);letter-spacing:-.02em;transition:color .15s}

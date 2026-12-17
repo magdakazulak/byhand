@@ -19,6 +19,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 .top-end .navlink:hover,.top-end .btn:not(#themeToggle):hover{color:var(--accent)!important;border-color:currentColor}
 #themeToggle{background:none}
 
+/* header links never wrap; on a narrow phone "Create your font" shortens to "Create" */
+.top-end a,.top-end .btn{white-space:nowrap}
+@media (max-width:600px){.top-end{gap:var(--s-4)}.top-end .navlink,.top-end .toplink,.top-end .btn:not(#themeToggle){font-size:var(--step-0)!important}}
+@media (max-width:420px){.nav-long{display:none}}
+
 /* the way in: red words with a hand-drawn arrow, underlined in the same red */
 .go-red{display:inline-flex;align-items:baseline;gap:.1em;padding-bottom:5px;border-bottom:1.5px solid currentColor;color:var(--accent)!important;text-decoration:none;font:400 var(--step-3)/1.2 var(--serif);letter-spacing:-.02em;transition:color .15s}
 .go-red svg{display:inline-block;width:1.5em;height:.7em;margin-left:.3em;align-self:center;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}

@@ -248,6 +248,11 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 .stepper li.done button{color:var(--ink)}
 .stepper li.done .dot{border-color:var(--accent);color:var(--accent)}
 .stepper li.done button:hover .lbl b{text-decoration:underline}
+/* "Start over" sits at the end of the steps, away from the logo; its room is kept even while hidden, so the steps never shift */
+.stepper-in{grid-template-columns:minmax(0,1fr) auto!important}
+.stepper #reset{min-height:0;padding:0;border-radius:0;background:none;font:400 var(--step--1)/1.2 var(--serif);color:var(--accent);white-space:nowrap;border-bottom:1px solid transparent}
+.stepper #reset:hover{border-color:currentColor;background:none;text-decoration:none}
+.stepper #reset[hidden]{display:inline-flex!important;visibility:hidden}
 #stepLeft{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 .studio-head{padding:var(--s-7) 0 var(--s-2)}
 .studio-head h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5vw,var(--step-7));letter-spacing:-.02em;line-height:1.1}
@@ -260,15 +265,16 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 .studio-foot{border-top:1px solid var(--line);margin-top:var(--s-7)}
 .studio-foot .foot-in{max-width:1120px;margin:0 auto;padding:var(--s-5) var(--s-5) var(--s-6);display:flex;gap:var(--s-3) var(--s-5);justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:var(--step--1);color:var(--muted)}
 .foot-left{display:flex;align-items:center;gap:var(--s-4)}
-.foot-left .btn.link{font-size:var(--step--1)}
-.studio-foot nav{display:flex;gap:var(--s-5);flex-wrap:wrap}
+.studio-foot nav{display:flex;gap:var(--s-2) var(--s-5);flex-wrap:wrap}
 .studio-foot a{color:var(--ink);text-decoration:none}
 .studio-foot a:hover{color:var(--accent);text-decoration:underline}
 @media (max-width:900px){
-  .stepper-in{padding:var(--s-3) var(--s-4) var(--s-3);grid-template-columns:minmax(0,1fr)}
+  .stepper-in{padding:var(--s-3) var(--s-6) var(--s-3);grid-template-columns:minmax(0,1fr)}
   .stepper .lbl small{display:none}
-  .studio-foot .foot-in{padding-left:var(--s-4);padding-right:var(--s-4)}
+  .studio-foot .foot-in{padding-left:var(--s-6);padding-right:var(--s-6)}
 }
+/* the footer keeps the page's edges on a phone too */
+@media (max-width:600px){.studio-foot .foot-in,.stepper-in{padding-left:var(--s-5);padding-right:var(--s-5)}}
 @media (max-width:600px){
   /* phones: numbers only, plus the name of the step you're on */
   /* phones: just the numbers; the step's name is right above and in the heading */
@@ -334,6 +340,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
       <li data-step="2"><button type="button" data-go="2"><span class="dot">2</span><span class="lbl"><b>Check the letters</b></span></button></li>
       <li data-step="3"><button type="button" data-go="3"><span class="dot">3</span><span class="lbl"><b>Style &amp;&nbsp;download</b></span></button></li>
     </ol>
+    <button class="btn link" id="reset" type="button" hidden>Start over</button>
     <p id="stepLeft" aria-live="polite"></p>
   </div>
 </nav>
@@ -478,7 +485,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 </div>
 <footer class="studio-foot">
   <div class="foot-in">
-    <span class="foot-left"><a class="mark" href="/" aria-label="byhand, home page" style="font-size:26px!important"><i aria-hidden="true">b</i><i class="k-y" aria-hidden="true">y</i><i class="k-h" aria-hidden="true">h</i><i class="k-a" aria-hidden="true">a</i><i aria-hidden="true">n</i><i class="k-d" aria-hidden="true">d</i></a><button class="btn link" id="reset" type="button" hidden>Start over</button></span>
+    <span class="foot-left"><a class="mark" href="/" aria-label="byhand, home page" style="font-size:26px!important"><i aria-hidden="true">b</i><i class="k-y" aria-hidden="true">y</i><i class="k-h" aria-hidden="true">h</i><i class="k-a" aria-hidden="true">a</i><i aria-hidden="true">n</i><i class="k-d" aria-hidden="true">d</i></a></span>
     <nav aria-label="More"><a href="/">Home</a><a href="/#how">How it works</a><a href="/writing-sheet-en.pdf" download="byhand-writing-sheet-en.pdf">Template (EN)</a><a href="/writing-sheet-pl.pdf" download="byhand-arkusz-pl.pdf" lang="pl">Szablon (PL)</a></nav>
   </div>
 </footer>

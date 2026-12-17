@@ -6,6 +6,17 @@
 <!-- Photos are read and fonts are made on this page. The only server it may contact is Supabase, and only for the account features. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src 'self' blob: data:; connect-src https://*.supabase.co; form-action 'none'; base-uri 'none'">
 <title>Create your font – byhand</title>
+<meta name="description" content="Photograph a page of handwriting and turn it into a font you can type with. Free, right in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="byhand">
+<meta property="og:title" content="Create your font – byhand">
+<meta property="og:description" content="Photograph a page of handwriting and turn it into a font you can type with. Free, right in your browser.">
+<meta property="og:url" content="https://byhand-app.vercel.app/create">
+<meta property="og:image" content="https://byhand-app.vercel.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A little piece of someone, in every letter: a child's handwritten note and the same hand as a font">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2747'/%3E%3Ctext x='16' y='24.5' text-anchor='middle' font-family='Helvetica,Arial,sans-serif' font-weight='800' font-size='24' fill='%23faf9f6'%3Eb%3C/text%3E%3C/svg%3E">
 <script>
 /* set the theme before the page paints, so it never flashes the wrong colours */
@@ -17,6 +28,17 @@
   /* scroll animations only for people who haven't asked their system for less motion */
   if (window.matchMedia && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) document.documentElement.classList.add("motion");
 })();
+/* the studio's code arrives last (it carries the letter model), so a tap on "Choose a photo" or the sample
+   before it is ready is kept, not lost: the photo picker opens at once, and the sample opens when the studio is ready */
+window.__early = {};
+document.addEventListener("click", function (e) {
+  if (window.__studioReady) return;
+  const t = e.target.closest && e.target.closest("#pick, #sample");
+  if (!t) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (t.id === "pick") document.getElementById("file").click();
+  else { window.__early.sample = true; t.textContent = "Opening the sample sheet…"; }
+}, true);
 </script>
 <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/base.css?v=8">
@@ -2618,9 +2640,13 @@ const Inkset = (() => {
     renderAll();
     // the landing page's "try a sample" link
     const q = new URLSearchParams(location.search);
-    if (q.has("sample")) {
-      history.replaceState(null, "", location.pathname + location.hash);
-      if (!state.photos.length) addFiles([await sampleFile()]);
+    window.__studioReady = true;
+    // a photo picked, or the sample tapped, while the studio was still loading
+    if ($("file").files.length) { addFiles($("file").files); $("file").value = ""; }
+    if (q.has("sample") || window.__early.sample) {
+      if (q.has("sample")) history.replaceState(null, "", location.pathname + location.hash);
+      if (!state.photos.length) await addFiles([await sampleFile()]);
+      $("sample").textContent = "or try our sample sheet first";
     }
     if (state.photos.length) rebuildSoon(0);
     // letters on the tiles are painted in the theme's ink colour, so repaint them when the theme changes

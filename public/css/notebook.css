@@ -15,7 +15,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em}
 
 
 /* header links: words, not pills */
-.top-end .navlink,.top-end .btn:not(#themeToggle){min-height:0;padding:0;border-radius:0;background:none!important;font:400 var(--step-1)/1.2 var(--serif);color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+.top-end .navlink,.top-end .btn:not(#themeToggle){min-height:0;padding:0;border-radius:0;background:none!important;font:400 var(--step-1)/1.2 var(--serif);letter-spacing:inherit;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
 .top-end .navlink:hover,.top-end .btn:not(#themeToggle):hover{color:var(--accent)!important;border-color:currentColor}
 #themeToggle{background:none}
 

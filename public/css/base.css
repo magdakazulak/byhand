@@ -1,5 +1,5 @@
 /* byhand: shared look for the landing page and the studio */
-@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(/fonts/newsreader-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
 :root{
   --paper:#0f1426; --band:#151c36; --card:#1f2849; --sheet:#1a2240; --sheet-2:#232c4d; --panel:#141b33; --line:rgba(243,241,236,.12); --line-strong:rgba(243,241,236,.28); --fill:rgba(243,241,236,.09);
   --ink:#f3f1ec; --muted:#a3a8ba; --accent:#e0939f; --accent-fill:#f3f1ec; --accent-ink:#0f1426; --green:#30d158;

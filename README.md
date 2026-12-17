@@ -1,20 +1,19 @@
 # byhand.
 
-**A little piece of someone, in every letter.** byhand turns a photo of handwriting into a real font you can install and type with.
+**A little piece of someone, in every letter.** byhand turns a photo of handwriting into a font you can install and type with.
 
 **Live:** https://byhand-app.vercel.app
 
 ![byhand](docs/header.jpg)
 
-## Try the whole flow (about 3 minutes)
+## Try it (3 minutes, no account needed)
 
-No account and no photo needed:
+1. On the home page, under **Write it once, type it forever**, pick a hand (Lucy, Chris, Adam or Magda) and type. Your words appear in their writing.
+2. Click **Start creating your font**, then **or try our sample sheet first**. To use your own handwriting, print the writing sheet (English or Polish) linked on the same page and add a photo of it.
+3. **Check the letters.** Every character is found and labelled. Click one to fix its label or its box.
+4. **Style & download.** Name the font, adjust weight, smoothing and spacing, then click **Download font (.ttf)**. It works in Word, Pages, Figma and Canva.
 
-1. Open https://byhand-app.vercel.app. In **"Write it once, type it forever"**, pick a hand (Lucy, Chris, Adam or Magda) and type anything: it appears in their writing.
-2. Click **Start creating your font**. In the studio, click **"or try our sample sheet first"** (or add a photo of your own handwriting; printable sheets in English and Polish are linked on the page).
-3. **Check the letters.** Every character is found and labelled. Click one to correct its label or its box.
-4. **Style & download.** Name the font, adjust stroke weight, smoothing and spacing, type in the preview, then **Download font (.ttf)**. It installs like any other font and works in Word, Pages, Figma or Canva.
-5. Optional: **Sign in** (top right) with your e-mail (a sign-in link, no password), then **Save to my account**. Saved fonts and photos are in **My library**, where you can preview every font at once, download or delete them, and open a saved photo in the studio again.
+> **Sign-in is in test mode.** Saving to an account and **My library** need an e-mail sign-in link. The project still uses Supabase's built-in e-mail, which only sends links to members of the project's team, so a link sent to any other address won't arrive. Everything above works without an account, and the screenshot below shows the library. To open sign-in to everyone, add an SMTP provider (step 4 of [Set up your own Supabase project](#set-up-your-own-supabase-project)).
 
 | Try a hand | Check the letters |
 |---|---|
@@ -26,13 +25,13 @@ No account and no photo needed:
 
 | | |
 |---|---|
-| **AI** | Letters are recognised by a small neural network trained on pen-stroke letter models. It runs in the browser, so the photo never leaves the device unless you save it. |
-| **Font building** | Glyph outlines are traced from the photo and written into a TrueType file in the browser. Missing letters can be filled from the other case. |
-| **Database** | Supabase Postgres: `photos` and `fonts` tables, plus a private storage bucket for the files. Row-level security means every user sees only their own rows and files. |
-| **Authentication** | Supabase e-mail sign-in links (no passwords). |
-| **Hosting** | Vercel, deployed automatically from the `main` branch on GitHub. |
-| **Front end** | Plain HTML, CSS and JavaScript: no framework, no build step. Light and dark mode, keyboard and screen-reader friendly (checked with axe, WCAG 2.2 AA). |
-| **Security** | A Content Security Policy on every page, `nosniff`, `X-Frame-Options: DENY` and a strict referrer policy (`vercel.json`). Only the public Supabase key is in the code. |
+| **AI** | A small neural network, trained on pen-stroke letter models, recognises each letter in the browser. The photo leaves the device only if you save it. |
+| **Font building** | Letter outlines are traced from the photo and written into a TrueType file in the browser. Missing letters can be filled from the other case. |
+| **Database** | Supabase Postgres (`photos` and `fonts` tables) and a private storage bucket. Row-level security: each user sees only their own rows and files. |
+| **Authentication** | Supabase e-mail sign-in links, no passwords. |
+| **Hosting** | Vercel, deployed on every push to `main`. |
+| **Front end** | Plain HTML, CSS and JavaScript, with no framework and no build step. Light and dark mode. Works with a keyboard and a screen reader (checked with axe against WCAG 2.2 AA). |
+| **Security** | A Content Security Policy on every page, plus `nosniff`, `X-Frame-Options: DENY` and a strict referrer policy (`vercel.json`). The only key in the code is Supabase's public one. |
 
 ## Project structure
 
@@ -43,13 +42,13 @@ public/                 everything that is served
   library/index.html    saved fonts and photos (signed in)
   404.html              page not found
   css/base.css          shared design tokens and components
-  css/notebook.css      the exercise-book look every page shares
-  img/                  handwriting cut out of the paper, ink only
-  fonts/                the four family handwriting fonts and Newsreader
-  writing-sheet-*.pdf   printable sheets to write the alphabet on
-supabase/schema.sql     tables, row-level security and the storage bucket
-tools/                  builds the printable writing sheets
-docs/                   images for this README
+  css/notebook.css      the exercise-book look all pages share
+  img/                  handwriting cut-outs, icons, link preview
+  fonts/                the four family hands and Newsreader
+  writing-sheet-*.pdf   printable alphabet sheets
+supabase/schema.sql     tables, row-level security, storage bucket
+tools/                  builds the writing sheets
+docs/                   README images
 vercel.json             headers and Vercel settings
 ```
 
@@ -59,19 +58,19 @@ vercel.json             headers and Vercel settings
 python3 -m http.server 8000 --directory public
 ```
 
-Open http://localhost:8000. Signing in needs a web address like this one: a page opened straight from a file can't receive the sign-in link.
+Open http://localhost:8000. Sign-in needs a web address like this one: a page opened from a file can't receive the link.
 
 ## Set up your own Supabase project
 
-1. In the Supabase dashboard, open **SQL Editor**, paste `supabase/schema.sql` and run it.
-2. Under **Project Settings → API**, copy the Project URL and the publishable key into `SUPABASE_URL` and `SUPABASE_KEY` in `public/create/index.html` and `public/library/index.html`. Never use the `service_role` key here.
-3. Under **Authentication → URL Configuration**, set the Site URL to the live address and add every address the site runs at to **Redirect URLs**, for example `http://localhost:8000/**` and `https://<your-project>.vercel.app/**`.
-4. Supabase's built-in e-mail only sends sign-in links to members of your Supabase team, a few per hour. To let anyone sign in, add your own SMTP provider under **Authentication → Emails → SMTP Settings**.
+1. In **SQL Editor**, run `supabase/schema.sql`.
+2. From **Project Settings → API**, copy the Project URL and the publishable key into `SUPABASE_URL` and `SUPABASE_KEY` in `public/create/index.html` and `public/library/index.html`. Never use the `service_role` key.
+3. In **Authentication → URL Configuration**, set the Site URL to the live address and add every address the site runs at to **Redirect URLs**, for example `http://localhost:8000/**` and `https://<your-project>.vercel.app/**`.
+4. To let anyone sign in, add an SMTP provider in **Authentication → Emails → SMTP Settings**. The built-in e-mail only reaches your Supabase team, a few times an hour.
 
 ## Deploy on Vercel
 
-Import the GitHub repository in Vercel. `vercel.json` sets everything: no install, no build, and the site is served from `public/`, so the dashboard's Framework, Build and Output settings don't matter. Every push to `main` deploys. Files outside `public/`, such as `supabase/schema.sql`, are not published.
+Import the GitHub repository. `vercel.json` covers everything: there is no install or build step and the site is served from `public/`, so the dashboard's build settings don't matter. Files outside `public/`, such as `supabase/schema.sql`, are never published.
 
 ## Privacy
 
-Photos are processed in the browser. Nothing is uploaded unless you sign in and choose to save it, and saved files sit in a private bucket only your account can read. The family handwriting shown on the site is shared with the writers' permission.
+Photos are processed in the browser. Nothing is uploaded unless you sign in and save it, and saved files sit in a private bucket that only your account can read. The family handwriting on the site is shared with the writers' permission.

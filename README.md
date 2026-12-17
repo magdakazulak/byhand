@@ -10,11 +10,11 @@
 
 No account and no photo needed:
 
-1. Open https://byhand-app.vercel.app. In **"Write it once, type it forever"**, pick a hand (Lucy, Chris, Adam or Mum) and type anything: it appears in their writing.
-2. Click **Start creating your font**. In the studio, click **"No photo handy? Try a sample sheet"** (or add a photo of your own handwriting; a printable sheet is linked on the page).
+1. Open https://byhand-app.vercel.app. In **"Write it once, type it forever"**, pick a hand (Lucy, Chris, Adam or Magda) and type anything: it appears in their writing.
+2. Click **Start creating your font**. In the studio, click **"or try our sample sheet first"** (or add a photo of your own handwriting; printable sheets in English and Polish are linked on the page).
 3. **Check the letters.** Every character is found and labelled. Click one to correct its label or its box.
 4. **Style & download.** Name the font, adjust stroke weight, smoothing and spacing, type in the preview, then **Download font (.ttf)**. It installs like any other font and works in Word, Pages, Figma or Canva.
-5. Optional: **Sign in** with your e-mail (a sign-in link, no password), then **Save to my account**. Saved fonts and photos are in **My library**, where you can preview every font at once, download or delete them, and open a saved photo in the studio again.
+5. Optional: **Sign in** (top right) with your e-mail (a sign-in link, no password), then **Save to my account**. Saved fonts and photos are in **My library**, where you can preview every font at once, download or delete them, and open a saved photo in the studio again.
 
 | Try a hand | Check the letters |
 |---|---|
@@ -43,6 +43,8 @@ public/                 everything that is served
   library/index.html    saved fonts and photos (signed in)
   404.html              page not found
   css/base.css          shared design tokens and components
+  css/notebook.css      the exercise-book look every page shares
+  img/                  handwriting cut out of the paper, ink only
   fonts/                the four family handwriting fonts and Newsreader
   writing-sheet-*.pdf   printable sheets to write the alphabet on
 supabase/schema.sql     tables, row-level security and the storage bucket

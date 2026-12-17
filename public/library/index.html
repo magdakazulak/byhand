@@ -38,7 +38,6 @@
 .lib-top{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-5);flex-wrap:wrap;margin-bottom:var(--s-7)}
 .lib-top h1{font-family:var(--serif);font-weight:400;font-size:clamp(var(--step-5),5.6vw,var(--step-8));letter-spacing:-.035em;line-height:1;margin:0}
 .lib-top p{margin:var(--s-3) 0 0;color:var(--muted)}
-.lib-top .btn.primary{text-decoration:none}
 .lib-h{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);flex-wrap:wrap;margin:var(--s-8) 0 var(--s-4)}
 .lib-h h2{font-size:var(--step-1);margin:0}
 .lib-h h2 small{font-weight:400;color:var(--muted);margin-left:var(--s-2)}
@@ -81,7 +80,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 @media (max-width:600px){
   .fonts{grid-template-columns:minmax(0,1fr)}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
-  .lib-top .btn.primary{width:100%;text-align:center}
   .try{max-width:none}
 }
 </style>
@@ -136,7 +134,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
         <h1>Your library</h1>
         <p>Fonts and handwriting photos you saved to your account.</p>
       </div>
-      <a class="btn primary" href="/create#upload">New font</a>
     </div>
 
     <section aria-labelledby="fontsH">

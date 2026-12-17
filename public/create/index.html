@@ -261,7 +261,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
 .step-nav{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px solid var(--line)}
 .step-nav .hint{font-size:var(--step--1);color:var(--muted)}
 .step-nav .right{display:flex;gap:var(--s-4);align-items:center;margin-left:auto}
-#have{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);flex-wrap:wrap;margin-top:var(--s-4);padding:var(--s-4) var(--s-4);border-radius:14px;background:var(--sheet);font-size:var(--step--1)}
+#have{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3) var(--s-5);flex-wrap:wrap;margin-top:var(--s-5);padding:var(--s-4) var(--s-5);border-radius:14px;background:var(--sheet);font:400 var(--step-1)/1.35 var(--serif);color:var(--ink)}
 .studio-foot{border-top:1px solid var(--line);margin-top:var(--s-7)}
 .studio-foot .foot-in{max-width:1120px;margin:0 auto;padding:var(--s-5) var(--s-5) var(--s-6);display:flex;gap:var(--s-3) var(--s-5);justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:var(--step--1);color:var(--muted)}
 .foot-left{display:flex;align-items:center;gap:var(--s-4)}
@@ -352,6 +352,7 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
         <h1 id="h1">Add your handwriting</h1>
         <p>A&nbsp;photo or&nbsp;a&nbsp;scan of&nbsp;the letters you wrote. It&nbsp;stays on&nbsp;this device.</p>
       </div>
+      <div id="have" hidden><span id="haveText"></span><button class="btn primary" type="button" data-go="2">Continue to&nbsp;the letters →</button></div>
       <div id="drop" style="margin-top:var(--s-5)">
         <div class="drop-main">
           <h2 class="lead-copy"><span class="on-pointer">Drop a&nbsp;photo here</span><span class="on-touch">Add a&nbsp;photo of&nbsp;your handwriting</span></h2>
@@ -378,7 +379,6 @@ dialog p{margin:0 0 var(--s-4);color:var(--muted);font-size:var(--step--1)}
           </div>
         </div>
       </div>
-      <div id="have" hidden><span id="haveText"></span><button class="btn primary" type="button" data-go="2">Continue to&nbsp;the letters →</button></div>
     </section>
 
     <section class="step" id="s2" aria-labelledby="h2" hidden>
@@ -2478,6 +2478,7 @@ const Inkset = (() => {
     $("have").hidden = !any;
     $("haveText").textContent = any ? `You've added ${state.photos.length === 1 ? "a photo" : state.photos.length + " photos"}. Add another, or carry on.` : "";
     $("pick").textContent = any ? "Add another photo" : "Choose a photo";
+    $("pick").classList.toggle("primary", !any); // with saved work, carrying on is the main way forward
     $("sample").hidden = any;
     renderStepper();
     if (any && !state.photos.some((p) => p.id === state.activePhoto)) state.activePhoto = state.photos[0].id;
@@ -2609,9 +2610,9 @@ const Inkset = (() => {
     net = RecogCore.loadNet(model.meta, model.b64);
     wire(); syncControls();
     await restore();
-    // photos saved from an earlier visit: carry on at the letters (or the step in the address)
     const fromHash = stepFromHash();
-    step = state.photos.length ? (fromHash > 0 ? fromHash : 2) : 1;
+    // the studio opens at step 1, which says what is saved and offers to carry on; only an address naming a step (a reload, back/forward) opens that step
+    step = state.photos.length && fromHash > 0 ? fromHash : 1;
     // leave other addresses alone: a sign-in link brings its own
     if (!location.hash || fromHash > 0) history.replaceState(null, "", location.pathname + location.search + STEPS[step].hash);
     renderAll();
